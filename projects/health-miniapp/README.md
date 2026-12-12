@@ -1,43 +1,43 @@
-# 健康记录小程序
+# WeChat Health Tracker
 
-[全部项目](../../README.md) · [English](README.en.md) · [评分与周报演示](https://sparkle0825.top/#weekly) · [演示源码](demo.js)
+[All projects](../../README.md) · [中文](README.zh-CN.md) · [Score and report demo](https://sparkle0825.top/#weekly) · [Demo source](demo.js)
 
-**2024–2025 · 团队项目 · Vue 3、uni-app、uniCloud、Canvas**
+**2024–2025 · Team project · Vue 3, uni-app, uniCloud, Canvas**
 
-## 改一次体重，周报也有了记录
+## Shared records across the app
 
-2024 年，我们做出了第一版微信小程序。用户从食物库选择食物、填入分量，小程序据此估算摄入量。运动消耗则结合运动强度、时长和体重估算。
+Our team built the first WeChat mini program in 2024. Users choose a food and enter a portion to estimate intake. The app estimates exercise expenditure from activity intensity, duration and body weight.
 
-到了 2025 年，我负责七日周报的云函数和图表。用户在个人资料里把体重从 64.1 kg 改到 64.5 kg，小程序会同时留下一条带日期的称重记录。周报直接取当天最新的一次，用户不用再填第二遍，之前几天的读数也能保留下来。
+In 2025 I developed the weekly aggregation service and Canvas charts. The refactored app saves each profile weight update as a dated measurement. This preserves the history for the report and eliminates duplicate entry.
 
-提醒页会检查当天有没有饮食、运动和称重记录。已经记过的项目自动标为完成，没记的可以直接点进去填。
+The daily checklist looks for food, exercise and weight entries. It marks recorded activities complete and links each missing item to the right form.
 
-## 为什么首页给 20 分，点进去却只剩 10 分？
+## Consistent scoring across screens
 
-重构前，首页和评分详情各写了一遍计算逻辑。旧首页把个人目标的 80% 到 120% 设为摄入项的满分区间，详情页用的是 85% 到 115%。当用户刚好落在两套规则的差别里，换一页就会看到不同的分数。
+We consolidated the home and details screens around a shared scoring function. Both now award full intake points at 85–115% of a user’s goal. The earlier home screen used an 80–120% interval.
 
-我们在 2025 年的重构版里把评分提取成一个函数，首页和详情页共用。以[网页演示](https://sparkle0825.top/#weekly)的虚构数据为例，1,250 kcal 占目标 1,500 kcal 的 83.3%。
+The [demo](https://sparkle0825.top/#weekly) starts at 83.3% of a sample goal. For this input, the difference between the two intake scores fell from ten points to zero.
 
-| 同一条记录的摄入得分 | 首页 | 详情页 |
+| Intake points for the same log | Home | Details |
 | --- | ---: | ---: |
-| 重构前 | 20 | 10 |
-| 共用规则后 | 10 | 10 |
+| Before | 20 | 10 |
+| Shared rule | 10 | 10 |
 
-表中只比较摄入这一项。完整评分还会考虑体重指数和个人目标设置。示例数值用来说明程序逻辑。
+This comparison isolates the intake component. The full score also considers body mass index and goal settings. These figures illustrate the program’s behaviour.
 
-## 七天的记录怎么汇总
+## Weekly aggregation and caching
 
-两餐热量相加，早晚两次称重只取最新值。云函数按日期分别合计饮食和运动，周报用一周内首末两次有效称重计算变化。用户重新打开页面时，先看到自己上次的图表，云端数据返回后再更新，网络慢时也有内容可看。
+The cloud function sums meals and exercise by day but keeps only the latest weigh-in for each date. The report compares the first and last available weights. On returning to the page, users see their last chart while the app fetches current data, even on a slow connection.
 
-![七日周报示例，橙色和深蓝色为热量，绿色为体重](assets/preview.svg)
+![Sample weekly report with food and exercise bars and a weight line](assets/preview.svg)
 
-### 加一餐，或改一次体重
+### Update a record
 
-| 演示操作 | 12 月 21 日 | 整周统计 |
+| Action | December 21 | Weekly effect |
 | --- | --- | --- |
-| 加餐 460 kcal | 摄入从 1,250 变为 1,710 kcal | 日均摄入从 1,644 变为 1,710 kcal |
-| 再记一次 64.5 kg | 64.5 kg 替换当天的 64.1 kg | 与首次称重相比，从持平变为增加 0.4 kg |
+| Add 460 kcal | Intake changes from 1,250 to 1,710 kcal | Daily average rises from 1,644 to 1,710 kcal |
+| Log 64.5 kg | The new weight replaces 64.1 kg | Weight change goes from zero to +0.4 kg |
 
-团队仓库私有。网页使用模拟记录，17 日没有称重，图上不为那天添加读数。[示例代码](demo.js)分别计算摄入得分和七日汇总，切换目标不会改写已记录的热量。
+The team repository is private. This demo uses fictional records. There is no weigh-in on the 17th. The [demo code](demo.js) calculates the intake score and weekly totals separately, so changing the goal leaves the food log intact.
 
-[交互界面](view.js) · [测试用例](../../tests/examples.test.js)
+[Interface](view.js) · [Tests](../../tests/examples.test.js)

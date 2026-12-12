@@ -1,52 +1,50 @@
-# Tablut 对弈引擎
+# Tablut Game Engine
 
-[全部项目](../../README.md) · [English](README.en.md) · [在线复盘](https://sparkle0825.top/#tablut) · [演示源码](demo.js)
+[All projects](../../README.md) · [中文](README.zh-CN.md) · [Replay](https://sparkle0825.top/#tablut) · [Demo source](demo.js)
 
-**每方整局 60 秒，我的程序执攻 16 战全胜。** 对手是 Philipp Kurz 和 Randy Li 公开源码的两款 Java 引擎。统一规则后，两轮合计对每款引擎各下了 8 局。
+**With 60 seconds per side for the entire game, my attacker won all 16 games against two publicly available Tablut engines.** Across two rounds it played eight games each against Philipp Kurz’s and Randy Li’s Java engines, adapted to the same rules.
 
-Tablut 在 9 × 9 的棋盘上进行。16 枚攻方棋子要抓住国王，8 名护卫只要让国王走到任意一条边线就赢。我让程序根据执棋方切换策略。
+## Go-inspired search under a fixed time budget
 
-## 从围棋借来的思路
+The attackers win by capturing the king. The defenders win when the king reaches an edge. I adapted ideas from [AlphaGo Zero](https://deepmind.google/blog/alphago-zero-starting-from-scratch/) and [KataGo](https://arxiv.org/abs/1902.10565) to these asymmetric objectives on a 9 × 9 board.
 
-我研究 [AlphaGo Zero](https://deepmind.google/blog/alphago-zero-starting-from-scratch/) 和 [KataGo](https://arxiv.org/abs/1902.10565) 的搜索方法时，最感兴趣的是程序怎样决定哪一步值得多想。整盘棋只有一分钟，开局一手和国王快要突围时的一手，显然不该花一样多的时间。
+PUCT concentrates search on promising lines. The engine estimates remaining turns from prior games and allocates extra time when candidate moves have similar scores or the king threatens to escape. It reuses the subtree corresponding to the opponent’s reply when the board and move history match.
 
-我用 PUCT 把搜索集中在最有希望的变化上。程序根据历史对局估计还要走多少步。前几种走法得分接近，或国王逼近边线时，它会多算一会儿。对手即使走了预测中的第二招、第三招，只要棋盘和行棋历史吻合，之前算过的分支就能继续用。
+## Dynamic refutation on attack
 
-## 我给攻方设计的动态反驳搜索
+I designed a tactical check that searches for forced escapes even when the top candidate has a high average evaluation.
 
-一手棋即使在大多数推演中都能赢，也可能给国王留下一条必胜的逃生路线。
+![The first choice at ply 27, the king’s reply and the move played](assets/ply27.png)
 
-![第 27 手的最初选择、国王的回应和实战走法](assets/ply27.png)
+At ply 27 against Kurz, the attacker initially preferred **F5 → F3**. The king could reply **D5 → D4**. The attacker would still have **82 legal responses**, but every one would let the king reach an edge on the very next turn. The engine spotted the escape before playing and switched to **C8 → B8**.
 
-在一盘对阵 Kurz 的棋里，攻方第 27 手原本想走 **F5 → F3**。国王只需走 **D5 → D4**。这时攻方还有 **82 种合法应对**，每一种都挡不住国王下一手走到边线。程序在落子前发现了这条路线，改走 **C8 → B8**。
+I reserved 23% of the attacker’s time per move for review. A first pass weighs the average evaluation against the opponent’s strongest reply. With time left, the engine checks whether the king can force an escape within one or three plies. It changes the move only if it proves the loss and verifies an alternative that avoids the threat.
 
-我给攻方留出单步时间的 23% 复查走法。程序先结合平均得分和对手最强的回应选招，再用剩余时间检查国王能否在一手或三手内强行逃脱。只有找到必败的变化，又确认另一招能避开这次突围，才推翻原来的选择。
+Select **First choice** in the [replay](https://sparkle0825.top/#tablut) to try any of the 82 responses. The figure uses zero-based rows and columns. The replay uses A–I and 1–9. The [tests](../../tests/examples.test.js) reconstruct the position from the first 26 plies and check every response.
 
-[在线复盘](https://sparkle0825.top/#tablut)里选“最初选择”，可以逐一试这 82 种应对。原图按行列从 0 编号，网页用 A–I 和 1–9。[测试](../../tests/examples.test.js)从前 26 手重建棋盘，验证了每一条分支。
+## Evaluating the king’s chances on defence
 
-## 守方怎样判断突围机会
+I trained a three-class logistic regression model on self-play games. It estimates the probabilities of an attacker win, a draw and a defender win from features including king mobility, clear paths to the edge and nearby pieces. Each game has equal total training weight so long games do not dominate the sample. I trained the model with NumPy and embedded the coefficients in the player.
 
-我让程序自己和自己下棋，从棋谱中提取国王的活动范围、直通边线的路线和周围棋子等特征，用三分类逻辑回归估计攻胜、和棋和守胜的概率。每盘棋的总训练权重相同，长局不会因为步数多就占更大比重。模型用 NumPy 训练，对弈时只需读取系数。
+## Matched games
 
-## 对照结果
+In round two, both attackers faced the same eight defenders with four fresh seeds per opponent. Results are wins / draws / losses from the attacker’s perspective. A win earns two points and a draw one.
 
-第二轮用了 4 个新随机种子，每个版本对阵相同的 8 种守方，各下 4 局。下表是攻方视角，按胜、和、负排列。胜 2 分，和 1 分。
-
-| 守方 | 动态反驳版 | 重训估值版 |
+| Defender | Dynamic refutation | Retrained evaluator |
 | --- | ---: | ---: |
 | Philipp Kurz | 4 / 0 / 0 | 4 / 0 / 0 |
 | Randy Li | 4 / 0 / 0 | 4 / 0 / 0 |
-| easyAI 搜索 | 4 / 0 / 0 | 2 / 0 / 2 |
-| UCT 搜索 | 4 / 0 / 0 | 4 / 0 / 0 |
-| tLut 估值，单步选择 | 4 / 0 / 0 | 4 / 0 / 0 |
-| tLut 估值，多步搜索 | 2 / 2 / 0 | 3 / 0 / 1 |
-| 基础 PUCT | 3 / 0 / 1 | 2 / 0 / 2 |
-| 自我对弈重训的守方 | 1 / 0 / 3 | 2 / 0 / 2 |
-| **32 局合计** | **26 / 2 / 4** | **25 / 0 / 7** |
-| **总分** | **54 / 64** | **50 / 64** |
+| easyAI search | 4 / 0 / 0 | 2 / 0 / 2 |
+| UCT search | 4 / 0 / 0 | 4 / 0 / 0 |
+| tLut evaluation, greedy | 4 / 0 / 0 | 4 / 0 / 0 |
+| tLut evaluation, deeper search | 2 / 2 / 0 | 3 / 0 / 1 |
+| Basic PUCT | 3 / 0 / 1 | 2 / 0 / 2 |
+| Retrained defender | 1 / 0 / 3 | 2 / 0 / 2 |
+| **32 games** | **26 / 2 / 4** | **25 / 0 / 7** |
+| **Points** | **54 / 64** | **50 / 64** |
 
-前六行是基于公开代码的六种策略，动态反驳版对它们取得 **22 胜、2 和**。前两行的 8 局计入两轮合计的 16 局。两个版本都赢了这两款引擎，第二轮的分差主要来自对阵 easyAI 和基础 PUCT 的比赛。
+The first six strategies use publicly available code. My attacker recorded **22 wins and 2 draws** against them. The first two rows account for eight of the 16 games across both rounds. Both attackers swept those two engines. Most of the difference in round two came against easyAI and basic PUCT.
 
-执守另测 14 局，用相同的对手和种子比较。自我对弈重训版 **11 胜、1 和、2 负，得 23/28 分**，基础 PUCT 得 14/28 分。根据两组结果，我让引擎执攻时用动态反驳，执守时用重训模型。
+In a separate 14-game defence trial with matched opponents and seeds, the retrained defender recorded **11 wins, 1 draw and 2 losses for 23/28 points**. Basic PUCT scored 14/28. I chose dynamic refutation on attack and the retrained evaluator on defence.
 
-第 27 手来自另一组对局。这里公开了[棋局与反驳检查](demo.js)和[复盘界面](view.js)。
+The ply 27 example comes from a separate game. See the [position and tactical check](demo.js) and [replay interface](view.js).

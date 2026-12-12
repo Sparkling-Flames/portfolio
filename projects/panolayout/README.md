@@ -1,46 +1,46 @@
-# PanoLayout 全景标注平台 · 开发中
+# PanoLayout · In development
 
-[全部项目](../../README.md) · [English](README.en.md) · [在线演示](https://sparkle0825.top/#panorama) · [演示源码](demo.js)
+[All projects](../../README.md) · [中文](README.zh-CN.md) · [Live demo](https://sparkle0825.top/#panorama) · [Demo source](demo.js)
 
-同一张全景图里，客厅和走廊隔着一道门。有人把它们画成一个空间，有人沿门洞分成两间。即使大家选了同一间房，也可能只有一个人画出了墙上的凹口。
+PanoLayout supports independent annotation and expert review of 3D room layouts from 360° panoramas. It aligns outlines across annotators and preserves differences in room boundaries, doorway placement and local geometry.
 
-我在开发两个可以离线使用的桌面程序。研究者用 **PanoProject** 分发任务、收回文件和复核结果。标注者用 **PanoLabel** 在全景图上逐个点出墙角，实时查看三维布局。两端使用 TypeScript、Electron、React、Three.js 和 SQLite。
+I’m developing two offline applications. **PanoLabel** reconstructs the room in 3D as each annotator marks corners. **PanoProject** manages task distribution, file collection and comparative review. Both use TypeScript, Electron, React, Three.js and SQLite.
 
-## 和 PanoAnnotator、ZInD 有什么不同
+## How the workflows differ
 
-| 项目 | 标注者怎么画 | 要解决的问题 |
+| Project | How people annotate | Goal |
 | --- | --- | --- |
-| [PanoAnnotator](https://doi.org/10.1145/3283289.3283304) | 从程序估计的初始布局开始编辑，结合图像特征调整几何形状。 | 用一张室内全景图还原三维房间。 |
-| [ZInD 的标注流程](https://openaccess.thecvf.com/content/CVPR2021/papers/Cruz_Zillow_Indoor_Dataset_Annotated_Floor_Plans_With_360deg_Panoramas_and_CVPR_2021_paper.pdf#page=4) | 可以修改预测结果，也可以直接描绘房间、门窗和开口。 | 把不同位置拍到的房间布局拼成住宅户型图。 |
-| PanoLayout | 多人独立打开同一张未标注的全景图，可以分别圈出门洞两侧的空间，再选择要不要调整几何形状。 | 比较人们怎样划分空间、哪些细节容易被忽略，以及几何修正改变了什么。 |
+| [PanoAnnotator](https://doi.org/10.1145/3283289.3283304) | Edit an estimated layout and refine the geometry using image features. | Recover a 3D room from a single indoor panorama. |
+| [ZInD annotation workflow](https://openaccess.thecvf.com/content/CVPR2021/papers/Cruz_Zillow_Indoor_Dataset_Annotated_Floor_Plans_With_360deg_Panoramas_and_CVPR_2021_paper.pdf#page=4) | Edit predictions or trace rooms, doors, windows and openings directly. | Merge rooms seen from different viewpoints into a floor plan. |
+| PanoLayout | Start independently on the same unmarked panorama. Trace the spaces on either side of a doorway and choose which adjustments to apply. | Compare where people draw boundaries, which details they miss and how geometry adjustments affect the drawing. |
 
-## 调直一面墙，怎样保住墙上的凹口
+## Geometry constraints and replay evaluation
 
-我遇到过一组数据，把相邻两面墙调成直角后，墙角的数量没变，凹口却浅了约 **42%**。另一例中，墙脚在图上只移动了约 2 像素，换算到地面，移动距离却接近相机的架设高度。
+In one replay, making two walls perpendicular preserved every corner but reduced the recess depth by about **42%**. In another, shifting a floor point by just two pixels moved it on the floor plan by almost the height of the camera.
 
-我给算法加了两项检查，同时限制凹凸转折的深度变化和墙角在地面上的位移。这两种建议现在都会被拦下。标注者可以只调一个角、相邻两面墙或整个房间，也可以锁定某个点重新计算。每次调整都能撤销，原始点位单独保存。
+I added checks on changes in recess depth and displacement on the floor plan. Both checks rejected the corresponding adjustments on replay. A person can refine a single corner, a pair of walls or the entire room, or keep a point fixed and recalculate. Every edit is reversible and the original clicks remain available.
 
-我用 **101 张全景图的 199 份历史手绘稿**回放了几何调整过程。其中有 34 张图由同样三个人分别标注，便于逐图比较。
+I replayed the geometry adjustments on **199 hand-drawn layouts from 101 panoramas**. The same three people had each drawn 34 of these scenes, giving 102 drawings for a direct comparison.
 
-| 这 102 份原稿能做哪些调整 | 份数 |
+| Largest adjustment available for each drawing | Drawings |
 | --- | ---: |
-| 可以调整整个房间 | 19 |
-| 可以调整相邻两面墙 | 38 |
-| 只能调整单个墙角 | 24 |
-| 没有合适的建议 | 21 |
+| Whole room | 19 |
+| Two adjacent walls | 38 |
+| One corner only | 24 |
+| No suitable adjustment | 21 |
 
-前两组共 57 份。按 1024 × 512 的图像计算，我取每份建议里移动最远的端点，这 57 个位移的中位数为 **1.72 像素**，最大值为 **3.97 像素**。这个数值衡量的是程序对原稿改动了多少。
+For the first two groups, I measured the largest endpoint shift in each drawing at 1024 × 512 resolution. Across the 57 drawings, the median of these shifts was **1.72 pixels**, with a maximum of **3.97 pixels**. This measures the size of the proposed edits.
 
-## 两个墙角都对上了，中间就一定是墙吗？
+## Distinguishing corner agreement from wall agreement
 
-![三份原稿都标出了 A、B，中间分别是转角、实墙与门洞](assets/walls.svg)
+![Three drawings share corners A and B but show a turn, a wall and a doorway](assets/walls.svg)
 
-三个人都标了 A 和 B。左图在中间多画了一个转角，右图用虚线表示门洞，只有中间那份画了从 A 到 B 的实墙。
+Everyone marked A and B. One person drew an extra turn, another marked a doorway with a dashed line. Only the middle drawing shows a solid wall running directly from A to B.
 
-我用墙角顶部和底部在全景球面上的夹角衡量两处标记有多接近，再沿轮廓尝试不同的起点和方向。匹配时允许跳过个别转角，避免多画一个角就让后面整圈错位。
+I compare the directions to the top and base of each corner on the viewing sphere. The matching algorithm tries different starting points and both drawing directions. It can skip an unmatched turn so one extra corner won’t shift every later match.
 
-复核者可以点选一段墙，查看每份原稿中两个角之间实际画了什么。合并时没选中的短墙和转角仍能查回。专家修改后单独保存参考稿，保留每个人最初的判断。
+Reviewers can select a wall and check what each person actually drew between its endpoints. They can recover short walls and turns omitted from a merged outline. Expert revisions are saved separately from the original drawings.
 
-[在线演示](https://sparkle0825.top/#panorama)用三份示意图展示墙段复核。切换到“墙角投影”，可以试试墙脚靠近地平线时，角度的微小变化会怎样影响距离。
+The [interactive example](https://sparkle0825.top/#panorama) compares three sample drawings. Select **Projection** to see why small changes in angle matter more as the floor point approaches the horizon.
 
-[交互界面](view.js) · [测试用例](../../tests/examples.test.js)
+[Interface code](view.js) · [Tests](../../tests/examples.test.js)

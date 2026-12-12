@@ -54,7 +54,7 @@ function weeklyDemo(el) {
     $('#intake-score').textContent=t(
       '21 日摄入 '+end.intake+' kcal，达到目标的 '+percent+'%。',
       'Dec 21 · '+end.intake+' kcal is '+percent+'% of the goal. ')+
-      (oldHome===points?t('这次两套规则给分一致。','Both rules agree on this entry.'):t('旧版首页和详情相差 '+Math.abs(oldHome-points)+' 分。','The old screens disagree by '+Math.abs(oldHome-points)+' points.'));
+      (oldHome===points?t('两页得分一致。','Both rules agree on this entry.'):t('统一规则后，两页分差从 '+Math.abs(oldHome-points)+' 分降为 0 分。','The shared rule closed a '+Math.abs(oldHome-points)+'-point gap between screens.'));
     $('#day-summary').textContent='12.21  ·  '+t('摄入 ','Food ')+end.intake+' kcal · '+t('运动 ','Exercise ')+end.exercise+' kcal · '+end.weight+' kg';
   }
   $('#goal').onchange=draw;

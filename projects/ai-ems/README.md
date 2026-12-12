@@ -1,64 +1,62 @@
-# AI-EMS 教务系统
+# AI-EMS · Academic Management System
 
-[全部项目](../../README.md) · [English](README.en.md) · [在线演示](https://sparkle0825.top/#timetable) · [演示源码](demo.js)
+[All projects](../../README.md) · [中文](README.zh-CN.md) · [Live demo](https://sparkle0825.top/#timetable) · [Demo source](demo.js)
 
-**2026 年 5 月 · 团队项目 · Vue 3、uni-app、uniCloud、DeepSeek / OpenAI**
+**May 2026 · Team project · Vue 3, uni-app, uniCloud, DeepSeek / OpenAI**
 
-## 学生问一节课，老师管一整班
+AI-EMS links scheduling, leave approval, attendance and retrieval-augmented advising. I implemented the cloud function that checks each scheduled session for room and student conflicts.
 
-学生请完假，最想知道的是“这节课还算我缺勤吗？”老师批假时，手里可能还有一份早就打开的点名表。如果保存整班考勤时把旧记录写回去，这名学生又会被记成缺勤。
+The team connected the student’s attendance rate, class register and teacher’s follow-up list to the same record. A single approval updates all three and remains in effect when teachers save the register again.
 
-我们把审批结果直接用在学生的出勤率、老师的点名表和缺勤提醒里。老师批一次假，学生就能查到变化，老师也不用再找出这个学生手动改一遍。
+## University workflows and design decisions
 
-## 和高校现有做法对照
+[Jiangxi Science & Technology Normal University](https://www.jxstnu.edu.cn/info/1011/75761.htm) describes a knowledge-base assistant for staff and students. [Guangzhou Institute of Science and Technology](https://www.gzist.edu.cn/info/1038/13605.htm) describes syncing leave with classroom check-in. [Guangxi University](https://net.gxu.edu.cn/info/1452/3342.htm) documents attendance alerts.
 
-[江西科技师范大学的教务助手](https://www.jxstnu.edu.cn/info/1011/75761.htm)介绍了基于知识库的师生问答。[广州理工学院的考勤说明](https://www.gzist.edu.cn/info/1038/13605.htm)介绍了签到平台同步请假状态的做法。[广西大学的教师指南](https://net.gxu.edu.cn/info/1452/3342.htm)也提供缺勤预警的例子。
+AI-EMS brings these steps together around a single request. We paid particular attention to two cases.
 
-在 AI-EMS 里，我们把这几件事放在同一次请假里处理，特别考虑了两个容易出错的时刻。
+- **An older register is saved after approval.** The teacher interface locks approved leave. The cloud function checks again and skips the entry even if an old form still says absent.
+- **The student cancels approved leave.** Approval saves the earlier status and its source. Cancellation restores both, so a late arrival stays a late arrival.
 
-- **点名表比批假结果旧。** 教师端把已请假的学生标为不可改。即使旧表提交了缺勤，云函数保存前也会再查一次，跳过已批假的记录。
-- **学生撤销已批的假条。** 批准时先保存原考勤状态和来源。撤销时按原记录恢复，原来是迟到就恢复迟到，原来是缺勤就恢复缺勤。
+## Attendance calculation and teacher alerts
 
-## 同一张假条，两边的数字怎么变
+In the [demo](https://sparkle0825.top/#timetable), a student attended seven of ten Databases classes and requested leave for the last absence.
 
-[在线演示](https://sparkle0825.top/#timetable)里，数据库课已上 10 次，其中 7 次到课，3 次记为缺勤。学生为最后一次课提交假条。
-
-| 操作 | 学生端出勤率 | 教师端累计缺勤 | 是否列入提醒名单 |
+| Action | Student attendance | Absences seen by the teacher | Flagged |
 | --- | --- | --- | --- |
-| 提交假条，等待审批 | 7 / 10 = 70% | 3 次 | 是 |
-| 老师批准 | 7 / 9 ≈ 78% | 2 次 | 否 |
-| 老师再次保存整班考勤 | 7 / 9 ≈ 78% | 2 次 | 否 |
-| 学生撤销 | 7 / 10 = 70% | 3 次 | 是 |
+| Request pending | 7 / 10 = 70% | 3 | Yes |
+| Teacher approves | 7 / 9 ≈ 78% | 2 | No |
+| Teacher saves the register again | 7 / 9 ≈ 78% | 2 | No |
+| Student cancels | 7 / 10 = 70% | 3 | Yes |
 
-批假后实际到课次数没变，只是这节课从应到次数中扣除了。教师端会汇总所教课程里累计缺勤至少 3 次的学生，方便老师安排跟进。这个例子只用了一门课。
+Approval removes a class from the denominator. The student still attended seven classes. The teacher dashboard flags students with at least three absences across the courses they teach. This example uses one course.
 
-## 教务助手怎样回答学生
+## Retrieval and student records
 
-我们在 uniCloud 云函数中接入了 DeepSeek 和 OpenAI。学生问起缺勤时，助手按关键词和标题检索教务资料，最多取 3 条，结合本人的请假、考勤记录和最近几轮对话生成回答。学生能看到首条匹配资料的标题，还可以接着问“撤销后怎么算？”
+We connected DeepSeek and OpenAI through a uniCloud function. The assistant retrieves up to three references by keyword and title, then combines them with the student’s leave records, attendance and recent conversation. The student can see the first source title and ask a follow-up such as “What if I cancel?”
 
-网页用虚构记录和预设回答演示。出勤率和教师提醒由[示例代码](demo.js)计算，网页不调用外部模型。
+The demo uses fictional records and scripted replies. The [example code](demo.js) computes the attendance rate and follow-up flag locally. The page makes no model calls.
 
-## 我负责的排课检查
+## My contribution to scheduling
 
-两门课都写着“周一 9 点，A 教室”，一门从第 1 周上到第 8 周，另一门从第 9 周开始。只看每周课表会误报冲突。
+Two classes can both meet in room A at 9 a.m. on Mondays if one runs in weeks 1–8 and the other starts in week 9. Checking the weekly slot alone would flag a conflict.
 
-我在 uniCloud 云函数里把每周的上课安排展开到具体日期，按时间排序，再按计划课次截取。如果日期范围太短，系统会提示还缺几节课。保存前逐节核对教室和上课的学生，发现冲突时返回日期、时段和原因。
+I wrote a uniCloud function that expands weekly slots into actual dates and orders them chronologically. The schedule takes the required number of sessions and reports any shortfall. Before saving, it checks each session for room and cohort conflicts and returns the date, time and reason for the first clash.
 
-修改课程时要排除这门课原来的安排，也要跳过已取消的课次。相邻两节课可以共用教室，前一节结束的那一分钟就可以开始下一节。
+The check skips cancelled sessions and the previous schedule of the offering being edited. A class can start as soon as the previous class ends.
 
-## 改一节课的时间
+## Scheduling examples
 
-![两节课在 A 教室重叠 20 分钟](assets/preview.svg)
+![Two classes overlap in room A for 20 minutes](assets/preview.svg)
 
-模拟课表中，计算机二年级在第 1 至 8 周的周一 09:00 到 10:00 使用 A 教室。
+In the sample timetable, second-year CS students use room A on Mondays from 09:00 to 10:00 in weeks 1–8.
 
-| 新课安排 | 检查结果 |
+| New session | Result |
 | --- | --- |
-| 第 8 周 09:40，A 教室，计算机三年级 | 教室还要用 20 分钟 |
-| 第 8 周 09:40，B 教室，计算机二年级 | 换了教室，同一批学生仍然撞课 |
-| 第 8 周 10:00，A 教室，计算机二年级 | 上一节课刚结束，可以接着上课 |
-| 第 9 周 09:40，A 教室，计算机二年级 | 原课已结束，教室和学生都有空 |
+| Week 8, 09:40, room A, CS year 3 | Room occupied for another 20 minutes |
+| Week 8, 09:40, room B, CS year 2 | Different room, same students |
+| Week 8, 10:00, room A, CS year 2 | The previous class has finished. Both the students and the room are free. |
+| Week 9, 09:40, room A, CS year 2 | The previous course ended in week 8. Both are free. |
 
-团队仓库私有。网页用模拟课次运行冲突检测函数 [`conflict`](demo.js)。
+The team repository is private. The public demo runs [`conflict`](demo.js) on sample sessions on different dates.
 
-[交互界面](view.js) · [测试用例](../../tests/examples.test.js)
+[Interface](view.js) · [Tests](../../tests/examples.test.js)
