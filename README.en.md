@@ -1,44 +1,35 @@
 # Jiawei Zhang · Selected projects
 
-[Interactive portfolio](https://sparkle0825.top/?lang=en) · [中文](README.md) · [Download the examples](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip)
+[Live demos](https://sparkle0825.top/?lang=en) · [中文](README.md) · [Download ZIP](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip)
 
-I started with reporting and scheduling for two team projects. More recently, I have been working on how people can check a program’s decisions. In PanoLayout, a reviewer can trace a proposed wall back to individual drawings. In Tablut, a player can replay a move and inspect every response.
+## [PanoLayout](projects/panolayout/README.en.md) · In development
 
-## PanoLayout · Reviewing room layouts
+When a living room opens into a dining room, people may draw one continuous space or two separate rooms. I’m building an offline platform to study how people make that choice.
 
-**December 2026 · TypeScript, Electron, React, Three.js** · [Compare three outlines](https://sparkle0825.top/?lang=en#panorama)
+[PanoAnnotator](https://doi.org/10.1145/3283289.3283304) lets users refine an estimated room layout. The [ZInD](https://openaccess.thecvf.com/content/CVPR2021/html/Cruz_Zillow_Indoor_Dataset_Annotated_Floor_Plans_With_360deg_Panoramas_and_CVPR_2021_paper.html) annotation workflow combines layouts from several viewpoints into a floor plan. In PanoLayout, several people independently draw what they see from the same viewpoint. A reviewer can compare their room boundaries, original clicks and geometric adjustments.
 
-Suppose three people mark the same two corners in a panorama. How much evidence is there for a wall between them?
+TypeScript · Electron · React · Three.js · [Compare drawings](https://sparkle0825.top/?lang=en#panorama)
 
-![Three schematic floor plans with an extra corner, a direct wall and a doorway closure.](figures/walls.svg)
+## [Tablut game engine](projects/tablut/README.en.md)
 
-In these synthetic outlines, all three drawings include A and B. Only the middle drawing connects them with a physical wall. I separated endpoint counts from wall counts so a reviewer can see exactly where the drawings disagree.
+Each side has 60 seconds for the entire game. The attackers must capture the king, while the defenders need only get the king to an edge. I built two strategies on top of PUCT search. The attacker checks for forced escapes before committing to a move. The defender uses a position evaluator trained on self-play.
 
-I check adjacency in the original outline, in either direction, including the edge from the last corner back to the first. A line across a doorway can close a room without indicating a physical wall. The [example](examples/panorama.js) starts with matched corners. The [desktop implementation](https://github.com/Sparkling-Flames/Panorama-Annotation-Platform/blob/main/desktop/src/consensus/index.ts#L43-L79) traces the result to each drawing.
+- Against eight defending agents, my attacker recorded **26 wins, 2 draws and 4 losses** in 32 games.
+- On a separate 14-game schedule, the retrained defender scored **23/28** and standard PUCT scored 14/28.
 
-I moved the workflow from a hosted service to two offline Windows applications. **PanoProject** prepares tasks and reviews returned files. **PanoLabel** records clicks and lets annotators preview, accept or undo geometric adjustments. In the 1.2.1 pilot, a manually selected correction stays within its requested scope. If it would move a corner too far, the original drawing is kept.
+Python · NumPy · PUCT · [Strategy and replay](https://sparkle0825.top/?lang=en#tablut)
 
-## Tablut · Checking a move before playing it
+## Team projects
 
-**November 2026 · Python, game tree search** · [Replay ply 27](https://sparkle0825.top/?lang=en#tablut)
-
-A good average score can hide a forced loss. I added a tactical check after the attacking side’s PUCT search and initial review. It looks for a way for the king to escape in one or three plies, then examines alternative moves within the remaining time.
-
-At ply 27 against Philipp Kurz’s program (seed 13405), the initial review proposed **F5 → F3**. That would let the king play **D5 → D4**. The attackers would still have 82 legal moves, but every one would leave an immediate escape. The program played **C8 → B8** instead. No forced escape was found within the same horizon.
-
-The [browser replay](examples/tablut.js) reconstructs the position from the first 26 plies. The [test](tests/examples.test.js) checks the legality of every block and the winning reply to each.
-
-I compared two versions against two opponents using eight seeds per opponent. The fixed review scored 14 of 32 possible points and the dynamic review scored 26. The check directly changed a move only once, and both versions won their respective games in that pairing. That single decision cannot explain the difference in total points.
-
-## Earlier team projects
-
-| Project | My contribution | A case to try |
+| Project | My contribution | Tools and demo |
 | --- | --- | --- |
-| [Health mini program](examples/weekly.js) · Dec 2025 | I built the weekly report cloud function and the charts in Vue 3 and uni-app. | [Add a meal and a second weigh-in](https://sparkle0825.top/?lang=en#weekly). Calories add up, the latest weight replaces the earlier one, and missing weights leave a gap. |
-| [AI-EMS](examples/timetable.js) · May 2026 | I implemented room and cohort conflict checks in the course scheduling workflow. | [Move a class from 09:40 to 10:00](https://sparkle0825.top/?lang=en#timetable). When the preceding class ends at 10:00, the same room can be reused. |
+| [AI-EMS](projects/ai-ems/README.en.md) · 2026 | Expanded weekly courses into dated sessions and checked for room and cohort conflicts. | Vue 3 · uni-app · uniCloud · [Schedule](https://sparkle0825.top/?lang=en#timetable) |
+| [Health mini program](projects/health-miniapp/README.en.md) · 2024–2025 | Built the cloud function and charts for a weekly report in 2025, extending our 2024 app. | uni-app · uniCloud · Canvas · [Report](https://sparkle0825.top/?lang=en#weekly) |
 
 ## Run locally
 
-Extract the ZIP, open [index.html](index.html) and choose **English**. No server or account is needed. The health, class and room data are synthetic. The Tablut example uses a recorded position. These are focused JavaScript adaptations of individual features.
+Extract the ZIP, open [index.html](index.html) and select English. Each project folder contains its notes, figures and demo. Run the [tests](tests/examples.test.js) with Node.js.
 
-Run the checks with Node.js using `node --test tests/examples.test.js`.
+```sh
+node --test tests/examples.test.js
+```

@@ -1,9 +1,9 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const T = require('../examples/tablut');
-const weekly = require('../examples/weekly');
-const conflict = require('../examples/timetable');
-const {projectCorner:project, wallEvidence} = require('../examples/panorama');
+const T = require('../projects/tablut/demo');
+const weekly = require('../projects/health-miniapp/demo');
+const conflict = require('../projects/ai-ems/demo');
+const {projectCorner:project, wallEvidence} = require('../projects/panolayout/demo');
 
 test('two shared endpoints may have zero supporting wall segments', () => {
   const drafts = ['X','Y','Z'].map(id => ({ring:['A',id,'B','C','D']}));

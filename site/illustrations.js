@@ -1,4 +1,4 @@
-/* The cover and replay share the same board projection. */
+/* Vector illustrations for the project index and board replay. */
 const Art = (() => {
   const ink = '#17243b', hot = '#fa542c', paper = '#fffdf4';
   const svg = (size, body) => '<svg viewBox="' + size + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + body + '</svg>';

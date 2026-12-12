@@ -4,21 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Jiawei Zhang">
-  <meta name="description" content="Jiawei Zhang · 全景房间布局标注、棋类搜索、健康周报和排课冲突检测。Interactive examples in annotation tools and game tree search.">
+  <meta name="description" content="Jiawei Zhang · PanoLayout 全景标注平台、Tablut 对弈程序、教务系统和健康小程序。Panorama annotation and game tree search.">
   <meta name="referrer" content="no-referrer">
   <title>Jiawei Zhang · 开发作品集</title>
-  <link rel="icon" href="spark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="examples/tablut.js"></script>
-  <script defer src="examples/weekly.js"></script>
-  <script defer src="examples/timetable.js"></script>
-  <script defer src="examples/panorama.js"></script>
-  <script defer src="illustrations.js"></script>
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site/style.css">
+  <script defer src="projects/tablut/demo.js"></script>
+  <script defer src="projects/health-miniapp/demo.js"></script>
+  <script defer src="projects/ai-ems/demo.js"></script>
+  <script defer src="projects/panolayout/demo.js"></script>
+  <script defer src="site/illustrations.js"></script>
+  <script defer src="projects/panolayout/view.js"></script>
+  <script defer src="projects/tablut/view.js"></script>
+  <script defer src="projects/ai-ems/view.js"></script>
+  <script defer src="projects/health-miniapp/view.js"></script>
+  <script defer src="site/site.js"></script>
 </head>
 <body>
   <header class="wrap">
-    <a class="brand" href="#top"><img src="spark.svg" alt="" width="32" height="32">Jiawei Zhang</a>
+    <a class="brand" href="#top" data-en="Portfolio">开发作品集</a>
     <nav>
       <a class="desktop" href="#work" data-en="Work">项目</a>
       <a class="desktop" href="#log" data-en="Timeline">开发历程</a>
@@ -30,36 +33,20 @@
     </nav>
   </header>
   <main id="top" class="wrap">
-    <section class="hero">
-      <div class="intro">
-        <div class="eyebrow"><i></i><span data-en="Engineering portfolio">开发作品集</span><span class="slash">/</span>2025–26</div>
-        <h1>Jiawei <br><em>Zhang</em><span>.</span></h1>
-        <p data-en="I build tools for reviewing room layouts and write search algorithms for board games. In both, I want to see the evidence behind a decision.">我做全景房间标注工具，也写棋类搜索算法。最近关心的是，怎样让人看清程序为何建议改一段墙，或换一手棋。</p>
-        <div class="actions">
-          <a href="#work" class="primary"><span data-en="View projects">浏览项目</span> <b aria-hidden="true">↓</b></a>
-          <a href="#tablut" class="text-link"><span data-en="Replay ply 27">复盘第 27 手</span> ↗</a>
-        </div>
-      </div>
-      <figure>
-        <a class="board" id="board" href="#tablut" aria-label="Tablut"></a>
-        <figcaption><span class="mono">TABLUT <b>/</b> 27</span>
-          <div class="switch" id="choice">
-            <button data-en="Candidate">原候选</button><button data-en="Played" aria-pressed="true">实战改手</button>
-          </div>
-          <output id="move" class="mono"></output>
-        </figcaption>
-      </figure>
+    <section class="intro">
+      <h1>Jiawei Zhang</h1>
+      <p data-en="I’m developing a platform for comparing how people annotate rooms in 360° photos. I also built a Tablut engine and worked on two team projects in education and health.">我正在开发一个全景标注平台，研究不同的人怎样画出同一个房间。之前做过 Tablut 对弈程序，也参与了教务系统和健康小程序的开发。</p>
     </section>
     <section id="work" class="section">
-      <div class="section-title"><h2 data-en="Selected projects">项目选集</h2><span class="mono">01 — 04</span></div>
+      <div class="section-title"><h2 data-en="Selected projects">项目选集</h2></div>
       <div id="projects"></div>
     </section>
     <section id="log" class="section">
-      <div class="section-title"><h2 data-en="Timeline">开发历程</h2><span class="mono">2025 — 26</span></div>
+      <div class="section-title"><h2 data-en="Timeline">开发历程</h2><span class="mono">2024 — 2026</span></div>
       <div id="milestones"></div>
     </section>
   </main>
-  <footer class="wrap"><a class="brand" href="#top"><img src="spark.svg" width="25" height="25" alt="">Jiawei Zhang</a>
+  <footer class="wrap"><a class="brand" href="#top" data-en="Back to top">回到顶部</a>
     <a href="https://github.com/Sparkling-Flames/portfolio" target="_blank" rel="noopener" class="text-link"><span data-en="Browse the source">作品集源码</span> ↗</a>
   </footer>
   <dialog id="detail" aria-labelledby="case-title">
