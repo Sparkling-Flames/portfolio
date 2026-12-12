@@ -1,15 +1,15 @@
 # Jiawei Zhang · 开发作品集
 
-[English portfolio](README.en.md) · [下载交互演示](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip)
+[在线作品集](https://sparkle0825.top/) · [English](README.en.md) · [下载交互演示](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip)
 
 最早做健康周报时，我需要决定怎样合并同一天的多条记录。后来做全景标注工具，我遇到了相反的问题。三个人都画出了同一对墙角，合并后却可能出现一段谁都没画过的墙。现在我会把程序做判断时用到的证据留下来，让人能回到原稿或棋局里核对。
 
-| 项目 | 我做的部分 | 示例源码 |
+| 项目演示 | 我做的部分 | 示例源码 |
 | --- | --- | --- |
-| PanoLayout 全景标注 | 设计离线任务收发和逐段复核，保留原始点击与规整建议 | [panorama.js](examples/panorama.js) |
-| Tablut 棋局搜索 | 给攻方加入动态反驳检查，验证对手能否在三手内强制获胜 | [tablut.js](examples/tablut.js) |
-| AI-EMS 教务系统 | 实现排课冲突检查，处理修改课程和时间边界 | [timetable.js](examples/timetable.js) |
-| 健康记录小程序 | 编写七日周报云函数，在小程序中绘制图表 | [weekly.js](examples/weekly.js) |
+| [PanoLayout 全景标注](https://sparkle0825.top/#panorama) | 设计离线任务收发和逐段复核，保留原始点击与规整建议 | [panorama.js](examples/panorama.js) |
+| [Tablut 棋局搜索](https://sparkle0825.top/#tablut) | 给攻方加入动态反驳检查，验证对手能否在三手内强制获胜 | [tablut.js](examples/tablut.js) |
+| [AI-EMS 教务系统](https://sparkle0825.top/#timetable) | 实现排课冲突检查，处理修改课程和时间边界 | [timetable.js](examples/timetable.js) |
+| [健康记录小程序](https://sparkle0825.top/#weekly) | 编写七日周报云函数，在小程序中绘制图表 | [weekly.js](examples/weekly.js) |
 
 ## 两个墙角之间有墙吗？
 
