@@ -16,4 +16,21 @@ function conflict(candidate, sessions) {
   }
   return null;
 }
-if (typeof module !== 'undefined') module.exports = conflict;
+function saveAttendance(current, incoming) {
+  return current === 'on_leave' ? current : incoming;
+}
+
+// One student, one course. Earlier sessions are complete and not cancelled.
+function attendanceExample(previous, original, stage) {
+  let current = original;
+  if (stage !== 'pending') current = 'on_leave';
+  if (stage === 'resaved') current = saveAttendance(current, 'absent');
+  if (stage === 'cancelled') current = original;
+  const records = [...previous, current];
+  const counted = records.filter(status => status !== 'on_leave');
+  const attended = counted.filter(status => ['present','late','excused'].includes(status)).length;
+  const absent = counted.filter(status => status === 'absent').length;
+  return {current, attended, counted:counted.length, absent, flagged:absent >= 3,
+    rate:counted.length ? Math.round(100 * attended / counted.length) : 0};
+}
+if (typeof module !== 'undefined') module.exports = {conflict, attendanceExample, saveAttendance};

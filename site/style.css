@@ -43,6 +43,11 @@ footer{border-top:1px solid var(--line);font-size:14px}
 .analysis img{display:block;width:100%;height:auto;margin:10px 0}
 .summary{display:flex;gap:8px 24px;flex-wrap:wrap;color:var(--ink);font-size:14px;margin-top:13px}
 .summary b{font-variant-numeric:tabular-nums}
+.scores{margin:12px 0;width:100%;border-collapse:collapse;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.scores th,.scores td{padding:5px 3px;border-bottom:1px solid var(--line)}
+.scores th:first-child{text-align:left}
+.scores tbody th{font-weight:400}
+.scores tbody tr:last-child{color:#126655;font-weight:600}
 
 body:has(dialog[open]){overflow:hidden}
 dialog{max-width:min(700px,94vw);width:100%;max-height:90vh;max-height:90dvh;border:0;border-radius:16px;background:var(--bg);padding:0;color:var(--ink);overscroll-behavior:contain}

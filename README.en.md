@@ -24,17 +24,19 @@ Python · NumPy · PUCT · [Replay ply 27](https://sparkle0825.top/?lang=en#tabl
 
 ## [AI-EMS academic management](projects/ai-ems/README.en.md) · Team project
 
-**“I requested leave. Why am I marked absent?”** We connected our academic assistant to DeepSeek and OpenAI. It retrieves relevant policies and gives the selected model the student’s leave status, attendance records and recent conversation. Students can check the source title and ask follow-up questions.
+**Students want to know whether an absence counts. Teachers want to approve leave once without editing the register again.** We connected both views to the same class record.
 
-I built the **scheduling checks**. Two classes can meet in the same room at 9 a.m. on Mondays if one ends in week 8 and the other starts in week 9. My cloud function compares actual dates, flags room and student conflicts and reports when they occur.
+The assistant checks policies alongside the student’s leave request and attendance. Approval removes the class from the attendance calculation and updates the teacher’s follow-up list. Saving the whole register again preserves approved leave.
 
-Vue 3 · uni-app · uniCloud Serverless · DeepSeek / OpenAI · [Explore the assistant and timetable](https://sparkle0825.top/?lang=en#timetable)
+I built the scheduling checks. Comparing actual dates lets classes in different weeks share a room and time slot, while flagging student clashes before a timetable is saved.
+
+Vue 3 · uni-app · uniCloud Serverless · DeepSeek / OpenAI · [See one request from both sides](https://sparkle0825.top/?lang=en#timetable)
 
 ## [Health mini program](projects/health-miniapp/README.en.md) · Team project
 
-**Why can the same 1,710 kcal earn different scores?** The app compares intake with the user’s own goal and explains the result. The full score also accounts for body mass index and estimated basal metabolic rate. The home screen and score breakdown share one set of rules.
+**Update weight once in the profile and the weekly chart picks it up.** Our team built the first WeChat mini program in 2024. In 2025 I built the weekly report that matches weigh-ins, meals and exercise by date, saving users a second entry.
 
-We built the first WeChat mini program in 2024. In 2025 I added the **weekly report**, from cloud aggregation to charts. Adding a meal changes the daily total and weekly average. Changing the goal affects the score while leaving the food log intact.
+We also fixed a scoring discrepancy. At 83.3% of a daily goal the old home screen gave 20 intake points while the details screen gave 10. Both screens now call one function and give 10 points for that same record.
 
 Vue 3 · uni-app · uniCloud Serverless · Canvas · [Compare scores and weekly totals](https://sparkle0825.top/?lang=en#weekly)
 

@@ -1,5 +1,5 @@
 function academicDemo(el) {
-  el.innerHTML='<div class="switch"><button>'+t('AI 教务助手','AI assistant')+'</button><button>'
+  el.innerHTML='<div class="switch"><button>'+t('请假与考勤','Leave and attendance')+'</button><button>'
     +t('排课检查','Scheduling')+'</button></div><div id="academic-example"></div>';
   togglePair(el.querySelector('.switch'),i=>{
     const panel=$('#academic-example');
@@ -9,25 +9,27 @@ function academicDemo(el) {
 }
 
 function leaveDemo(el) {
-  const examples=[
-    [t('审批中','Pending'),t('缺勤','Absent'),
-      t('你已经提交了假条，老师还没批准。这节课暂时保留原来的缺勤记录。','Your request is awaiting approval. This class still has the original absence on record.')],
-    [t('已批准','Approved'),t('请假','On leave'),
-      t('老师已批准这张假条，周一的数据库课已改记为请假。','Your request was approved. Monday’s Databases class now shows approved leave.')],
-    [t('已撤销','Cancelled'),t('缺勤','Absent'),
-      t('假条撤销后，系统恢复了审批前的考勤。这节课原来记的是缺勤。','Cancelling leave restored the attendance entry from before approval. You were originally marked absent.')]
+  const previous=[...Array(7).fill('present'),'absent','absent'];
+  const steps=[
+    ['pending',t('学生提交假条','Request submitted'),t('假条还在审批中，今天的课仍按原记录计为缺勤。','Your request is pending. Today’s class still counts as an absence.')],
+    ['approved',t('老师批准','Request approved'),t('老师已批准。今天这节课从应到课次中扣除，实际出勤次数不变。','Approved leave removes today’s class from the denominator. The number of classes you attended stays the same.')],
+    ['resaved',t('老师再次保存点名表','Register saved again'),t('老师重新保存了全班考勤。系统跳过已批假的记录，你的请假仍然有效。','The teacher saved the class register again. The system skipped your approved leave, so it still stands.')],
+    ['cancelled',t('学生撤销假条','Request cancelled'),t('你撤销了假条。系统恢复了点名时的缺勤记录，这节课重新计入统计。','You cancelled the request. The original absence is back on the register and counts again.')]
   ];
   el.oninput=null;
-  el.innerHTML='<p class="mono">'+t('示例数据与预设回答，网页不调用模型。','Sample records and scripted replies. This demo makes no model calls.')+'</p>'
-    +'<p><strong>'+t('“我请了假，周一的数据库课还算缺勤吗？”','“I requested leave for Monday’s Databases class. Am I still marked absent?”')+'</strong></p>'
-    +'<div class="control"><label for="leave">'+t('假条状态','Request status')+'</label><select id="leave">'
-    +examples.map(([status],i)=>'<option value="'+i+'">'+status+'</option>').join('')+'</select></div>'
-    +'<div aria-live="polite"><p id="attendance"></p><p class="notice"></p></div>'
-    +'<p class="mono">'+t('参考资料 · 请假与考勤管理办法（示例）','Source · Sample leave and attendance policy')+'</p>';
+  el.innerHTML='<p>'+t('数据库课已上 10 次。前 9 次出勤 7 次、缺勤 2 次。今天点名时又记了一次缺勤。','Databases has met ten times. The student attended seven of the first nine classes and was marked absent again today.')+'</p>'
+    +'<div class="control"><label for="leave">'+t('查看进度','Stage')+'</label><select id="leave">'
+    +steps.map(([,label],i)=>'<option value="'+i+'">'+(i+1)+'. '+label+'</option>').join('')+'</select></div>'
+    +'<div aria-live="polite"><p id="attendance"></p><p id="teacher-note"></p><p class="notice"></p></div>'
+    +'<p class="mono">'+t('单门课模拟数据。助手回答为示例，网页不调用模型。','Sample data for one course. The replies are scripted and make no model calls.')+'</p>';
   function draw(){
-    const [,status,reply]=examples[Number($('#leave').value)];
-    el.querySelector('#attendance').textContent=t('5 月 11 日 · 数据库 · 考勤为','May 11 · Databases · ')+status;
-    el.querySelector('.notice').textContent=reply;
+    const [stage,,reply]=steps[Number($('#leave').value)];
+    const a=attendanceExample(previous,'absent',stage);
+    const status=a.current==='on_leave'?t('请假','On leave'):t('缺勤','Absent');
+    el.querySelector('#attendance').textContent=t('学生端 · '+status+'，出勤率 ','Student · '+status+' · Attendance ')+a.attended+' / '+a.counted+(a.rate*a.counted===100*a.attended?' = ':' ≈ ')+a.rate+'%';
+    el.querySelector('#teacher-note').textContent=t('教师端 · 累计缺勤 '+a.absent+' 次，','Teacher · '+a.absent+' absences · ')+
+      (a.flagged?t('列入提醒名单','Flagged for follow-up'):t('未达到 3 次提醒线','Below the three-absence threshold'));
+    el.querySelector('.notice').textContent=t('教务助手 · ','Assistant · ')+reply;
   }
   $('#leave').onchange=draw;
   draw();

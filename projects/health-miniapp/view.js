@@ -5,9 +5,12 @@ function weeklyDemo(el) {
   const weights=[64.1,64.3,null,63.8,64.2,64,64.1].flatMap((weight,i)=>weight?[{date:day(i),weight,createdAt:1}]:[]);
   el.innerHTML='<div class="demo-nav"><strong>12.15 — 12.21</strong><span class="mono">'+t('模拟周报','Example week')+'</span></div>'
     +'<div class="control"><label for="goal">'+t('每日目标','Daily goal')+'</label>'
-    +'<select id="goal"><option value="1750">1,750 kcal</option><option value="1400">1,400 kcal</option></select></div>'
+    +'<select id="goal"><option value="1500">1,500 kcal</option><option value="1750">1,750 kcal</option><option value="1400">1,400 kcal</option></select></div>'
     +'<p id="intake-score" class="notice" aria-live="polite"></p>'
-    +'<p class="mono">'+t('示例规则中，摄入量达到个人目标的 85% 至 115%，这一项得满分。','In this example, intake between 85% and 115% of the chosen goal earns all 20 points.')+'</p>'
+    +'<table class="scores"><thead><tr><th>'+t('摄入项','Intake points')+'</th><th>'+t('首页','Home')+'</th><th>'+t('详情页','Details')+'</th></tr></thead>'
+    +'<tbody><tr><th>'+t('重构前','Before')+'</th><td id="old-home"></td><td id="old-detail"></td></tr>'
+    +'<tr><th>'+t('共用规则后','Shared rule')+'</th><td id="new-home"></td><td id="new-detail"></td></tr></tbody></table>'
+    +'<p class="mono">'+t('旧首页把目标的 80% 至 120% 计为满分。重构后两页统一采用详情页的 85% 至 115%。','The old home screen gave full points at 80–120% of the goal. Both screens now use the details screen’s 85–115% range.')+'</p>'
     +'<div class="control"><button class="mini" id="meal"></button><button class="mini" id="weight"></button></div>'
     +'<div class="summary" aria-live="polite"><span>'+t('日均摄入','Daily average')+' <b id="average"></b></span><span>'+t('体重变化','Weight change')+' <b id="change"></b></span></div>'
     +'<div id="chart"></div><div class="legend"><i style="background:#f15026"></i>'+t('摄入','Food')+'<i style="background:#213b62"></i>'+t('运动消耗','Exercise')+' · kcal <i style="background:#158573"></i>'+t('体重','Weight')+' · kg</div>'
@@ -32,7 +35,7 @@ function weeklyDemo(el) {
       const x=76+61*i;
       g+=Art.rect(x-17,176-intake*.07,18,intake*.07,3,'#f15026')+Art.rect(x+4,176-exercise*.07,11,exercise*.07,3,'#213b62');
       g+=label(x,200,day.slice(-2));
-      if(weight===null){last=null;return}
+      if(weight===null) return;
       const p=[x,176-(weight-63.5)*140];
       if(last) g+=Art.line(last,p,'#158573',3);
       g+=Art.dot(...p,5,'#158573');
@@ -40,15 +43,18 @@ function weeklyDemo(el) {
     });
     $('#chart').innerHTML=Art.svg('0 0 520 215',g);
     $('#meal').textContent=meal?t('撤销加餐','Undo snack'):t('加餐 +460 kcal','Add 460 kcal');
-    $('#weight').textContent=weight?t('撤销体重更新','Undo weigh-in'):t('再记一次 64.5 kg','Log 64.5 kg');
+    $('#weight').textContent=weight?t('撤销体重更新','Undo weigh-in'):t('资料中改为 64.5 kg','Update profile to 64.5 kg');
     const end=rows[6];
     const goal=Number($('#goal').value);
     const percent=(end.intake/goal*100).toFixed(1);
     const points=intakePoints(end.intake,goal);
+    const oldHome=legacyHomePoints(end.intake,goal);
+    $('#old-home').textContent=oldHome;
+    $('#old-detail').textContent=$('#new-home').textContent=$('#new-detail').textContent=points;
     $('#intake-score').textContent=t(
-      '21 日摄入 '+end.intake+' kcal，达到目标的 '+percent+'%。摄入项得 '+points+' 分，满分 20 分。',
-      'Dec 21 · '+end.intake+' kcal is '+percent+'% of the goal. The intake score is '+points+' out of 20.'
-    );
+      '21 日摄入 '+end.intake+' kcal，达到目标的 '+percent+'%。',
+      'Dec 21 · '+end.intake+' kcal is '+percent+'% of the goal. ')+
+      (oldHome===points?t('这次两套规则给分一致。','Both rules agree on this entry.'):t('旧版首页和详情相差 '+Math.abs(oldHome-points)+' 分。','The old screens disagree by '+Math.abs(oldHome-points)+' points.'));
     $('#day-summary').textContent='12.21  ·  '+t('摄入 ','Food ')+end.intake+' kcal · '+t('运动 ','Exercise ')+end.exercise+' kcal · '+end.weight+' kg';
   }
   $('#goal').onchange=draw;

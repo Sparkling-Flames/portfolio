@@ -36,4 +36,10 @@ function intakePoints(intake, target) {
   if (ratio >= .7 && ratio <= 1.3) return 10;
   return -10;
 }
-if (typeof module !== 'undefined') module.exports = {weeklyReport, intakePoints};
+// The earlier home screen had a wider full-credit band than the detail screen.
+function legacyHomePoints(intake, target) {
+  if (!intake) return 0;
+  const ratio = intake / target;
+  return ratio >= .8 && ratio <= 1.2 ? 20 : 10;
+}
+if (typeof module !== 'undefined') module.exports = {weeklyReport, intakePoints, legacyHomePoints};

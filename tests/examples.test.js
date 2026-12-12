@@ -1,8 +1,8 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const T = require('../projects/tablut/demo');
-const {weeklyReport: weekly, intakePoints} = require('../projects/health-miniapp/demo');
-const conflict = require('../projects/ai-ems/demo');
+const {weeklyReport: weekly, intakePoints, legacyHomePoints} = require('../projects/health-miniapp/demo');
+const {conflict, attendanceExample, saveAttendance} = require('../projects/ai-ems/demo');
 const {projectCorner:project, wallEvidence} = require('../projects/panolayout/demo');
 
 test('two shared endpoints may have zero supporting wall segments', () => {
@@ -62,6 +62,24 @@ test('a new goal changes the intake component without changing the record', () =
   assert.equal(intakePoints(1710,1400),10);
   assert.equal(intakePoints(0,1750),0);
   assert.deepEqual([.7,.85,1.15,1.30,1.31].map(r=>intakePoints(Math.round(2000*r),2000)),[10,20,20,10,-10]);
+});
+
+test('the earlier screens disagreed within the narrow band around 82 percent', () => {
+  assert.equal(legacyHomePoints(1640,2000),20);
+  assert.equal(intakePoints(1640,2000),10);
+  assert.equal(intakePoints(1700,2000),legacyHomePoints(1700,2000));
+});
+
+test('approved leave changes the denominator and teacher follow-up count', () => {
+  const history=[...Array(7).fill('present'),'absent','absent'];
+  const step=stage=>attendanceExample(history,'absent',stage);
+  assert.deepEqual(step('pending'),{current:'absent',attended:7,counted:10,rate:70,absent:3,flagged:true});
+  assert.deepEqual(step('approved'),{current:'on_leave',attended:7,counted:9,rate:78,absent:2,flagged:false});
+  assert.equal(saveAttendance('late','present'),'present');
+  assert.equal(saveAttendance('on_leave','absent'),'on_leave');
+  assert.deepEqual(step('resaved'),step('approved'));
+  assert.deepEqual(step('cancelled'),step('pending'));
+  assert.equal(attendanceExample(history,'late','cancelled').current,'late');
 });
 
 test('touching intervals, shared room or cohort, cancellation and editing', () => {

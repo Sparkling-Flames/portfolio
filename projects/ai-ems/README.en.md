@@ -4,21 +4,39 @@
 
 **May 2026 · Team project · Vue 3, uni-app, uniCloud, DeepSeek / OpenAI**
 
-## Explaining an attendance entry
+## One request, two views
 
-“I requested leave for Monday’s Databases class. Am I still marked absent?” A useful answer needs the school’s policy, the approval status and the attendance entry for that class.
+A student wants to know whether a particular absence still counts. A teacher approves leave while an older copy of the class register is open. Saving that copy could quietly undo the approval.
 
-Our team connected **DeepSeek and OpenAI** through a uniCloud function. The assistant uses retrieval-augmented generation (RAG). It ranks material by keyword and title matches, passes up to three results to the selected model and includes records for the user’s role and recent conversation history. Students can see the top source title and ask a follow-up such as “What if I cancel the request?”
+We connected the student’s attendance rate, class register and teacher’s follow-up list to the same attendance entry. Students can see the effect of an approval and teachers avoid editing the register a second time.
 
-**Approval changes the records the assistant can consult.** Here is one class at three stages.
+## How this compares with published university workflows
 
-| Request | Attendance | What happened |
-| --- | --- | --- |
-| Pending | Absent | Submitting the request kept the teacher’s original entry. |
-| Approved | On leave | Approval saved the prior status and source, then updated the session. |
-| Cancelled | Absent | Cancellation restored the earlier entry. |
+[Jiangxi Science & Technology Normal University](https://www.jxstnu.edu.cn/info/1011/75761.htm) describes a knowledge-base assistant for staff and students. [Guangzhou Institute of Science and Technology](https://www.gzist.edu.cn/info/1038/13605.htm) describes syncing leave with classroom check-in. [Guangxi University](https://net.gxu.edu.cn/info/1452/3342.htm) documents attendance alerts.
 
-A student originally marked late would return to that status instead. The public demo uses fictional records and scripted replies, with no calls to a model.
+AI-EMS brings these steps together around a single request. We paid particular attention to two cases.
+
+- **An older register is saved after approval.** The teacher interface locks approved leave. The cloud function checks again and skips the entry even if an old form still says absent.
+- **The student cancels approved leave.** Approval saves the earlier status and its source. Cancellation restores both, so a late arrival stays a late arrival.
+
+## How one request changes the numbers
+
+In the [demo](https://sparkle0825.top/?lang=en#timetable), a student attended seven of ten Databases classes and requested leave for the last absence.
+
+| Action | Student attendance | Absences seen by the teacher | Flagged |
+| --- | --- | --- | --- |
+| Request pending | 7 / 10 = 70% | 3 | Yes |
+| Teacher approves | 7 / 9 ≈ 78% | 2 | No |
+| Teacher saves the register again | 7 / 9 ≈ 78% | 2 | No |
+| Student cancels | 7 / 10 = 70% | 3 | Yes |
+
+Approval removes a class from the denominator. The student still attended seven classes. The teacher dashboard flags students with at least three absences across the courses they teach. This example uses one course.
+
+## What the assistant adds
+
+We connected DeepSeek and OpenAI through a uniCloud function. The assistant retrieves up to three references by keyword and title, then combines them with the student’s leave records, attendance and recent conversation. The student can see the first source title and ask a follow-up such as “What if I cancel?”
+
+The demo uses fictional records and scripted replies. The [example code](demo.js) computes the attendance rate and follow-up flag locally. The page makes no model calls.
 
 ## My contribution to scheduling
 
