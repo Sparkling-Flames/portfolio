@@ -10,8 +10,8 @@ const projects = [
     tech: 'Electron · React · Three.js · SQLite',
     brief: t('多人独立标注同一张全景图，平台实时生成三维房间。我设计的算法将各份轮廓自动对齐，复核者可以直接看出哪段墙、哪处门洞画得不一样。',
       'PanoLayout builds a 3D room as each person traces a 360° panorama. I designed the algorithm that aligns their drawings so reviewers can spot differences in walls and doorways.'),
-    images: [['projects/panolayout/assets/editor.jpg', t('全景图上的房间轮廓与右侧同步生成的三维模型', 'A room traced on a panorama with its live 3D reconstruction alongside')]],
-    caption: t('PanoLabel 编辑器 · 自建室内全景', 'PanoLabel editor · Synthetic interior'),
+    images: [['projects/panolayout/assets/editor.jpg?v=9', t('全景图上的房间轮廓与右侧同步生成的三维模型', 'A room traced on a panorama with its live 3D reconstruction alongside')]],
+    caption: t('PanoLabel 编辑器 · 实拍全景来自 Poly Haven', 'PanoLabel editor · Panorama by Poly Haven'),
     sections: [
       [t('同一张图，多人独立标注', 'Independent views of the same room'),
        t('PanoAnnotator 侧重修正预测布局，ZInD 的流程把多个视角拼成户型图。PanoLayout 让多人在同一张未经标注的全景图上独立绘制，保留每个人对空间边界的判断。',
@@ -47,8 +47,8 @@ const projects = [
     brief: t('教务助手把校规和个人记录放在一起查。学生能看到一张假条如何影响自己的出勤率，老师可以按课程查看匿名评教的六项评分和文字反馈。',
       'The AI assistant combines university policies with individual records. Students can check how approved leave affects their attendance. Teachers can review six course ratings alongside anonymous comments.'),
     images: [
-      ['projects/ai-ems/assets/assistant.png', t('学生查询请假如何影响考勤，回答附带校规出处', 'The assistant explains an approved absence and cites the attendance policy')],
-      ['projects/ai-ems/assets/reviews.png', t('教师查看课程评教的六项评分', 'Course reviews with six rating dimensions')]
+      ['projects/ai-ems/assets/assistant.png?v=9', t('学生查询请假如何影响考勤，回答附带校规出处', 'The assistant explains an approved absence and cites the attendance policy')],
+      ['projects/ai-ems/assets/reviews.png?v=9', t('教师查看课程评教的六项评分', 'Course reviews with six rating dimensions')]
     ],
     caption: t('教务助手与课程评教 · 示例数据', 'Student assistant and course evaluations · Sample data'),
     sections: [
@@ -68,8 +68,8 @@ const projects = [
     brief: t('饮食、运动和体重只需记录一次，就能同时用于当天评分和一周回顾。我在团队 2024 年初版的基础上开发了七日周报，把每天的热量摄入、运动消耗和体重变化放在一起看。',
       'Daily entries update a personal score and a seven-day report. Building on our first version from 2024, I developed the weekly view that brings food intake, exercise and weight trends together.'),
     images: [
-      ['projects/health-miniapp/assets/home.png', t('小程序首页的个人评分与当天记录', 'Daily score and personal activity overview')],
-      ['projects/health-miniapp/assets/report.png', t('七日热量摄入、运动消耗和体重趋势', 'Seven days of calorie intake, activity and weight')]
+      ['projects/health-miniapp/assets/home.png?v=9', t('小程序首页的个人评分与当天记录', 'Daily score and personal activity overview')],
+      ['projects/health-miniapp/assets/report.png?v=9', t('七日热量摄入、运动消耗和体重趋势', 'Seven days of calorie intake, activity and weight')]
     ],
     caption: t('每日概览与七日周报 · 示例数据', 'Daily overview and weekly report · Sample data'),
     sections: [
@@ -85,7 +85,7 @@ const projects = [
 
 if (chinese) {
   document.documentElement.lang = 'zh-CN';
-  document.title = 'Jiawei Zhang · 项目选集';
+  document.title = 'Jiawei Zhang · 部分项目选集';
   document.querySelectorAll('[data-zh]').forEach(el => el.textContent = el.dataset.zh);
   $('.close').setAttribute('aria-label', '关闭');
 }
@@ -113,7 +113,7 @@ function results() {
 
 function media(p, full = false) {
   if (p.key === 'tablut') return results();
-  const images = !full && p.key === 'timetable' ? p.images.slice(0,1) : p.images;
+  const images = p.images;
   const shots = images.map(([src, alt]) => `<img src="${src}" alt="${alt}">`).join('');
   if (full && p.key === 'panorama') {
     return `<button class="screens panorama" aria-label="${t('缩放编辑器截图', 'Zoom editor image')}" aria-pressed="false">${shots}</button>`;

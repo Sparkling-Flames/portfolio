@@ -6,7 +6,7 @@
 
 <img src="assets/home.png" width="38%" alt="Daily health score and activity overview"> <img src="assets/report.png" width="38%" alt="Weekly intake, exercise and weight charts">
 
-*Daily overview and weekly report components with sample records.*
+*Daily overview and weekly report pages rendered offline with sample records.*
 
 ## 2024 · Daily tracking
 

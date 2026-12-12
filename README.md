@@ -6,7 +6,7 @@
 
 **Offline 3D annotation and review for 360° panoramas.** Several people can trace the same room independently. I developed a method for aligning their drawings so a reviewer can compare individual walls and doorways, even when the drawings have different numbers of corners.
 
-[![PanoLabel editor showing a synthetic interior and the reconstructed 3D room](projects/panolayout/assets/editor.jpg)](https://sparkle0825.top/#panorama)
+[![PanoLabel editor showing an indoor panorama and the reconstructed 3D room](projects/panolayout/assets/editor.jpg)](https://sparkle0825.top/#panorama)
 
 Electron · React · Three.js · SQLite &nbsp; · &nbsp; [Annotation and review workflow](projects/panolayout/)
 

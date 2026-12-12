@@ -1,5 +1,5 @@
 :root {
-  --paper:#fdfdfb;
+  --paper:#faf9f6;
   --ink:#14233b;
   --text:#35445b;
   --muted:#53647a;
@@ -24,8 +24,22 @@ nav a:hover,footer a:hover,button:hover,.links a:hover {color:var(--link);text-d
 .heading {margin:29px 0 17px}
 .heading h2 {font-size:21px;letter-spacing:-.025em}
 .heading span,.title span,.links,figcaption,footer {font-size:14px;color:var(--muted)}
-#projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:47px 36px}
-.project {display:flex;flex-direction:column;min-width:0}
+#projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.fields {font-size:15px;color:var(--muted);margin-top:7px}
+nav a {background:var(--ink);color:white;padding:9px 16px;border-radius:8px}
+nav a:hover {background:#294969;color:white;text-decoration:none}
+.heading h2 {display:flex;align-items:center;gap:11px}
+.heading h2::before {content:"";width:4px;height:20px;border-radius:3px;background:#bb583a}
+.project {display:flex;flex-direction:column;min-width:0;border:1px solid #dfe2e4;background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #29374906}
+.project .title,.project p,.project .links {margin-inline:clamp(15px,2vw,24px)}
+.project .links {padding-bottom:18px}
+.project p {padding-bottom:16px}
+.project .links {border-top:1px solid #e9ecef}
+.project:first-child .title span {background:#e7f4ee;color:#246456;border-radius:6px;padding:3px 9px;font-weight:600}
+@media (prefers-reduced-motion:no-preference) {
+  .project {transition:box-shadow .2s,transform .2s}
+  .project:hover {transform:translateY(-3px);box-shadow:0 9px 22px #182d4512}
+}
 .title {margin:18px 0 9px;flex-wrap:wrap;gap:6px 12px}
 .title span {font-size:13px}
 h3 {font-size:clamp(21px,2.05vw,25px);font-weight:650;letter-spacing:-.025em}
@@ -36,7 +50,7 @@ p {color:var(--text);line-height:1.65}
 .links b,.links a {font-weight:600;color:var(--link);font-size:14px}
 .project:hover .links b {text-decoration:underline;text-underline-offset:4px}
 .project:hover h3 {color:var(--link)}
-.cover {aspect-ratio:1.92;overflow:hidden;container-type:inline-size;border-radius:10px}
+.cover {aspect-ratio:1.92;overflow:hidden;container-type:inline-size;border-radius:10px 10px 0 0}
 .cover>div {height:100%}
 .screens {display:flex;align-items:center;justify-content:center;gap:4%;background:#eaf0f7}
 img {display:block;min-width:0;height:auto;max-width:100%}
@@ -44,9 +58,10 @@ img {display:block;min-width:0;height:auto;max-width:100%}
 .panorama {background:#edf1f4}
 .panorama img {width:100%;border:1px solid #d6dee7}
 .cover .panorama img {height:100%;border-radius:10px}
-.cover .timetable img {width:79%}
+.cover .timetable img {width:44%;border-radius:6px}
+.cover .timetable {gap:3%}
 .weekly {background:#e2f1ec}
-.cover .weekly img {height:94%;border-radius:3cqw}
+.cover .weekly img {height:91%;border-radius:2cqw}
 .score {background:#152944;color:white;display:flex;flex-direction:column;padding:0 7%;font-variant-numeric:tabular-nums}
 .score span {display:block;color:#e2eaf3;font-size:clamp(12px,2.95cqw,18px);line-height:1.32}
 .record {display:flex;align-items:center;justify-content:space-between;gap:6%;flex:1}
@@ -72,7 +87,7 @@ figure .record span {max-width:53%}
 button.panorama {width:100%;cursor:zoom-in}
 button.panorama:hover {text-decoration:none}
 button.panorama[aria-pressed=true] {overflow:auto;justify-content:start;cursor:zoom-out}
-button.panorama[aria-pressed=true] img {min-width:1240px;max-width:none}
+button.panorama[aria-pressed=true] img {min-width:1440px;max-width:none}
 figure .weekly {padding:18px}
 figure .weekly img {width:min(46%,312px);border-radius:14px}
 figure .timetable {padding:18px;gap:2.5%}
@@ -91,7 +106,11 @@ article .links {border-top:1px solid var(--line);padding-top:17px}
 @media(max-width:760px) {
   .wrap {max-width:560px}
   header.wrap {padding:18px 0 15px}
-  nav {font-size:14px;gap:17px}
+  header.wrap {position:relative;display:block}
+  header nav {position:absolute;top:16px;right:0}
+  .fields {font-size:13px}
+  nav a {padding:7px 10px}
+  nav {font-size:14px;gap:15px}
   .heading {margin:20px 0 13px}
   .heading h2 {font-size:19px}
   #projects,.columns {grid-template-columns:minmax(0,1fr)}
@@ -104,13 +123,12 @@ article .links {border-top:1px solid var(--line);padding-top:17px}
   article {padding:16px}
   figure .score {aspect-ratio:1.92}
   figure .timetable {flex-direction:column;gap:14px;padding:12px}
-  figure .timetable img {width:100%;max-width:504px}
+  figure .timetable img {width:100%;max-width:756px}
   figure .weekly {padding:10px}
   figure .record {justify-content:space-between}
   figure .stats {padding:5% 0 6%}
 }
 @media(max-width:450px) {
-  .cover .timetable img {width:88%}
   .stats span {font-size:11px}
   .title h3 {font-size:20px}
   figure .weekly {flex-direction:column;gap:12px}

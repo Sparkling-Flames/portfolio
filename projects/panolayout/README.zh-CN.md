@@ -6,7 +6,7 @@
 
 ![PanoLabel 全景标注与三维预览界面](assets/editor.jpg)
 
-*PanoLabel 编辑器，使用自建室内全景。标注者在左侧点选墙角，右侧三维模型同步更新。*
+*PanoLabel 编辑器，使用 Poly Haven 的 [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 实拍全景（[CC0](https://polyhaven.com/license)）。标注者在左侧点选墙角，右侧三维模型同步更新。*
 
 ## 两款离线桌面应用
 

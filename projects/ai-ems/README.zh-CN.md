@@ -6,7 +6,7 @@
 
 <img src="assets/assistant.png" width="48%" alt="教务助手结合假条解释考勤"> <img src="assets/reviews.png" width="48%" alt="课程评教的六项评分">
 
-*学生端问答与课程评教组件，使用示例数据。*
+*学生端问答与课程评教页面，离线加载示例数据。*
 
 ## 面向师生的智能助手
 

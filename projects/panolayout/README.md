@@ -6,7 +6,7 @@
 
 ![PanoLabel displaying a traced panorama and a live 3D model](assets/editor.jpg)
 
-*PanoLabel editor with a synthetic interior. The 3D model updates as the annotator marks corners.*
+*PanoLabel editor with [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02), a [CC0](https://polyhaven.com/license) panorama from Poly Haven. The 3D model updates as the annotator marks corners.*
 
 ## Two offline desktop apps
 

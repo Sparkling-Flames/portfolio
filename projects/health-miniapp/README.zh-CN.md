@@ -6,7 +6,7 @@
 
 <img src="assets/home.png" width="38%" alt="每日健康评分和运动概览"> <img src="assets/report.png" width="38%" alt="一周摄入、消耗与体重曲线">
 
-*每日概览与七日周报组件，使用示例记录。*
+*每日概览与七日周报页面，离线加载示例记录。*
 
 ## 2024 年 · 日常记录
 

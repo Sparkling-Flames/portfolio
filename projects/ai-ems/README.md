@@ -6,7 +6,7 @@
 
 <img src="assets/assistant.png" width="48%" alt="The assistant explaining how approved leave affects attendance"> <img src="assets/reviews.png" width="48%" alt="Six ratings in the course evaluation view">
 
-*Student assistant and course evaluation components with sample data.*
+*Student assistant and course evaluation pages rendered offline with sample data.*
 
 ## An assistant for students and teachers
 
