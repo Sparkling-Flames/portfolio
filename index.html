@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sparkling Flames 的开发作品集。复盘一手 Tablut，试试健康周报、排课冲突检测与全景墙角投影。">
+  <meta name="referrer" content="no-referrer">
+  <title>Sparkling Flames · 开发作品集</title>
+  <link rel="icon" href="spark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="examples/tablut.js"></script>
+  <script defer src="examples/weekly.js"></script>
+  <script defer src="examples/timetable.js"></script>
+  <script defer src="examples/panorama.js"></script>
+  <script defer src="illustrations.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="spark.svg" alt="" width="32" height="32">Sparkle</a>
+    <nav>
+      <a class="desktop" href="#work" data-en="Work">项目</a>
+      <a class="desktop" href="#log" data-en="Timeline">开发历程</a>
+      <button id="language" type="button" data-en="中文" aria-label="Switch language">EN</button>
+      <a class="github" href="https://github.com/Sparkling-Flames/portfolio" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.25.8-.55v-2c-3.2.7-3.9-1.35-3.9-1.35-.5-1.3-1.27-1.66-1.27-1.66-1.04-.71.08-.7.08-.7 1.15.09 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.45.11-3.03 0 0 .97-.31 3.15 1.18a11 11 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.24 2.74.12 3.03a4.4 4.4 0 0 1 1.18 3.08c0 4.4-2.69 5.36-5.25 5.65.41.36.78 1.05.78 2.13v3c0 .3.21.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <div class="eyebrow"><i></i><span data-en="Engineering portfolio">开发作品集</span><span class="slash">/</span>2025–26</div>
+        <h1>Sparkling<br><em>Flames</em><span>.</span></h1>
+        <p data-en="I build mini programs and scheduling tools. Lately I’ve been teaching a board game engine to spot its own mistakes.">我做过健康小程序和教务系统。最近在研究一个问题，能不能让棋类程序在落子前发现自己的失误？</p>
+        <div class="actions">
+          <a href="#work" class="primary"><span data-en="View projects">浏览项目</span> <b aria-hidden="true">↓</b></a>
+          <a href="#tablut" class="text-link"><span data-en="Replay move 27">复盘第 27 手</span> ↗</a>
+        </div>
+      </div>
+      <figure>
+        <a class="board" id="board" href="#tablut" aria-label="Tablut"></a>
+        <figcaption><span class="mono">TABLUT <b>/</b> 27</span>
+          <div class="switch" id="choice">
+            <button data-en="Candidate">原候选</button><button data-en="Played" aria-pressed="true">实战改手</button>
+          </div>
+          <output id="move" class="mono"></output>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="work" class="section">
+      <div class="section-title"><h2 data-en="Selected projects">项目选集</h2><span class="mono">01 — 04</span></div>
+      <div id="projects"></div>
+    </section>
+    <section id="log" class="section">
+      <div class="section-title"><h2 data-en="Timeline">开发历程</h2><span class="mono">2025 — 26</span></div>
+      <div id="milestones"></div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><img src="spark.svg" width="25" height="25" alt="">Sparkling Flames</a>
+    <a href="https://github.com/Sparkling-Flames/portfolio" target="_blank" rel="noopener" class="text-link"><span data-en="Browse the source">作品集源码</span> ↗</a>
+  </footer>
+  <dialog id="detail" aria-labelledby="case-title">
+    <div class="dialog-head"><span id="case-number" class="mono"></span><button class="close" aria-label="关闭 / Close">×</button></div>
+    <article></article>
+  </dialog>
+  <noscript>请启用 JavaScript 运行演示，或查看 README.md。 · Enable JavaScript to try the demos.</noscript>
+</body>
+</html>
