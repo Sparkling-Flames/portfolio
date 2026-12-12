@@ -13,9 +13,9 @@ function wallDemo(el) {
     ['X','Y','Z'].map(turn=>({ring:['A',turn,'B','C','D']}))
   ];
   const labels = {intervening:t('另有转角','Extra turn'),wall:t('直接连墙','Wall'),doorway:t('门洞封口','Doorway')};
-  el.innerHTML='<div class="control"><label for="preset">'+t('合成原稿','Sample set')+'</label>'
+  el.innerHTML='<div class="control"><label for="preset">'+t('示例','Example')+'</label>'
     +'<select id="preset"><option value="0">'+t('三种画法','Three interpretations')+'</option><option value="1">'
-    +t('各有一个转角','Three extra turns')+'</option></select></div><div class="outlines"></div><p class="notice" aria-live="polite"></p>';
+    +t('三人都画了转角','Three extra turns')+'</option></select></div><div class="outlines"></div><p class="notice" aria-live="polite"></p>';
   function draw(){
     const drafts = presets[Number($('#preset').value)];
     const result = wallEvidence(drafts,'A','B');
@@ -32,7 +32,7 @@ function wallDemo(el) {
       return '<div>'+Art.svg('0 0 152 125',g)+labels[kind]+'</div>';
     }).join('');
     el.querySelector('.notice').textContent=t(
-      result.both+' 份原稿都有 A 和 B，直接连墙的有 '+result.walls+' 份。'+(result.walls?'虚线只用来封闭门洞。':'每份原稿都在两点之间多画了一个角。'),
+      result.both+' 个人都标了 A 和 B。'+(result.walls?'只有中间那份把它们连成一面墙。右图的虚线标的是门洞。':'三份图都在中间画了转角，没人把 A 和 B 直接连成一面墙。'),
       'Both corners appear in all '+result.both+' drawings. '+(result.walls?'Only one shows a direct wall. The dashed line closes a doorway.':'None shows a direct wall. Every drawing has a turn between A and B.'));
   }
   $('#preset').onchange=draw;

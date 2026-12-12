@@ -4,12 +4,18 @@ function weeklyDemo(el) {
   const exercise=[270,440,0,320,260,480,220].map((calories,i)=>({date:day(i),calories}));
   const weights=[64.1,64.3,null,63.8,64.2,64,64.1].flatMap((weight,i)=>weight?[{date:day(i),weight,createdAt:1}]:[]);
   el.innerHTML='<div class="demo-nav"><strong>12.15 — 12.21</strong><span class="mono">'+t('模拟周报','Example week')+'</span></div>'
+    +'<div class="summary" aria-live="polite"><span>'+t('日均摄入','Daily average')+' <b id="average"></b></span><span>'+t('体重变化','Weight change')+' <b id="change"></b></span></div>'
     +'<div id="chart"></div><div class="legend"><i style="background:#f15026"></i>'+t('摄入','Food')+'<i style="background:#213b62"></i>'+t('运动消耗','Exercise')+' · kcal <i style="background:#158573"></i>'+t('体重','Weight')+' · kg</div>'
     +'<div class="control"><button class="mini" id="meal"></button><button class="mini" id="weight"></button></div><p class="notice" aria-live="polite"></p>';
   let meal=false,weight=false;
   function draw(){
     const rows=weeklyReport(day(6),meal?[...meals,{consumedAt:day(6),calories:460}]:meals,exercise,
       weight?[...weights,{date:day(6),weight:64.5,createdAt:2}]:weights);
+    const average=Math.round(rows.reduce((sum,row)=>sum+row.intake,0)/rows.length);
+    const measured=rows.filter(row=>row.weight!==null);
+    const delta=measured.length>1?measured.at(-1).weight-measured[0].weight:null;
+    $('#average').textContent=average+' kcal';
+    $('#change').textContent=delta===null?'—':(delta>0?'+':'')+delta.toFixed(1)+' kg';
     let g='';
     const label=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="15" fill="#536079">'+v+'</text>';
     for(let i=0;i<3;i++) {

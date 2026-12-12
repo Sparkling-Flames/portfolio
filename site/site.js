@@ -4,36 +4,47 @@ const t = (zh,en) => lang === 'zh' ? zh : en;
 const repository = 'https://github.com/Sparkling-Flames/portfolio';
 const cases = [
   {
-    key:'weekly', folder:'health-miniapp', date:'2024–2025', tech:'Vue 3 · uni-app · uniCloud · Canvas',
-    title:t('健康记录小程序','Health mini program'), kind:t('团队项目','Team project'),
-    brief:t('在 2024 年初版上继续开发，把饮食、运动和体重汇成一张七日趋势图。','I extended our 2024 app with a seven-day chart of meals, workouts and weight.'),
-    intro:t('2024 年，我们团队做出了第一版健康小程序。2025 年 12 月，我在初版上继续开发，负责七日周报的云函数和图表。','My team built the first version in 2024. In December 2025, I developed the cloud function and charts for a new weekly report.'),
-    note:t('试着在 21 日加一餐，再称一次体重。摄入量增加 460 kcal，体重只保留最新值。图中用模拟记录，17 日没有称重，网页用断线标出空缺。','Add a snack and log a second weigh-in on the 21st. The report adds 460 kcal to intake and keeps the latest weight. The gap on the 17th marks a missing weigh-in in this sample.'),
+    key:'weekly', folder:'health-miniapp', tech:'Vue 3 · uni-app · uniCloud · Canvas',
+    title:t('健康记录小程序','Health mini program'), kind:t('团队项目 · 2024–2025','Team project · 2024–2025'),
+    brief:t('2024 年，我们做了第一版微信小程序，按饮食和运动记录估算热量。后来我在初版上增加了七日周报，用户补记一餐或修改体重，当天的图表和整周统计会一起更新。','The app estimates calories from meals and exercise. I extended our 2024 prototype with a weekly report that puts food, activity and weight on the same timeline.'),
+    intro:t('小程序按食物分量估算摄入量，按运动强度、时长和体重估算运动消耗。2025 年，我在团队初版的基础上开发了周报云函数和图表页面。','The app estimates intake from portion sizes and exercise expenditure from intensity, duration and body weight. In 2025 I built the reporting function and charts for our team’s original app.'),
+    detail:t('补记昨天的晚餐，周报会把热量加回昨天。早晚各称一次体重，图上则只显示当天最新的读数。周报还会计算日均摄入和首末两次有效称重的差值。','I added up meals and workouts by day and kept the last weight update for each date. The report calculates average daily intake and the difference between the first and last recorded weights.'),
+    example:t('七日周报 · 模拟数据','Sample weekly report'),
+    note:t('在 21 日加一餐，看看日均摄入变了多少。再记一次体重，图上的最后一个点会随之移动。','Add a snack on the 21st to update the daily average. Log a second weigh-in to move the last point on the chart.'),
+    action:t('查看七日周报','Explore the report'),
     demo:weeklyDemo
   },
   {
-    key:'timetable', folder:'ai-ems', date:'2026.05', tech:'Vue 3 · uni-app · uniCloud',
-    title:t('AI-EMS 教务系统','AI-EMS scheduling'), kind:t('团队项目','Team project'),
-    brief:t('把周期课程展开到每个上课日，在保存课表前找出教室和学生的时间冲突。','I checked recurring classes for room and cohort conflicts before the timetable was saved.'),
-    intro:t('我负责排课冲突检测。云函数按每周的上课时间生成具体课次，再逐日检查教室和学生。下面这节课占用 A 教室到 10:00，可以试试换教室或改时间。','I built the conflict check for a teaching platform. A cloud function expands weekly classes into dated sessions and checks each room and cohort. Try rescheduling the second class.'),
-    note:t('换到 B 教室可以避开教室冲突。如果两门课面向同专业、同年级的学生，还要错开时间。把新课调到 10:00，两班就能先后使用 A 教室。','Switching to room B frees up the room, but students in the same major and year still need separate times. At 10:00 both classes can use room A back to back.'),
+    key:'timetable', folder:'ai-ems', tech:'Vue 3 · uni-app · uniCloud',
+    title:t('AI-EMS 教务系统','AI-EMS academic management'), kind:t('团队项目 · 2026','Team project · 2026'),
+    brief:t('教务助手会查阅校规，结合学生本人的课表和考勤作答，并附上出处。我负责排课检查，把整学期的安排逐节核对，找出教室占用和学生撞课的具体时段。','The assistant cites school policies and checks the student’s own timetable and attendance. I built the checks that pinpoint room and student conflicts across the term.'),
+    intro:t('学生请一次假，可能涉及好几门课。系统把假条关联到具体课次，批准后逐节更新考勤，撤销时恢复原记录。教务助手还能结合校内规定和学生本人的课表、考勤回答问题。','One absence can span several classes. Approval updates attendance for each affected session. Cancelling leave restores the previous records. An academic assistant draws on school policies and the student’s own timetable and attendance.'),
+    detail:t('我负责排课冲突检测。两门课都写着“周一上午”，却可能分属不同教学周。我在云函数里按实际日期逐节核对，保存前就能指出哪一天、哪个时段占用了同一间教室，或让同专业同年级的学生撞课。','I built the scheduling check. Two Monday classes can share a time slot if they run in different weeks. The cloud function checks each date and flags the time and type of conflict before staff save the schedule.'),
+    example:t('排课检查 · 模拟课表','Try a scheduling change'),
+    note:t('把新课换到 B 教室，再选计算机二年级。教室空出来了，但这批学生还在上课。','Move the new class to room B and select CS year 2. The room is free, but the students are still in class.'),
+    action:t('试排一节课','Try scheduling a class'),
     demo:scheduleDemo
   },
   {
-    key:'tablut', folder:'tablut', date:'2026.11', tech:'Python · PUCT · NumPy',
-    title:t('Tablut 对弈程序','Tablut game engine'),kind:t('计算智能课程项目','Computational intelligence'),
-    brief:t('每方整局只有 60 秒。我给攻守双方设计了不同的策略。攻方在落子前检查对手能否突围，守方用自我对弈数据估计局面。','With 60 seconds per side for the entire game, I used a tactical check on attack and a model trained on self-play for defence.'),
-    intro:t('攻方要抓住王，守方只要护送王到边线就能赢。我用 PUCT 搜索走法，根据剩余时间和预计步数分配每一步的用时。','The attackers try to capture the king. The defenders win by reaching an edge. I used PUCT search and allocated time by estimating how many turns remained.'),
-    detail:t('<p><strong>攻方</strong>在落子前检查王能否在一手或三手内逃脱。对阵 8 种守方程序，32 局取得 26 胜、2 和、4 负。</p><p><strong>守方</strong>用自我对弈数据训练局面评估模型。在相同的 14 局赛程中，重训版拿到 23 分，普通 PUCT 拿到 14 分，满分 28 分。</p><h3>实战复盘 · 第 27 手</h3>','<p><strong>Attack.</strong> I checked whether the king could force an escape in one or three plies. Against eight defending agents, my attacker won 26 games, drew two and lost four.</p><p><strong>Defence.</strong> I trained a position evaluator on self-play games. In a separate 14-game comparison, the retrained defender scored 23/28 and standard PUCT scored 14/28.</p><h3>Game replay · Ply 27</h3>'),
+    key:'tablut', folder:'tablut', tech:'Python · NumPy · PUCT',
+    title:t('Tablut 对弈引擎','Tablut game engine'),kind:t('博弈搜索 · 自我对弈','Game tree search · Self-play'),
+    brief:t('受围棋程序 KataGo 启发，我把更多时间留给难分高下的几手棋，并设计了动态反驳算法，专门检查国王能否强行突围。对阵两款公开源码的 Tablut 引擎，执攻 16 战全胜。','Inspired by the Go engine KataGo, I gave close decisions more thinking time. I designed a dynamic refutation search to catch forced escapes. It won all 16 games as attacker against two publicly available Tablut engines.'),
+    intro:t('Tablut 的攻方要抓住国王，守方只要把国王送到棋盘边缘就赢。每方整局只有 60 秒。程序会重点推演最有希望的几手棋。如果对手走了预想中的第二招或第三招，之前算过的变化也能接着用。','The attackers must capture the king, while the defenders win by reaching any edge. Each side has 60 seconds for the whole game. The engine explores promising lines in depth and reuses prior work even when the opponent plays the second or third choice.'),
+    detail:t('我给攻方设计了“动态反驳”算法。程序选好一招后，会试着替守方找出一条三手内必胜的逃生路线。如果攻方怎么堵都没用，程序就会检查其他走法。守方则用自我对弈训练的模型判断突围机会。','I added a check I call dynamic refutation. Even a move that wins in most lines can let the king force an escape within three plies. If every block fails, the attacker checks alternatives. On defence, a model trained on self-play estimates the chances of breaking out.'),
+    result:t('统一规则后，我的程序执攻，对 Kurz 和 Randy Li 的引擎各赢 8 局。第二轮对阵 8 种对手，共 26 胜、2 和、4 负，其中包含对这两款引擎的 8 局。','Playing as attacker under the same rules, my engine went 8–0 against Kurz and 8–0 against Randy Li across two rounds. The second round covered eight opponents, with 26 wins, 2 draws and 4 losses, including eight wins against those two engines.'),
+    example:t('第 27 手，82 种应对都拦不住国王','Ply 27 · Why all 82 replies fail'),
+    action:t('查看战绩与棋局','Results and replay'),
     demo:tablutDemo
   },
   {
-    key:'panorama', folder:'panolayout', date:'2026', tech:'TypeScript · Electron · React · Three.js',
-    title:t('PanoLayout 全景标注平台','PanoLayout'),kind:t('开发中','In development'),
-    brief:t('多人独立标注同一张全景图。复核时可以对比每个人画的房间范围、门洞和墙角，还能查看几何调整前的原稿。','Several people draw the same room independently. Reviewers can compare room boundaries, doorways and original corner positions before geometric adjustments.'),
-    intro:t('从客厅能看见餐厅时，有人会把两个空间画在一起，有人会在门口分开。为了研究这种差异，我在做一个支持多人独立标注和复核的离线平台。','When a dining room is visible from the living room, some people draw a single space while others stop at the doorway. I’m building an offline platform to study these differences.'),
-    detail:t('<p>PanoAnnotator 先估计房间轮廓，再由人调整。ZInD 的标注流程将多个视角的房间布局对齐，拼成户型图。</p><p>在 PanoLayout 里，每个人从空白画起，可以分房标注，也可以选择是否采纳几何调整。复核者能对照原始点击、调整后的轮廓和其他人的独立作答。</p><h3>多人复核示例</h3>','<p>PanoAnnotator starts with an estimated layout for a person to edit. The ZInD annotation workflow aligns layouts from multiple views to build floor plans.</p><p>In PanoLayout, each person starts with a blank canvas. They can draw rooms separately and decide whether to accept geometric adjustments. Reviewers can compare the original clicks, edited outlines and independent drawings.</p><h3>Comparing independent drawings</h3>'),
-    note:t('项目端 PanoProject 负责分发和复核，标注端 PanoLabel 支持离线绘制和三维预览。','PanoProject handles task assignment and review. PanoLabel supports offline drawing and 3D preview.'),
+    key:'panorama', folder:'panolayout', tech:'TypeScript · Electron · React · Three.js',
+    title:t('PanoLayout 全景标注平台','PanoLayout'),kind:t('三维视觉 · 开发中','3D vision · In development'),
+    brief:t('多人独立勾画同一张室内全景图，平台实时生成三维布局，自动对齐每个人的轮廓。我给几何修正加了限制，避免拉平短墙和凹角，方便复核者逐段比对原稿。','The platform builds 3D layouts as people trace the same room independently and aligns their outlines for review. I limited how far the geometry can shift to preserve short walls and recesses.'),
+    intro:t('一张全景图里，客厅和走廊隔着一道门。有人把它们画在一起，有人在门口分成两间。PanoLayout 让每个人从空白开始画，实时查看三维布局，还能在同一张图上分别圈出门洞两侧的空间。','A single panorama can show a living room and a hallway. One person might draw them together, another as separate rooms. In PanoLayout, each person starts with an unmarked image, previews the layout in 3D and can trace either side of a doorway separately.'),
+    detail:t('PanoAnnotator 先估计房间轮廓，再由人修改。ZInD 的标注流程把多个视角的房间拼成户型图。我关心的是同一张图上，人们对房间边界有哪些不同判断。平台把原始点击、几何调整和专家修订分开保存。','PanoAnnotator starts with an estimated layout for a person to edit. The ZInD workflow combines views into floor plans. I wanted to compare how people interpret the same view, so the platform keeps original clicks, geometric edits and expert revisions separate.'),
+    result:t('我用墙角顶部和底部在全景图中的位置匹配不同人的轮廓。即便起笔位置和绘制方向都不同，复核者也能点选同一段墙，看它在每份原稿里是怎么画的。','I match the top and bottom of each corner across drawings. Even if people start at different corners and draw in opposite directions, a reviewer can select a wall and see how each person drew it.'),
+    example:t('同一对墙角，三种画法','Two corners, three interpretations'),
+    action:t('对比标注原稿','Compare drawings'),
     demo:panoramaDemo
   }
 ];
@@ -54,16 +65,18 @@ $('#projects').innerHTML=projects.map(c=>
   '<a class="card" href="#'+c.key+'"><div class="cover">'+Art.cover[cases.indexOf(c)]+'</div><div class="info">'
   +'<div class="mono">'+c.kind+'</div>'
   +'<h3>'+c.title+'</h3><p>'+c.brief+'</p><div class="tech">'+c.tech+'</div>'
-  +'<span class="try">'+t('查看项目与演示','Details and demo')+'</span></div></a>').join('');
+  +'<span class="try">'+c.action+'</span></div></a>').join('');
 const milestones=[
-  ['2024 — 2025',t('从初版到七日周报','From prototype to reports'),
-    t('2024 年我和团队做出了健康小程序初版。2025 年 12 月做周报时，我把一天里的多次进食合计，把多次称重按更新时间排序，只取最新值。','My team built our first health app in 2024. In December 2025 I added weekly reports, summing meals by day and selecting the most recently updated weight.')],
-  ['2026.05',t('处理整学期的课表','Scheduling a semester'),
-    t('老师改动一门课，可能影响十几次上课安排。我把核对单位细化到每一次课，编辑时排除原来的安排，避免课程和自己冲突。','Editing a recurring class affects several dates. I checked each session separately and excluded the previous schedule for the same course offering.')],
-  ['2026.11',t('攻守策略对照实验','Testing both sides'),
-    t('我用相同的对手和随机种子比较几种策略，最后把攻方的动态反驳检查和守方的自我对弈模型放进同一个程序。','I tested strategies against the same opponents and seeds, then combined the tactical attacker and the self-play defender in a single program.')],
-  ['2026.12',t('把标注工具搬到离线环境','Taking annotation offline'),
-    t('原先标注需要连接服务器。我把任务、进度和回件分开保存，标注者可以在本机续做，复核者能区分同一任务的不同版本。','I replaced a server-dependent workflow with task packages, local checkpoints and return files. Annotators can resume work offline and reviewers can distinguish competing submissions.')]
+  ['2024',t('健康小程序初版','First health app'),
+    t('我和团队完成了第一版微信小程序。','My team and I built our first WeChat mini program for health tracking.')],
+  ['2025.12',t('七日周报','Weekly reporting'),
+    t('我在原有小程序里增加了周报，把分散的日常记录按日期对齐，方便用户回看一周的变化。','I added a weekly report to the existing app so users could compare their daily records over time.')],
+  ['2026.05',t('教务排课','Class scheduling'),
+    t('我把每周重复的上课安排展开成具体日期，让开在不同教学周的两门课可以共用同一时段和教室。','I checked actual meeting dates so courses running in different weeks could share a room and time slot.')],
+  ['2026.11',t('Tablut 攻守策略','Tablut strategies'),
+    t('从围棋程序的搜索方法出发，我试了几种下法。让不同版本对阵同一批对手后，我给攻方选了动态反驳，给守方选了自我对弈训练的模型。','I started with ideas from Go programs. Trials against the same opponents led me to use dynamic refutation on attack and a model trained on self-play for defence.')],
+  ['2026.12',t('离线标注与复核','Offline annotation and review'),
+    t('我把原先依赖服务器的标注平台拆成两个桌面程序。标注者离线绘制，研究者收回文件后可以逐段复核。','I split the hosted workflow into two desktop apps. Annotators work offline and researchers compare the returned drawings wall by wall.')]
 ];
 $('#milestones').innerHTML=milestones.map(([date,title,entry])=>
   '<div class="timeline"><span class="mono">'+date+'</span><b>'+title+'</b><p>'+entry+'</p></div>').join('');
@@ -96,12 +109,13 @@ function route() {
   const i=projects.findIndex(c=>'#'+c.key===location.hash);
   if (i===-1) return closeDetail();
   const c=projects[i];
-  $('#case-number').textContent=c.kind+' · '+c.date;
+  $('#case-number').textContent=c.kind;
   const base=repository+'/blob/main/projects/'+c.folder+'/';
-  $('article').innerHTML='<h2 id="case-title">'+c.title+'</h2><p>'+c.intro+'</p>'+(c.detail||'')+'<div class="demo"></div>'
+  $('article').innerHTML='<h2 id="case-title">'+c.title+'</h2><p>'+c.intro+'</p>'
+    +'<p>'+c.detail+'</p>'+(c.result?'<p>'+c.result+'</p>':'')
+    +'<h3>'+c.example+'</h3><div class="demo"></div>'
     +(c.note?'<p>'+c.note+'</p>':'')
-    +(c.key==='tablut'?'<details class="analysis"><summary>'+t('查看原项目第 27 手分析图','Original analysis figure for ply 27')+'</summary><img src="projects/tablut/assets/ply27.png" width="1120" height="346" alt="'+t('原候选、王的回应和实战改手，行列从零开始','Candidate, king reply and played move in zero-based row and column coordinates')+'"></details>':'')
-    +(c.key==='panorama'?'':'<small>'+ (c.key==='tablut'?t('课程仓库私有，公开棋谱片段及反驳搜索代码。','Private coursework repository. This replay includes the game excerpt and tactical check.'):t('团队仓库私有，此处使用模拟数据演示我负责的功能。','The team repository is private. This example uses sample data to demonstrate my contribution.'))+'</small>')
+    +(c.key==='tablut'?'<details class="analysis"><summary>'+t('查看原项目第 27 手分析图','Original analysis figure for ply 27')+'</summary><img src="projects/tablut/assets/ply27.png" width="1120" height="346" alt="'+t('最初选择、王的回应和实战走法，行列从零开始','Candidate, king reply and played move in zero-based row and column coordinates')+'"></details>':'')
     +'<div class="sources"><a class="text-link" target="_blank" rel="noopener" href="'+base+t('README.md','README.en.md')+'">'+t('项目详解','Project notes')+' ↗</a>'
     +'<a class="text-link" target="_blank" rel="noopener" href="'+base+'demo.js">'+t('演示源码','Demo source')+' ↗</a></div>';
   c.demo($('.demo'));
