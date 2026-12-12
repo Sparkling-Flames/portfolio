@@ -4,53 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Jiawei Zhang">
-  <meta name="description" content="Jiawei Zhang · Selected work in 3D panorama annotation, game tree search and application development.">
+  <meta name="description" content="Jiawei Zhang’s selected projects in 3D annotation, game tree search and application development.">
   <meta name="referrer" content="no-referrer">
   <title>Jiawei Zhang · Selected Projects</title>
-  <link rel="stylesheet" href="site/style.css">
-  <script defer src="projects/tablut/demo.js"></script>
-  <script defer src="projects/health-miniapp/demo.js"></script>
-  <script defer src="projects/ai-ems/demo.js"></script>
-  <script defer src="projects/panolayout/demo.js"></script>
-  <script defer src="site/illustrations.js"></script>
-  <script defer src="projects/panolayout/view.js"></script>
-  <script defer src="projects/tablut/view.js"></script>
-  <script defer src="projects/ai-ems/view.js"></script>
-  <script defer src="projects/health-miniapp/view.js"></script>
-  <script defer src="site/site.js"></script>
+  <link rel="stylesheet" href="site/style.css?v=8">
+  <script defer src="site/site.js?v=8"></script>
 </head>
-<body>
+<body id="top">
   <header class="wrap">
-    <a class="brand" href="#top" data-zh="开发作品集">Portfolio</a>
+    <h1>Jiawei Zhang</h1>
     <nav>
-      <a class="desktop" href="#work" data-zh="项目">Projects</a>
-      <a class="desktop" href="#log" data-zh="开发历程">Timeline</a>
-      <button id="language" type="button" data-zh="English" aria-label="中文 / English">中文</button>
-      <a class="github" href="https://github.com/Sparkling-Flames/portfolio" aria-label="GitHub" target="_blank" rel="noopener">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.25.8-.55v-2c-3.2.7-3.9-1.35-3.9-1.35-.5-1.3-1.27-1.66-1.27-1.66-1.04-.71.08-.7.08-.7 1.15.09 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.45.11-3.03 0 0 .97-.31 3.15 1.18a11 11 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.24 2.74.12 3.03a4.4 4.4 0 0 1 1.18 3.08c0 4.4-2.69 5.36-5.25 5.65.41.36.78 1.05.78 2.13v3c0 .3.21.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>
-        <span class="github-label">GitHub</span> <span aria-hidden="true">↗</span>
-      </a>
+      <button class="language" type="button" data-zh="English" lang="zh-CN">中文</button>
+      <a href="https://github.com/Sparkling-Flames/portfolio" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
-  <main id="top" class="wrap">
-    <h1>Jiawei Zhang</h1>
-    <p class="fields" data-zh="三维视觉 · 博弈搜索 · 应用开发">3D vision · Game tree search · Application development</p>
-    <section id="work" class="section">
-      <div class="section-title"><h2 data-zh="项目选集">Selected projects</h2></div>
-      <div id="projects"></div>
-    </section>
-    <section id="log" class="section">
-      <div class="section-title"><h2 data-zh="开发历程">Timeline</h2><span class="mono">2024 — 2026</span></div>
-      <div id="milestones"></div>
-    </section>
+  <main class="wrap" id="work">
+    <div class="heading">
+      <h2 data-zh="项目选集">Selected projects</h2>
+      <span>2024 – 2026</span>
+    </div>
+    <div id="projects"></div>
+    <noscript><a href="https://github.com/Sparkling-Flames/portfolio">View the projects on GitHub · 在 GitHub 查看项目</a></noscript>
   </main>
-  <footer class="wrap"><a class="brand" href="#top" data-zh="回到顶部">Back to top</a>
-    <a href="https://github.com/Sparkling-Flames/portfolio" target="_blank" rel="noopener" class="text-link"><span data-zh="作品集源码">Browse the source</span> ↗</a>
+  <footer class="wrap" id="log">
+    <a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a>
+    <a href="https://github.com/Sparkling-Flames/portfolio" target="_blank" rel="noopener" data-zh="作品集仓库 ↗">Portfolio repository ↗</a>
   </footer>
-  <dialog id="detail" aria-labelledby="case-title">
-    <div class="dialog-head"><span id="case-number" class="mono"></span><button id="detail-language" type="button" data-zh="English">中文</button><button class="close" aria-label="关闭 / Close">×</button></div>
+  <dialog aria-labelledby="case-title">
+    <header class="bar">
+      <h2 id="case-title"></h2>
+      <button class="language" type="button" data-zh="English" lang="zh-CN">中文</button>
+      <button class="close" type="button" aria-label="Close" autofocus>×</button>
+    </header>
     <article></article>
   </dialog>
-  <noscript>Enable JavaScript for the demos or read README.md. · 请启用 JavaScript 运行演示。</noscript>
 </body>
 </html>

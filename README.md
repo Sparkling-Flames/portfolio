@@ -1,60 +1,45 @@
 # Jiawei Zhang · Selected Projects
 
-[Portfolio](https://sparkle0825.top/) · [中文](README.zh-CN.md) · [Download ZIP](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip)
-
-**3D vision · Game tree search · Application development**
-
-This repository contains project notes, experimental results and interactive demonstrations. Each demo runs in a browser using sample data or a recorded game.
+[Website](https://sparkle0825.top/) · [中文版](README.zh-CN.md)
 
 ## [PanoLayout](projects/panolayout/) · In development
 
-An offline desktop system for independent 3D room annotation and expert review of 360° panoramas. I developed an alignment method that matches room outlines across annotators despite differences in starting point, drawing direction and corner count. Reviewers can trace individual walls, openings and turns back to their original annotations.
+**Offline 3D annotation and review for 360° panoramas.** Several people can trace the same room independently. I developed a method for aligning their drawings so a reviewer can compare individual walls and doorways, even when the drawings have different numbers of corners.
 
-**Geometry evaluation.** I replayed **199 hand-drawn layouts from 101 panoramas**. In one case, enforcing right angles preserved every corner but reduced the depth of a recess by about 42%. I added constraints on recess depth and floor-plan displacement that rejected this adjustment on replay.
+[![PanoLabel editor showing a synthetic interior and the reconstructed 3D room](projects/panolayout/assets/editor.jpg)](https://sparkle0825.top/#panorama)
 
-TypeScript · Electron · React · Three.js · SQLite
-
-[Compare annotations](https://sparkle0825.top/#panorama) · [Method and evaluation](projects/panolayout/)
+Electron · React · Three.js · SQLite &nbsp; · &nbsp; [Annotation and review workflow](projects/panolayout/)
 
 ## [Tablut Game Engine](projects/tablut/)
 
-Inspired by the Go engine KataGo, I combined PUCT, adaptive time allocation and search-tree reuse for 9 × 9 Tablut. I designed a dynamic refutation search to detect forced escapes on attack and trained a logistic regression evaluator on self-play games for defence.
+**16 wins in 16 games as attacker** against two open-source Java engines, with 60 seconds per side per game. Inspired by the Go engine KataGo, I combined tree search with a tactical check for forced escapes and trained separate models for attack and defence.
 
-**Match results.** With 60 seconds per side per game, the attacker won **16 of 16 games** against two publicly available Java engines under a common ruleset. The second round included eight of those wins.
+| Python source | Model size | CPU fitting time on saved self-play games |
+| --- | --- | --- |
+| **27 kB** in one file | **66 coefficients** across both models | **0.32 s** for both models, median of five runs |
 
-| Matched trial | Wins / draws / losses | Score | Comparison |
-| --- | ---: | ---: | --- |
-| Attack · 32 games against eight opponents | 26 / 2 / 4 | **54/64** | Retrained evaluator · 50/64 |
-| Defence · 14 games | 11 / 1 / 2 | **23/28** | Basic PUCT · 14/28 |
+The engine runs on the Python standard library. I used NumPy to fit the models.
 
-Python · NumPy · PUCT
+[Search design, timing and match results](projects/tablut/)
 
-[Replay ply 27](https://sparkle0825.top/#tablut) · [Results by opponent](projects/tablut/README.md#matched-games)
+## [AI-EMS](projects/ai-ems/) · 2026
 
-## [AI-EMS](projects/ai-ems/) · Team project
+Our team built an **academic assistant that combines university policies with personal records**. Students can see how leave affects attendance. Teachers can review anonymous feedback across six dimensions. I built the scheduling service that checks room and student conflicts on each teaching date.
 
-An academic management system that connects scheduling, leave approval and attendance. A retrieval-augmented assistant combines policy references with individual records to explain attendance decisions. Teachers approve leave once, and subsequent register updates preserve that decision.
+<a href="https://sparkle0825.top/#timetable"><img src="projects/ai-ems/assets/assistant.png" width="47%" alt="Student assistant with a source reference, sample data"></a>
+<a href="projects/ai-ems/"><img src="projects/ai-ems/assets/reviews.png" width="47%" alt="Six course evaluation ratings, sample data"></a>
 
-**My contribution.** I implemented a cloud function that expands recurring classes into dated sessions and checks for room and student conflicts. Classes in different teaching weeks can share the same room and time slot.
+Vue 3 · uni-app · uniCloud · DeepSeek / OpenAI &nbsp; · &nbsp; [AI assistance and scheduling](projects/ai-ems/)
 
-Vue 3 · uni-app · uniCloud · DeepSeek / OpenAI
+## [WeChat Health Tracker](projects/health-miniapp/) · 2024–2025
 
-[Explore attendance and scheduling](https://sparkle0825.top/#timetable)
+Our first version tracked meals, exercise and weight. In 2025 I built the **seven-day reporting service and Canvas weight chart**. Daily records feed the weekly view automatically, including weigh-ins saved through the user’s profile.
 
-## [WeChat Health Tracker](projects/health-miniapp/) · Team project
+<a href="https://sparkle0825.top/#weekly"><img src="projects/health-miniapp/assets/home.png" width="34%" alt="Daily score and activity, sample data"></a>
+<a href="projects/health-miniapp/"><img src="projects/health-miniapp/assets/report.png" width="34%" alt="Weekly calorie and weight charts, sample data"></a>
 
-Our team developed the first version in 2024. The 2025 revision unified scoring across screens and linked profile updates to dated weigh-ins, eliminating duplicate entry for weekly reports.
+Vue 3 · uni-app · uniCloud · Canvas &nbsp; · &nbsp; [Daily tracking and weekly reports](projects/health-miniapp/)
 
-**My contribution.** I built the seven-day reporting service and Canvas charts. The report sums meals and exercise by day, retains the latest weight for each date and calculates weekly changes. Cached charts remain visible during refresh.
+---
 
-Vue 3 · uni-app · uniCloud · Canvas
-
-[Compare scoring rules and weekly reports](https://sparkle0825.top/#weekly)
-
-## Run locally
-
-Extract the ZIP and open [index.html](index.html) in a browser. The [tests](tests/examples.test.js) use Node.js without external packages.
-
-```sh
-node --test tests/examples.test.js
-```
+[Download the portfolio](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip) and open `index.html` offline. Run the [code examples](tests/examples.test.js) with `node --test tests/examples.test.js`.

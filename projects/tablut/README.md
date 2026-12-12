@@ -1,30 +1,27 @@
 # Tablut Game Engine
 
-[All projects](../../README.md) · [中文](README.zh-CN.md) · [Replay](https://sparkle0825.top/#tablut) · [Demo source](demo.js)
+[All projects](../../README.md) · [中文](README.zh-CN.md) · [Website](https://sparkle0825.top/#tablut)
 
-**With 60 seconds per side for the entire game, my attacker won all 16 games against two publicly available Tablut engines.** Across two rounds it played eight games each against Philipp Kurz’s and Randy Li’s Java engines, adapted to the same rules.
+**One 27 kB Python file. Two lightweight models.** With 60 seconds per side for the entire game, my attacker won all 16 games against two open-source Java engines. Over two rounds it played eight games each against Philipp Kurz’s and Randy Li’s engines under a common ruleset.
 
-## Go-inspired search under a fixed time budget
+## A small model for each side
 
-The attackers win by capturing the king. The defenders win when the king reaches an edge. I adapted ideas from [AlphaGo Zero](https://deepmind.google/blog/alphago-zero-starting-from-scratch/) and [KataGo](https://arxiv.org/abs/1902.10565) to these asymmetric objectives on a 9 × 9 board.
+I trained two three-class logistic regression models on self-play games. Ten features capture the king’s mobility, open paths to the edge and nearby pieces. Each outcome has ten weights and a bias. That gives **33 coefficients per side, 66 in total**. I folded feature normalisation into the coefficients and embedded them in the player. The 27,010-byte source file runs on the Python standard library.
 
-PUCT concentrates search on promising lines. The engine estimates remaining turns from prior games and allocates extra time when candidate moves have similar scores or the king threatens to escape. It reuses the subtree corresponding to the opponent’s reply when the board and move history match.
+| Fit on saved games | Games | Nonterminal positions |
+| --- | ---: | ---: |
+| Attack | 239 | 7,857 |
+| Defence | 287 | 9,843 |
 
-## Dynamic refutation on attack
+The defence set includes the attack set. Each game has equal total weight. **Fitting both models took 0.32 seconds** on one CPU thread. Self-play data generation preceded the timed runs. Timing covered feature extraction and 240 optimisation steps per model. I timed five runs after one warm-up on an Intel Core i7-13700H with Python 3.11.7 and NumPy 1.26.4. The median was 0.323 s. The resulting coefficients matched the embedded values to within 10⁻¹⁰.
 
-I designed a tactical check that searches for forced escapes even when the top candidate has a high average evaluation.
+## Search under a fixed clock
 
-![The first choice at ply 27, the king’s reply and the move played](assets/ply27.png)
+I adapted ideas from the Go engine [KataGo](https://arxiv.org/abs/1902.10565) to 9 × 9 Tablut. The attacker tries to capture the king, while the defender tries to reach an edge. PUCT concentrates search on promising moves. The engine reuses the relevant subtree after a reply and spends more time when the leading candidates are close.
 
-At ply 27 against Kurz, the attacker initially preferred **F5 → F3**. The king could reply **D5 → D4**. The attacker would still have **82 legal responses**, but every one would let the king reach an edge on the very next turn. The engine spotted the escape before playing and switched to **C8 → B8**.
+**Dynamic refutation on attack.** A strong average evaluation can hide a forced escape. I reserved part of the search budget to check whether the king can force a win within three plies. The engine switches moves once it proves the danger and verifies a safer alternative.
 
-I reserved 23% of the attacker’s time per move for review. A first pass weighs the average evaluation against the opponent’s strongest reply. With time left, the engine checks whether the king can force an escape within one or three plies. It changes the move only if it proves the loss and verifies an alternative that avoids the threat.
-
-Select **First choice** in the [replay](https://sparkle0825.top/#tablut) to try any of the 82 responses. The figure uses zero-based rows and columns. The replay uses A–I and 1–9. The [tests](../../tests/examples.test.js) reconstruct the position from the first 26 plies and check every response.
-
-## Evaluating the king’s chances on defence
-
-I trained a three-class logistic regression model on self-play games. It estimates the probabilities of an attacker win, a draw and a defender win from features including king mobility, clear paths to the edge and nearby pieces. Each game has equal total training weight so long games do not dominate the sample. I trained the model with NumPy and embedded the coefficients in the player.
+**Self-play evaluation on defence.** The defender combines the search with the retrained model. In 14 games against matched opponents with the same random seeds, it scored **23/28 points**, compared with **14/28** for basic PUCT.
 
 ## Matched games
 
@@ -43,8 +40,6 @@ In round two, both attackers faced the same eight defenders with four fresh seed
 | **32 games** | **26 / 2 / 4** | **25 / 0 / 7** |
 | **Points** | **54 / 64** | **50 / 64** |
 
-The first six strategies use publicly available code. My attacker recorded **22 wins and 2 draws** against them. The first two rows account for eight of the 16 games across both rounds. Both attackers swept those two engines. Most of the difference in round two came against easyAI and basic PUCT.
+Against the first six strategies based on public code, the attacker recorded **22 wins and 2 draws**. The first two rows account for eight of the 16 wins reported above.
 
-In a separate 14-game defence trial with matched opponents and seeds, the retrained defender recorded **11 wins, 1 draw and 2 losses for 23/28 points**. Basic PUCT scored 14/28. I chose dynamic refutation on attack and the retrained evaluator on defence.
-
-The ply 27 example comes from a separate game. See the [position and tactical check](demo.js) and [replay interface](view.js).
+[Search example](demo.js) · [Tests](../../tests/examples.test.js)
