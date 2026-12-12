@@ -19,7 +19,7 @@ nav{gap:36px;font-size:15px;font-weight:600}
 nav a:hover,.text-link:hover,button:not([disabled]):hover,.timeline:hover{color:var(--blue)}
 #language{font:600 15px var(--mono);border-left:1px solid var(--line);padding-left:32px}
 .github{gap:8px}
-.github span{font-size:17px}
+.github span[aria-hidden]{font-size:17px}
 .hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(46px,5vw,75px) 0 clamp(58px,6vw,94px)}
 .intro{position:relative;z-index:1}
 .eyebrow,.mono{font:500 13px/1.5 var(--mono);letter-spacing:.055em}
@@ -180,6 +180,11 @@ input[type=range]{accent-color:var(--orange);width:100%;min-width:0;flex:1}
   .mini{padding:8px 10px;font-size:13px}
   .demo .switch button{font-size:12px}
   .demo-nav{gap:8px}
+}
+@media(max-width:420px){
+  .github span{display:none}
+  .github{min-height:36px;padding:0 4px}
+  header .brand{font-size:20px;letter-spacing:-.75px}
 }
 @media(max-width:390px){
   figcaption .mono{font-size:10px;letter-spacing:0}

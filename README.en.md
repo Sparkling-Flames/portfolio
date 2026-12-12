@@ -1,4 +1,4 @@
-# Sparkling Flames · Selected projects
+# Jiawei Zhang · Selected projects
 
 [中文](README.md) · [Download the interactive examples](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip)
 

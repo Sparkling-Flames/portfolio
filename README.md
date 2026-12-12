@@ -1,4 +1,4 @@
-# Sparkling Flames · 开发作品集
+# Jiawei Zhang · 开发作品集
 
 [English portfolio](README.en.md) · [下载交互演示](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip)
 

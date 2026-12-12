@@ -43,7 +43,7 @@ const cases = [
 
 if (lang === 'en') {
   document.documentElement.lang='en';
-  document.title='Sparkling Flames · Engineering portfolio';
+  document.title='Jiawei Zhang · Engineering portfolio';
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
 }
 $('#detail-language').onclick=$('#language').onclick=()=>{
