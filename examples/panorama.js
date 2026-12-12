@@ -10,4 +10,21 @@ function projectCorner(top, bottom) {
   const h = 1 + radius * Math.tan(Math.PI * (0.5 - top.v));
   return {x:radius * Math.sin(yaw), z:-radius * Math.cos(yaw), h, radius};
 }
-if (typeof module !== 'undefined') module.exports = projectCorner;
+
+// One closed outline per draft. The IDs have already been matched across
+// drafts. A virtual edge closes a doorway without asserting a physical wall.
+function wallEvidence(drafts, a, b) {
+  if (a === b) throw new Error('Select two different corners');
+  const kinds = drafts.map(({ring, doorwayStart}) => {
+    const i = ring.indexOf(a), j = ring.indexOf(b);
+    if (i < 0 || j < 0) return 'missing';
+    const next = k => (k + 1) % ring.length;
+    const start = next(i) === j ? i : next(j) === i ? j : -1;
+    if (start < 0) return 'intervening';
+    return ring[start] === doorwayStart ? 'doorway' : 'wall';
+  });
+  const count = kind => kinds.filter(k => k === kind).length;
+  return {kinds, both:drafts.length-count('missing'), walls:count('wall')};
+}
+
+if (typeof module !== 'undefined') module.exports = {projectCorner, wallEvidence};

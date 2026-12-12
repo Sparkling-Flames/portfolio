@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 236" width="900" height="236" role="img" aria-labelledby="title">
+  <title id="title">Three synthetic layouts with the same corners A and B. Only the middle outline has a direct physical wall.</title>
+  <defs>
+    <g id="outline">
+      <path d="M-94 60V164H94V60" fill="none" stroke="#223957" stroke-width="4"/>
+    </g>
+    <g id="pair">
+      <circle cx="-94" cy="60" r="7" fill="#e34a23"/>
+      <circle cx="94" cy="60" r="7" fill="#e34a23"/>
+      <text x="-94" y="39">A</text><text x="94" y="39">B</text>
+    </g>
+  </defs>
+  <rect width="900" height="236" rx="14" fill="#f0f6f5"/>
+  <path d="M300 24V212 M600 24V212" stroke="#ccd8d8"/>
+  <g font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#142039">
+    <g transform="translate(150)">
+      <use href="#outline"/>
+      <path d="M-94 60L-29 27 94 60" stroke="#223957" stroke-width="4" fill="none"/>
+      <circle cx="-29" cy="27" r="7" fill="#223957"/>
+      <use href="#pair"/>
+      <text y="206">Extra corner</text>
+    </g>
+    <g transform="translate(450)">
+      <use href="#outline"/>
+      <path d="M-94 60H94" stroke="#e34a23" stroke-width="6"/>
+      <use href="#pair"/>
+      <text y="206" font-weight="bold">Direct wall</text>
+    </g>
+    <g transform="translate(750)">
+      <use href="#outline"/>
+      <path d="M-94 60H94" stroke="#223957" stroke-width="4" stroke-dasharray="11 7"/>
+      <use href="#pair"/>
+      <text y="206">Doorway closure</text>
+    </g>
+  </g>
+</svg>

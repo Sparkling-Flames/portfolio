@@ -7,7 +7,7 @@ const cases = [
     key:'weekly', date:'2025.12', tech:'Vue 3 · uni-app · uniCloud',
     title:t('健康记录小程序','Health mini program'), kind:t('团队项目','Team project'),
     brief:t('把一周的饮食、运动和体重记录放到同一条时间线上。','A week of meals, exercise and weigh-ins on one timeline.'),
-    entry:t('我写了周报云函数和图表页面。同一天可以记录多餐，也可能多次修改体重。','I built the weekly report function and charts for meals, exercise and weight.'),
+    entry:t('做周报时，我把记录分成两类。饮食和运动按天相加，体重按更新时间取最后一条。','I used different rules for events and measurements. Meals accumulate over a day, while the latest weigh-in replaces earlier ones.'),
     intro:t('我在团队里负责七日周报的云函数和图表页面。同一天吃了两顿饭，摄入量应该相加。体重记了两次，周报只取最后更新的值。','I built the cloud function and charts for the weekly report. Two meals on the same day add together. Two weigh-ins on the same day call for a different rule. Only the latest entry belongs on the chart.'),
     note:t('这里用的是虚构记录。没有称重的日期留空，折线在这里断开。运动消耗只统计录入的运动项目。','All entries are fictional. Missing weigh-ins leave a gap in the line. Exercise calories only cover recorded activities.'),
     demo:weeklyDemo
@@ -25,18 +25,18 @@ const cases = [
     key:'tablut', date:'2026.11', tech:'Python · PUCT',
     title:t('Tablut 棋局搜索','Tablut search'), kind:t('算法设计','Algorithm design'),
     brief:t('先选出一手棋，再站到对手那一边，试着推翻它。','Pick a move, then try to refute it from the other side of the board.'),
-    entry:t('我给攻方加了一轮动态反驳检查，在落子前搜索守方能否强制获胜。','I added a tactical check for forced escapes before committing to an attacking move.'),
+    entry:t('我在对局日志里保留原候选和改手，回到同一局面，逐一检查攻方还能怎样阻止王逃走。','I logged the original candidate and the move played so I could replay a decision and check every possible block.'),
     intro:t('攻方要困住王，守方只要让王走到边线就能赢。我在 PUCT 搜索和固定复核之后加了动态反驳检查。时间允许时，它会尝试证明守方接下来一手或三手内能赢，再检查其他候选。','The attackers must trap the king. The defenders can win by reaching an edge. I added a tactical check after PUCT search and the initial review. When time allows, it looks for a forced win in one or three plies for the defenders, then checks alternatives.'),
-    note:t('这是对阵 Kurz、种子 13405 的第 27 手。原候选是同一局面中固定复核给出的建议。实战走的是改手。推演只覆盖接下来三手，无法保证最终胜负。','This is ply 27 against Kurz, seed 13405. The candidate came from the initial review of this position. Only the replacement was played. The three-ply check says nothing about the eventual winner.'),
+    note:t('这是对阵 Kurz 程序、种子 13405 的第 27 手。每版各下 16 局，固定版得 14 分，动态版得 26 分，满分 32 分。动态检查只直接改过这一手，两版在对应的对局中都赢了。整组分差还需要其他证据解释。','This is ply 27 against Kurz, seed 13405. Over 16 games per version, the fixed review scored 14 out of 32 and the dynamic review scored 26. This was the only direct override, and both versions won their respective games for this pairing. The override alone cannot explain the score gap.'),
     demo:tablutDemo
   },
   {
     key:'panorama', date:'2026.12', tech:'Electron · React · Three.js',
-    title:t('离线全景标注平台','Offline panorama editor'), kind:t('开发中','In progress'),
-    brief:t('在全景图上标出墙角，看看它在三维房间里落在哪里。','Place two points in a panorama to recover a corner in 3D.'),
-    entry:t('我在把标注工具改成两个离线桌面程序，分别负责分发任务和绘制房间。','I am splitting the tool into two offline desktop apps for preparing tasks and drawing layouts.'),
-    intro:t('我正在把全景标注平台改成可离线分发的 Windows 程序。项目端打包任务，标注端绘制房间、保存进度，最后交回结果文件。下面只演示其中一个墙角的投影。','I am rebuilding the platform as two offline Windows apps. One prepares task bundles. The other lets annotators trace rooms, save progress and return a result file. This example isolates the projection of one corner.'),
-    note:t('相机离地高度设为 1。墙脚越靠近地平线，推算出的距离就越大。示意图使用合成坐标，桌面版仍在开发。','Camera height is one unit. A floor point nearer the horizon implies a more distant corner. These coordinates are synthetic. The desktop apps are still in development.'),
+    title:t('PanoLayout 全景标注','PanoLayout'), kind:t('离线试标版 1.2.1','Pilot build 1.2.1'),
+    brief:t('三份图都标出了 A 和 B，能推断它们之间有一段墙吗？','Three outlines share corners A and B. How many show a wall between them?'),
+    entry:t('我把标注工具拆成两个离线程序。标注者交回文件后，复核者可以从一段墙追溯到每份原稿。','I split the workflow into two offline apps. Reviewers can trace a proposed wall back to each original drawing.'),
+    intro:t('我把房间布局标注和复核做成了两个离线程序。复核时，两个墙角在合并图上相邻，原稿里却可能隔着一个转角。为此我把“都标了两端”和“直接画了墙”分开统计。','I built two offline apps for drawing and reviewing room layouts. Two corners can become neighbors in a merged outline even when every original drawing has a turn between them. I count shared endpoints and direct walls separately.'),
+    note:t('Windows 试标版由 PanoProject 分发和回收任务，PanoLabel 保存原始点击，并让标注者预览、采纳或撤销正交规整建议。1.2.1 还限制手选范围内的位移，超限时保留原稿。','In the Windows pilot, PanoProject distributes tasks and collects results. PanoLabel keeps original clicks while annotators preview, accept or undo right-angle adjustments. Version 1.2.1 also limits displacement for manually selected walls and keeps the original if the limit is exceeded.'),
     demo:panoramaDemo
   }
 ];
@@ -46,15 +46,16 @@ if (lang === 'en') {
   document.title='Sparkling Flames · Engineering portfolio';
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
 }
-$('#language').onclick=()=>{
+$('#detail-language').onclick=$('#language').onclick=()=>{
   const url = new URL(location.href);
   if (lang==='en') url.searchParams.delete('lang');
   else url.searchParams.set('lang','en');
   location.assign(url);
 };
 const num = i=>'0'+(i+1);
-$('#projects').innerHTML=cases.map((c,i)=>
-  '<a class="card" href="#'+c.key+'"><div class="cover">'+Art.cover[i]+'</div><div class="info">'
+const projects=[...cases].reverse();
+$('#projects').innerHTML=projects.map((c,i)=>
+  '<a class="card" href="#'+c.key+'"><div class="cover">'+Art.cover[cases.indexOf(c)]+'</div><div class="info">'
   +'<div class="split mono"><span>'+num(i)+' / '+c.kind+'</span><b aria-hidden="true">↗</b></div>'
   +'<h3>'+c.title+'</h3><p>'+c.brief+'</p><div class="tech">'+c.tech+'</div></div></a>').join('');
 $('#milestones').innerHTML=cases.map(c=>
@@ -92,12 +93,13 @@ dialog.onclick=event=>{
   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) closeDetail();
 };
 function route() {
-  const i=cases.findIndex(c=>'#'+c.key===location.hash);
+  const i=projects.findIndex(c=>'#'+c.key===location.hash);
   if (i===-1) return closeDetail();
-  const c=cases[i];
+  const c=projects[i];
   $('#case-number').textContent=num(i)+' / '+c.kind+' · '+c.date;
   $('article').innerHTML='<h2 id="case-title">'+c.title+'</h2><p>'+c.intro+'</p><div class="demo"></div>'
-    +'<p>'+c.note+'</p><a class="text-link" target="_blank" rel="noopener" href="'+repository+'/blob/main/examples/'+c.key+'.js">'+t('查看示例源码','View example source')+' ↗</a>';
+    +'<p>'+c.note+'</p><div class="sources"><a class="text-link" target="_blank" rel="noopener" href="'+repository+'/blob/main/examples/'+c.key+'.js">'+t('示例源码','Demo source')+' ↗</a>'
+    +(c.key==='panorama'?'<a class="text-link" target="_blank" rel="noopener" href="https://github.com/Sparkling-Flames/Panorama-Annotation-Platform/blob/main/desktop/src/consensus/index.ts#L43-L79">'+t('桌面版墙段判断','Desktop implementation')+' ↗</a>':'')+'</div>';
   c.demo($('.demo'));
   if(!dialog.open) dialog.showModal();
   dialog.scrollTop=0;
@@ -203,6 +205,47 @@ function scheduleDemo(el) {
 }
 
 function panoramaDemo(el) {
+  el.innerHTML='<div class="switch"><button>'+t('墙段复核','Wall evidence')+'</button><button>'
+    +t('墙角投影','Projection')+'</button></div><div id="experiment"></div>';
+  togglePair(el.querySelector('.switch'),i=>{
+    if (i) projectionDemo($('#experiment'));
+    else wallDemo($('#experiment'));
+  });
+}
+
+function wallDemo(el) {
+  const presets = [
+    [{ring:['A','X','B','C','D']},{ring:['A','D','C','B']},{ring:['A','B','C','D'],doorwayStart:'A'}],
+    ['X','Y','Z'].map(turn=>({ring:['A',turn,'B','C','D']}))
+  ];
+  const labels = {intervening:t('另有转角','Extra turn'),wall:t('直接连墙','Wall'),doorway:t('门洞封口','Doorway')};
+  el.innerHTML='<div class="control"><label for="preset">'+t('合成原稿','Sample set')+'</label>'
+    +'<select id="preset"><option value="0">'+t('三种画法','Three interpretations')+'</option><option value="1">'
+    +t('各有一个转角','Three extra turns')+'</option></select></div><div class="outlines"></div><p class="notice" aria-live="polite"></p>';
+  function draw(){
+    const drafts = presets[Number($('#preset').value)];
+    const result = wallEvidence(drafts,'A','B');
+    el.querySelector('.outlines').innerHTML=result.kinds.map((kind,i)=>{
+      const turn=[[55,16],[82,60],[100,16]][i];
+      const a=[23,37],b=[129,37],ink='#20395a',orange='#dc4727';
+      let g=Art.path('M23 37V112H129V37','fill="none" stroke="'+ink+'" stroke-width="3"');
+      if(kind==='intervening'){
+        g+=Art.line(a,turn,ink,3)+Art.line(turn,b,ink,3)+Art.dot(...turn,5,ink);
+      }else if(kind==='wall') g+=Art.line(a,b,orange,5);
+      else g+=Art.path('M23 37H129','stroke="'+ink+'" stroke-width="3" stroke-dasharray="6 5"');
+      g+=Art.dot(...a,5,orange)+Art.dot(...b,5,orange)
+        +'<g fill="'+ink+'" font-size="17" text-anchor="middle"><text x="23" y="23">A</text><text x="129" y="23">B</text></g>';
+      return '<div>'+Art.svg('0 0 152 125',g)+labels[kind]+'</div>';
+    }).join('');
+    el.querySelector('.notice').textContent=t(
+      result.both+' 份原稿都有 A 和 B，直接连墙的有 '+result.walls+' 份。'+(result.walls?'虚线只用来封闭门洞。':'每份原稿都在两点之间多画了一个角。'),
+      'Both corners appear in all '+result.both+' drawings. '+(result.walls?'Only one shows a direct wall. The dashed line closes a doorway.':'None shows a direct wall. Every drawing has a turn between A and B.'));
+  }
+  $('#preset').onchange=draw;
+  draw();
+}
+
+function projectionDemo(el) {
   el.innerHTML='<div class="demo-nav"><strong>'+t('墙角侧视图','Corner in side view')+'</strong><span class="mono">'+t('相机高度 = 1','Camera height = 1')+'</span></div><div id="plan"></div>'
     +'<div class="control"><label for="floor">'+t('墙脚俯角','Depression')+'</label><input id="floor" type="range" min="14" max="55" value="28"><output for="floor"></output></div><p class="notice"></p>';
   function draw(){
@@ -216,7 +259,8 @@ function panoramaDemo(el) {
     g+=Art.line([x,243],[x,y],'#17243b',5)+Art.dot(x,y,7,'#f15026')+Art.dot(x,243,7,'#f15026')+Art.dot(58,147,9,'#17243b');
     $('#plan').innerHTML=Art.svg('0 0 490 260',g);
     el.querySelector('output').textContent=angle+'°';
-    $('.notice').textContent=t('水平距离 ','Horizontal distance ')+radius.toFixed(2)+t(' · 墙高 ',' · Wall height ')+h.toFixed(2);
+    $('.notice').textContent=t('水平距离 ','Horizontal distance ')+radius.toFixed(2)+t(' · 墙高 ',' · Wall height ')+h.toFixed(2)
+      +t('。墙脚越靠近地平线，推算出的距离越大。',' · Moving the floor point closer to the horizon increases the estimated distance.');
   }
   $('#floor').oninput=draw;
   draw();

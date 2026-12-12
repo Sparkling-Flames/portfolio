@@ -3,7 +3,23 @@ const assert = require('node:assert/strict');
 const T = require('../examples/tablut');
 const weekly = require('../examples/weekly');
 const conflict = require('../examples/timetable');
-const project = require('../examples/panorama');
+const {projectCorner:project, wallEvidence} = require('../examples/panorama');
+
+test('two shared endpoints may have zero supporting wall segments', () => {
+  const drafts = ['X','Y','Z'].map(id => ({ring:['A',id,'B','C','D']}));
+  const result = wallEvidence(drafts,'A','B');
+  assert.equal(result.both,3);
+  assert.equal(result.walls,0);
+});
+
+test('reversed wraparound and a doorway closing edge stay distinct', () => {
+  const drafts = [{ring:['A','X','B','C','D']}, {ring:['A','D','C','B']},
+    {ring:['A','B','C','D'],doorwayStart:'A'}, {ring:['A','C','D']}];
+  const result = wallEvidence(drafts,'B','A');
+  assert.deepEqual(result.kinds,['intervening','wall','doorway','missing']);
+  assert.equal(result.both,3);
+  assert.equal(result.walls,1);
+});
 
 test('the replay is legal and the reply covers every available block', () => {
   const play = (b, side, m) => {

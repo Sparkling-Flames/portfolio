@@ -1,15 +1,27 @@
 # Sparkling Flames · 开发作品集
 
-[打开交互网站](https://sparkling-flames.github.io/portfolio/) · [English](https://sparkling-flames.github.io/portfolio/?lang=en)
+[English portfolio](README.en.md) · [下载交互演示](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip)
 
-我在两个团队项目中做过健康周报和排课检查，后来把更多时间放在棋类搜索和全景标注工具上。这里选了四段可以直接运行的代码，每一段都对应一个实际遇到的问题。
+最早做健康周报时，我需要决定怎样合并同一天的多条记录。后来做全景标注工具，我遇到了相反的问题。三个人都画出了同一对墙角，合并后却可能出现一段谁都没画过的墙。现在我会把程序做判断时用到的证据留下来，让人能回到原稿或棋局里核对。
 
 | 项目 | 我做的部分 | 示例源码 |
 | --- | --- | --- |
-| [健康记录小程序](https://sparkling-flames.github.io/portfolio/#weekly) | 在云函数中按日汇总三种记录，在小程序中绘制七日图表 | [weekly.js](examples/weekly.js) |
-| [AI-EMS 教务系统](https://sparkling-flames.github.io/portfolio/#timetable) | 判断教室和学生群体的时间冲突，处理修改排课时的边界情况 | [timetable.js](examples/timetable.js) |
-| [Tablut 棋局搜索](https://sparkling-flames.github.io/portfolio/#tablut) | 设计攻方落子前的动态反驳检查，验证对手能否在短期内强制获胜 | [tablut.js](examples/tablut.js) |
-| [离线全景标注平台](https://sparkling-flames.github.io/portfolio/#panorama) | 把全景图上的墙角投影到房间坐标系。桌面端开发中 | [panorama.js](examples/panorama.js) |
+| PanoLayout 全景标注 | 设计离线任务收发和逐段复核，保留原始点击与规整建议 | [panorama.js](examples/panorama.js) |
+| Tablut 棋局搜索 | 给攻方加入动态反驳检查，验证对手能否在三手内强制获胜 | [tablut.js](examples/tablut.js) |
+| AI-EMS 教务系统 | 实现排课冲突检查，处理修改课程和时间边界 | [timetable.js](examples/timetable.js) |
+| 健康记录小程序 | 编写七日周报云函数，在小程序中绘制图表 | [weekly.js](examples/weekly.js) |
+
+## 两个墙角之间有墙吗？
+
+**PanoLayout 1.2.1 · 2026 年 12 月 · TypeScript、Electron、React、Three.js**
+
+![三份合成平面图。左图两点之间多了一个角，中图直接画墙，右图用虚线封闭门洞。](figures/walls.svg)
+
+图中三份原稿都有 A、B 两点，只有中间一份画了连接它们的实墙。左图多了一个拐角，右图的虚线是分隔两个房间时画的门洞封口。只统计每个墙角出现的次数，会丢掉这个区别。
+
+我在[复核模块](https://github.com/Sparkling-Flames/Panorama-Annotation-Platform/blob/main/desktop/src/consensus/index.ts#L43-L79)里分别统计两端同时出现、直接成墙和门洞封口。程序沿每份原稿的轮廓检查两点是否相邻，反向绘制和首尾相接也算。演示从已经匹配的墙角开始，可以切换到三份原稿都多画了一个转角的例子，或拖动墙脚查看投影距离。
+
+我把原先依赖服务器的流程拆成两个离线 Windows 程序。PanoProject 负责分发任务和回收复核，PanoLabel 保留原始点击，让标注者预览、采纳或撤销正交规整建议。1.2.1 试标版还限制了手选范围内的角点位移。超出限制时，程序保留原稿。GitHub 上提供[桌面端源码](https://github.com/Sparkling-Flames/Panorama-Annotation-Platform/tree/main/desktop)。
 
 ## 第 27 手为什么要换
 
@@ -33,13 +45,9 @@ Tablut 的守方只要让王走到棋盘边线就能获胜。做攻方搜索时�
 
 我参与教务系统开发，给排课流程加入了冲突判断。周期课程先展开到实际日期。对同一天的两节课，只有时间重叠，且共用教室或面向同专业同年级学生时，才会发生冲突。试着把第二节课的开始时间从 09:40 调到 10:00。
 
-## 开发中的桌面工具
-
-我在把全景标注平台改成可分发的离线程序。项目端准备任务包，标注端保存绘制进度并导出结果。示例取其中一个几何问题，给定一对墙角端点，怎样计算墙脚相对相机的位置？当两个端点落在全景图左右边缘时，需要沿较短的圆弧计算中点。
-
 ## 在本地运行
 
-下载仓库并解压，直接打开 [index.html](index.html)。演示使用虚构的健康和课程记录、合成几何坐标以及一段实验棋谱。网页不连接业务后端。
+下载仓库并解压，直接打开 [index.html](index.html)。这四个示例用 JavaScript 重现项目中的具体功能，使用虚构的健康和课程记录、合成几何坐标以及一段实验棋谱。网页不连接业务后端。
 
 用 Node.js 运行[测试](tests/examples.test.js)，无需安装依赖。
 
