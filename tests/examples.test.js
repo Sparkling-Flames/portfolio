@@ -1,7 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const T = require('../projects/tablut/demo');
-const weekly = require('../projects/health-miniapp/demo');
+const {weeklyReport: weekly, intakePoints} = require('../projects/health-miniapp/demo');
 const conflict = require('../projects/ai-ems/demo');
 const {projectCorner:project, wallEvidence} = require('../projects/panolayout/demo');
 
@@ -54,6 +54,14 @@ test('calendar boundaries, missing days, multiple measurements and an edit', () 
   assert.equal(rows[0].day,'2025-12-26');
   assert.deepEqual(rows[5], {day:date,intake:200,exercise:60,weight:62});
   assert.equal(rows[6].weight,null);
+});
+
+test('a new goal changes the intake component without changing the record', () => {
+  assert.equal(intakePoints(1250,1750),10);
+  assert.equal(intakePoints(1710,1750),20);
+  assert.equal(intakePoints(1710,1400),10);
+  assert.equal(intakePoints(0,1750),0);
+  assert.deepEqual([.7,.85,1.15,1.30,1.31].map(r=>intakePoints(Math.round(2000*r),2000)),[10,20,20,10,-10]);
 });
 
 test('touching intervals, shared room or cohort, cancellation and editing', () => {

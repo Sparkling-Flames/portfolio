@@ -24,19 +24,19 @@ Python · NumPy · PUCT · [Replay ply 27](https://sparkle0825.top/?lang=en#tabl
 
 ## [AI-EMS academic management](projects/ai-ems/README.en.md) · Team project
 
-A single leave request can cover several classes. Approval updates attendance for each session, and cancellation restores the previous records. An assistant answers questions using school policies, the student’s own schedule and attendance records, and cites its sources.
+**“I requested leave. Why am I marked absent?”** We connected our academic assistant to DeepSeek and OpenAI. It retrieves relevant policies and gives the selected model the student’s leave status, attendance records and recent conversation. Students can check the source title and ask follow-up questions.
 
-**I built the scheduling checks.** Two Monday classes can share a room and time slot if they run in different weeks. My cloud function checks actual meeting dates across the term and reports when and why a booking conflicts.
+I built the **scheduling checks**. Two classes can meet in the same room at 9 a.m. on Mondays if one ends in week 8 and the other starts in week 9. My cloud function compares actual dates, flags room and student conflicts and reports when they occur.
 
-Vue 3 · uni-app · uniCloud · [Try scheduling a class](https://sparkle0825.top/?lang=en#timetable)
+Vue 3 · uni-app · uniCloud Serverless · DeepSeek / OpenAI · [Explore the assistant and timetable](https://sparkle0825.top/?lang=en#timetable)
 
 ## [Health mini program](projects/health-miniapp/README.en.md) · Team project
 
-The app estimates calorie intake and expenditure from meals and workouts. My team built the first version in 2024. In 2025 I added **a weekly report with a cloud function and charts**.
+**Why can the same 1,710 kcal earn different scores?** The app compares intake with the user’s own goal and explains the result. The full score also accounts for body mass index and estimated basal metabolic rate. The home screen and score breakdown share one set of rules.
 
-The report aligns food, exercise and weight by date and calculates average daily intake and weight change. Try adding a snack or updating a weigh-in to see how each affects the weekly totals.
+We built the first WeChat mini program in 2024. In 2025 I added the **weekly report**, from cloud aggregation to charts. Adding a meal changes the daily total and weekly average. Changing the goal affects the score while leaving the food log intact.
 
-Vue 3 · uni-app · uniCloud · Canvas · [Explore the weekly report](https://sparkle0825.top/?lang=en#weekly)
+Vue 3 · uni-app · uniCloud Serverless · Canvas · [Compare scores and weekly totals](https://sparkle0825.top/?lang=en#weekly)
 
 ## Run locally
 

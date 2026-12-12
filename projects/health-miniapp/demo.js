@@ -28,4 +28,12 @@ function weeklyReport(end, meals, workouts, weights) {
   }
   return [...rows.values()];
 }
-if (typeof module !== 'undefined') module.exports = weeklyReport;
+// Only the intake component of the original app's rule-based score.
+function intakePoints(intake, target) {
+  if (!intake) return 0;
+  const ratio = intake / target;
+  if (ratio >= .85 && ratio <= 1.15) return 20;
+  if (ratio >= .7 && ratio <= 1.3) return 10;
+  return -10;
+}
+if (typeof module !== 'undefined') module.exports = {weeklyReport, intakePoints};
