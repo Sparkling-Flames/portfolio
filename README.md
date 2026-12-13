@@ -42,4 +42,4 @@ Vue 3 · uni-app · uniCloud · Canvas &nbsp; · &nbsp; [Daily tracking and week
 
 ---
 
-[Download the portfolio](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip) and open `index.html` offline. Run the [code examples](tests/examples.test.js) with `node --test tests/examples.test.js`.
+[Download the portfolio](https://github.com/jw-Zhang04/portfolio/archive/refs/heads/main.zip) and open `index.html` offline. Run the [code examples](tests/examples.test.js) with `node --test tests/examples.test.js`.

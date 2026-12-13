@@ -42,4 +42,4 @@ Vue 3 · uni-app · uniCloud · Canvas &nbsp; · &nbsp; [每日记录与周报](
 
 ---
 
-[下载作品集](https://github.com/Sparkling-Flames/portfolio/archive/refs/heads/main.zip)后打开 `index.html` 即可离线浏览。运行 `node --test tests/examples.test.js` 可以检查[代码示例](tests/examples.test.js)。
+[下载作品集](https://github.com/jw-Zhang04/portfolio/archive/refs/heads/main.zip)后打开 `index.html` 即可离线浏览。运行 `node --test tests/examples.test.js` 可以检查[代码示例](tests/examples.test.js)。

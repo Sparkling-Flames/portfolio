@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const chinese = new URLSearchParams(location.search).get('lang') === 'zh';
 const t = (zh, en) => chinese ? zh : en;
-const repository = 'https://github.com/Sparkling-Flames/portfolio';
+const repository = 'https://github.com/jw-Zhang04/portfolio';
 const projects = [
   {
     key: 'panorama', folder: 'panolayout',
