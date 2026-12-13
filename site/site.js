@@ -20,8 +20,8 @@ const projects = [
        t('PanoAnnotator 侧重修正预测布局，ZInD 的流程把多个视角拼成户型图。PanoLayout 让多人在同一张未经标注的全景图上独立绘制，保留每个人对空间边界的判断。',
          'PanoAnnotator refines a predicted layout. The ZInD workflow combines multiple views into a floor plan. In PanoLayout, several people start from the same unmarked panorama, preserving each person’s interpretation of the room.')],
       [t('跨标注者匹配', 'Matching independent drawings'),
-       t('标注者用 PanoLabel 离线绘制，复核者用 PanoProject 对照原稿。我设计的算法能匹配起点和绘制方向不同的轮廓，即使一份图里多了一个转角，其余墙段也能对齐。',
-         'PanoLabel captures the drawings offline. In PanoProject, my algorithm matches walls across drafts even when people start at different corners, draw in opposite directions or include an extra turn.')]
+       t('标注者用 PanoLabel 离线绘制，复核者用 PanoProject 对照原稿。我设计的算法能匹配起点和绘制方向不同的轮廓，即使一份图里多了一个转角，其余墙段也能对齐。规整墙面时，即使墙角只移动几个像素，只要会抹平原图中清晰可见的转折，程序就会拒绝这次调整。',
+         'PanoLabel captures the drawings offline. In PanoProject, my algorithm matches walls across drafts even when people start at different corners, draw in opposite directions or include an extra turn. When straightening walls, the editor rejects even a small shift if it would flatten a visible bend in the panorama.')]
     ]
   },
   {
@@ -34,12 +34,12 @@ const projects = [
     caption: t('每方整局 60 秒，统一规则。执攻对阵 Philipp Kurz 和 Randy Li 的 Java 引擎，各 8 胜。',
       '60 seconds per side per game under a common ruleset. Eight wins each against the Java engines by Philipp Kurz and Randy Li.'),
     sections: [
-      [t('用 10 个特征判断局面', 'Ten features per position'),
-       t('我用国王的活动范围、通往边线的路线等特征，分别训练攻守两套三分类逻辑回归模型。每套只需 33 个系数，随搜索代码一起发布，无需神经网络或 GPU。',
-         'I trained separate logistic regression models for attack and defence using features such as king mobility and open routes to the edge. Each model needs just 33 coefficients. Both ship inside the Python file and run on a CPU.')],
-      [t('两套模型的拟合用时', 'CPU fitting time'),
-       t('我用 NumPy 在已有自博弈棋谱上拟合攻守两套模型。CPU 单线程下，两套合计用时约 0.32 秒（5 次测试中位数）。在 14 局对照中，重训后的守方取得 23/28 分，基础 PUCT 为 14/28 分。',
-         'Using saved self-play games, I fitted both models on one CPU thread in 0.32 seconds with NumPy (median of five runs). The retrained defender scored 23/28 points in 14 matched games, up from 14/28 for basic PUCT.')]
+      [t('攻方如何拦住国王', 'Blocking a forced escape'),
+       t('国王离开王座后，即使首选着法评分明显领先，攻方也会预留时间检查这一步是否让国王在接下来三手内必然突围。只有找到能阻断这条路线的替代着法，攻方才会换着。',
+         'Once the king leaves the throne, the attacker checks even a clear favourite for a forced escape within the next three plies. It switches moves only after verifying that an alternative blocks the escape.')],
+      [t('轻量估值与守方表现', 'Lightweight evaluation'),
+       t('我用国王活动范围等 10 个特征，为攻守双方各训练一个逻辑回归模型。用已有自博弈棋谱在单线程 CPU 上拟合两套模型，5 次用时中位数为 0.32 秒。14 局对照中，重训后的守方得分从基础 PUCT 的 14/28 提升至 23/28。',
+         'I trained separate logistic regression models for attack and defence on ten features, including king mobility. Fitting both on saved self-play games took 0.32 seconds on one CPU thread (median of five runs). In 14 matched games, the retrained defender scored 23/28 points against a baseline of 14/28 for basic PUCT.')]
     ]
   },
   {
