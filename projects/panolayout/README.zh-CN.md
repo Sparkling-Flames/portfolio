@@ -4,9 +4,17 @@
 
 **同一个房间，多人独立绘制，逐段对照。** 平台保留各人的原稿，让复核者能直接看出空间划分的差异来自哪一处门洞、短墙或转角。
 
+![在 PanoProject 中对照个人标注、多人共识和参考轮廓（示例数据）](assets/review.jpg)
+
+粉色是选中的个人标注，蓝色是多人共识，黄色虚线是参考轮廓。复核者可以切换图层，在全景图和俯视图中核对同一处偏差。
+
 ![PanoLabel 全景标注与三维预览界面](assets/editor.jpg)
 
 *PanoLabel 编辑器，使用 Poly Haven 的 [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 实拍全景（[CC0](https://polyhaven.com/license)）。标注者在左侧点选墙角，右侧三维模型同步更新。*
+
+![网页端标注与局部放大](assets/online.jpg)
+
+网页端选中一个墙角后，可以同时查看局部细节和带纹理的三维模型。
 
 ## 两款离线桌面应用
 

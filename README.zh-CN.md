@@ -6,7 +6,7 @@
 
 **多人独立标注同一张全景图，实时重建三维房间。** 我设计了跨标注者的轮廓匹配算法，即使各份原稿的墙角数量不同，复核者也能逐段对照墙面和门洞的差异。
 
-[![PanoLabel 编辑器中的室内实拍全景与三维房间](projects/panolayout/assets/editor.jpg)](https://sparkle0825.top/?lang=zh#panorama)
+[![在 PanoProject 中对照个人标注、多人共识和参考轮廓（示例数据）](projects/panolayout/assets/review.jpg)](https://sparkle0825.top/?lang=zh#panorama)
 
 Electron · React · Three.js · SQLite &nbsp; · &nbsp; [标注与复核流程](projects/panolayout/README.zh-CN.md)
 

@@ -10,8 +10,11 @@ const projects = [
     tech: 'Electron · React · Three.js · SQLite',
     brief: t('多人独立标注同一张全景图，平台实时生成三维房间。我设计的算法将各份轮廓自动对齐，复核者可以直接看出哪段墙、哪处门洞画得不一样。',
       'PanoLayout builds a 3D room as each person traces a 360° panorama. I designed the algorithm that aligns their drawings so reviewers can spot differences in walls and doorways.'),
-    images: [['projects/panolayout/assets/editor.jpg?v=9', t('全景图上的房间轮廓与右侧同步生成的三维模型', 'A room traced on a panorama with its live 3D reconstruction alongside')]],
-    caption: t('PanoLabel 编辑器 · 实拍全景来自 Poly Haven', 'PanoLabel editor · Panorama by Poly Haven'),
+    images: [
+      ['projects/panolayout/assets/review.jpg', t('多人复核','Group review'), t('粉色为个人标注，蓝色为多人共识，黄色虚线为参考轮廓。示例数据，实拍全景来自 Poly Haven。','Individual drawing in pink, consensus in blue and reference in dashed yellow. Sample annotations on a Poly Haven panorama.')],
+      ['projects/panolayout/assets/editor.jpg?v=11', t('桌面标注','Desktop editor'), t('在 PanoLabel 中标注墙角，实时查看带纹理的三维房间。','PanoLabel updates the textured 3D room as each corner is marked.')],
+      ['projects/panolayout/assets/online.jpg', t('网页标注','Web editor'), t('网页端同步显示选中墙角的局部放大图和三维预览。','The web editor shows the selected corner in close-up alongside the 3D preview.')]
+    ],
     sections: [
       [t('同一张图，多人独立标注', 'Independent views of the same room'),
        t('PanoAnnotator 侧重修正预测布局，ZInD 的流程把多个视角拼成户型图。PanoLayout 让多人在同一张未经标注的全景图上独立绘制，保留每个人对空间边界的判断。',
@@ -113,10 +116,10 @@ function results() {
 
 function media(p, full = false) {
   if (p.key === 'tablut') return results();
-  const images = p.images;
+  const images = p.key === 'panorama' ? p.images.slice(0, 1) : p.images;
   const shots = images.map(([src, alt]) => `<img src="${src}" alt="${alt}">`).join('');
   if (full && p.key === 'panorama') {
-    return `<button class="screens panorama" aria-label="${t('缩放编辑器截图', 'Zoom editor image')}" aria-pressed="false">${shots}</button>`;
+    return `<div class="gallery">${p.images.map(([,label], i) => `<button aria-pressed="${i === 0}">${label}</button>`).join('')}</div><button class="screens panorama" aria-label="${t('缩放编辑器截图', 'Zoom editor image')}" aria-pressed="false">${shots}</button>`;
   }
   return `<div class="screens ${p.key}">${shots}</div>`;
 }
@@ -149,10 +152,18 @@ function route() {
   $('#case-title').textContent = p.title;
   const notes = repository + '/blob/main/projects/' + p.folder + '/' + t('README.zh-CN.md', 'README.md');
   $('article').innerHTML = `
-    <figure>${media(p, true)}<figcaption>${p.caption}</figcaption></figure>
+    <figure>${media(p, true)}<figcaption>${p.caption ?? p.images[0][2]}</figcaption></figure>
     <div class="columns">${p.sections.map(([title, body]) => `<section><h3>${title}</h3><p>${body}</p></section>`).join('')}</div>
     <div class="links"><span>${p.tech}</span><a href="${notes}" target="_blank" rel="noopener">${t('在 GitHub 查看项目说明','Project notes on GitHub')} ↗</a></div>`;
   const zoom = $('button.panorama');
+  const tabs = [...document.querySelectorAll('.gallery button')];
+  tabs.forEach((tab, i) => tab.onclick = () => {
+    tabs.forEach(item => item.setAttribute('aria-pressed', String(item === tab)));
+    const [src, alt, caption] = p.images[i];
+    zoom.setAttribute('aria-pressed', 'false');
+    Object.assign(zoom.querySelector('img'), {src, alt});
+    $('figcaption').textContent = caption;
+  });
   if (zoom) zoom.onclick = () => {
     zoom.setAttribute('aria-pressed', String(zoom.getAttribute('aria-pressed') !== 'true'));
     zoom.scrollLeft = (zoom.scrollWidth - zoom.clientWidth) / 2;
