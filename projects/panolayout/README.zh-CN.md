@@ -4,17 +4,19 @@
 
 **同一个房间，多人独立绘制，逐段对照。** 平台保留各人的原稿，让复核者能直接看出空间划分的差异来自哪一处门洞、短墙或转角。
 
-![在 PanoProject 中对照个人标注、多人共识和参考轮廓（示例数据）](assets/review.jpg)
+![PanoLabel 标注与实时三维重建](assets/editor-zh.jpg)
 
-粉色是选中的个人标注，蓝色是多人共识，黄色虚线是参考轮廓。复核者可以切换图层，在全景图和俯视图中核对同一处偏差。
+在 PanoLabel 里依次点选墙角，右侧会实时显示带纹理的三维房间。
 
-![PanoLabel 全景标注与三维预览界面](assets/editor.jpg)
+![PanoProject 对照原稿和共识轮廓](assets/review-zh.jpg)
 
-*PanoLabel 编辑器，使用 Poly Haven 的 [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 实拍全景（[CC0](https://polyhaven.com/license)）。标注者在左侧点选墙角，右侧三维模型同步更新。*
+在 PanoProject 中导入三份标注，叠加查看个人原稿（粉色）与共识轮廓（蓝色）。
 
-![网页端标注与局部放大](assets/online.jpg)
+![墙段复核与墙角细节](assets/group-zh.jpg)
 
-网页端选中一个墙角后，可以同时查看局部细节和带纹理的三维模型。
+选中一段墙，复核者可以对照平面图、两端墙角的放大图和各份原稿。
+
+*截图来自实际运行的 1.6.0 桌面应用。自动化操作在 Poly Haven 的 [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 实拍全景（[CC0](https://polyhaven.com/license)）上完成了三份练习标注，分别定稿、导出并导入项目端。*
 
 ## 两款离线桌面应用
 
@@ -33,4 +35,12 @@
 
 TypeScript · Electron · React · Three.js · SQLite
 
-[几何计算示例](demo.js) · [测试](../../tests/examples.test.js)
+## 运行几何计算
+
+[命令行入口](project.mts) 直接调用桌面端的[轮廓编辑](src/editor/editing.ts)和[几何模块](src/geometry/)，依次完成闭合、校验、三维投影和规整。可修改 [room.json](room.json)，每行依次为归一化横坐标、墙角顶部和底部的纵坐标。输出包含原始投影和调整建议。使用 Node.js 24 或更高版本，在仓库根目录运行
+
+```sh
+cd projects/panolayout
+node project.mts
+node --test src/geometry/geometry.test.ts src/geometry/gentle.test.ts src/editor/viewport.test.ts
+```

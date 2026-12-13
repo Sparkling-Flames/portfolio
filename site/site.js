@@ -11,9 +11,9 @@ const projects = [
     brief: t('多人独立标注同一张全景图，平台实时生成三维房间。我设计的算法将各份轮廓自动对齐，复核者可以直接看出哪段墙、哪处门洞画得不一样。',
       'PanoLayout builds a 3D room as each person traces a 360° panorama. I designed the algorithm that aligns their drawings so reviewers can spot differences in walls and doorways.'),
     images: [
-      ['projects/panolayout/assets/review.jpg', t('多人复核','Group review'), t('粉色为个人标注，蓝色为多人共识，黄色虚线为参考轮廓。示例数据，实拍全景来自 Poly Haven。','Individual drawing in pink, consensus in blue and reference in dashed yellow. Sample annotations on a Poly Haven panorama.')],
-      ['projects/panolayout/assets/editor.jpg?v=11', t('桌面标注','Desktop editor'), t('在 PanoLabel 中标注墙角，实时查看带纹理的三维房间。','PanoLabel updates the textured 3D room as each corner is marked.')],
-      ['projects/panolayout/assets/online.jpg', t('网页标注','Web editor'), t('网页端同步显示选中墙角的局部放大图和三维预览。','The web editor shows the selected corner in close-up alongside the 3D preview.')]
+      [t('projects/panolayout/assets/editor-zh.jpg?v=12','projects/panolayout/assets/editor.jpg?v=12'), t('桌面标注','Annotate'), t('PanoLabel 随墙角标注实时生成带纹理的三维房间。全景摄影来自 Poly Haven。','PanoLabel builds a textured 3D room as corners are marked. Panorama by Poly Haven.')],
+      [t('projects/panolayout/assets/review-zh.jpg?v=12','projects/panolayout/assets/review.jpg?v=12'), t('轮廓对照','Compare'), t('PanoProject 将三份练习标注的共识轮廓（蓝色）与选中的原稿（粉色）叠加显示。','PanoProject overlays the consensus of three practice submissions in blue and the selected outline in pink.')],
+      [t('projects/panolayout/assets/group-zh.jpg?v=12','projects/panolayout/assets/group.jpg?v=12'), t('墙段复核','Inspect a wall'), t('选中一段墙，同时核对平面图、两端墙角和每份原稿。','Selecting a wall reveals its position on the floor plan, close-ups of both corners and the corresponding marks in each drawing.')]
     ],
     sections: [
       [t('同一张图，多人独立标注', 'Independent views of the same room'),
@@ -50,10 +50,10 @@ const projects = [
     brief: t('教务助手把校规和个人记录放在一起查。学生能看到一张假条如何影响自己的出勤率，老师可以按课程查看匿名评教的六项评分和文字反馈。',
       'The AI assistant combines university policies with individual records. Students can check how approved leave affects their attendance. Teachers can review six course ratings alongside anonymous comments.'),
     images: [
-      ['projects/ai-ems/assets/assistant.png?v=9', t('学生查询请假如何影响考勤，回答附带校规出处', 'The assistant explains an approved absence and cites the attendance policy')],
-      ['projects/ai-ems/assets/reviews.png?v=9', t('教师查看课程评教的六项评分', 'Course reviews with six rating dimensions')]
+      ['projects/ai-ems/assets/assistant.png?v=12', t('学生查询毕业学分要求和规定出处', 'Graduation credit requirements with a policy citation')],
+      ['projects/ai-ems/assets/reviews.png?v=12', t('教务端查看课程评教的六项评分', 'Course reviews with six rating dimensions')]
     ],
-    caption: t('教务助手与课程评教 · 示例数据', 'Student assistant and course evaluations · Sample data'),
+    caption: t('H5 学生端与教务端 · 本地测试记录', 'Student and administrator views in the H5 app · Test records'),
     sections: [
       [t('一次审批，同步师生两端', 'One approval updates both views'),
        t('教师批准请假后，点名表、学生出勤率和缺勤提醒同步更新。助手通过检索增强生成（RAG）引用相关校规，结合本人的考勤和请假记录回答追问。',
@@ -71,10 +71,10 @@ const projects = [
     brief: t('饮食、运动和体重只需记录一次，就能同时用于当天评分和一周回顾。我在团队 2024 年初版的基础上开发了七日周报，把每天的热量摄入、运动消耗和体重变化放在一起看。',
       'Daily entries update a personal score and a seven-day report. Building on our first version from 2024, I developed the weekly view that brings food intake, exercise and weight trends together.'),
     images: [
-      ['projects/health-miniapp/assets/home.png?v=9', t('小程序首页的个人评分与当天记录', 'Daily score and personal activity overview')],
-      ['projects/health-miniapp/assets/report.png?v=9', t('七日热量摄入、运动消耗和体重趋势', 'Seven days of calorie intake, activity and weight')]
+      ['projects/health-miniapp/assets/home.png?v=12', t('小程序首页的个人评分与当天记录', 'Daily score and personal activity overview')],
+      ['projects/health-miniapp/assets/report.png?v=12', t('七日热量摄入、运动消耗和体重趋势', 'Seven days of calorie intake, activity and weight')]
     ],
-    caption: t('每日概览与七日周报 · 示例数据', 'Daily overview and weekly report · Sample data'),
+    caption: t('H5 每日概览与七日周报 · 本地测试记录', 'Daily and weekly views in the H5 app · Test records'),
     sections: [
       [t('当天记录自动汇总', 'One log across the app'),
        t('小程序按食物分量估算摄入，结合体重、运动类型和时长估算消耗。每日清单自动勾选已记录的项目，更新个人资料中的体重也会同步生成一条称重记录。',
@@ -150,11 +150,13 @@ function route() {
   const p = projects.find(item => '#' + item.key === location.hash);
   if (!p) return closeDetail();
   $('#case-title').textContent = p.title;
+  const file = {panorama:'src/geometry/fit.ts',tablut:'engine.py',timetable:'schedule.js',weekly:'weekly-report.js'}[p.key];
+  const core = repository + '/blob/main/projects/' + p.folder + '/' + file;
   const notes = repository + '/blob/main/projects/' + p.folder + '/' + t('README.zh-CN.md', 'README.md');
   $('article').innerHTML = `
     <figure>${media(p, true)}<figcaption>${p.caption ?? p.images[0][2]}</figcaption></figure>
     <div class="columns">${p.sections.map(([title, body]) => `<section><h3>${title}</h3><p>${body}</p></section>`).join('')}</div>
-    <div class="links"><span>${p.tech}</span><a href="${notes}" target="_blank" rel="noopener">${t('在 GitHub 查看项目说明','Project notes on GitHub')} ↗</a></div>`;
+    <div class="links"><span>${p.tech}</span><a href="${core}" target="_blank" rel="noopener">${t('核心代码','Source code')} ↗</a><a href="${notes}" target="_blank" rel="noopener">${t('在 GitHub 查看项目说明','Project notes on GitHub')} ↗</a></div>`;
   const zoom = $('button.panorama');
   const tabs = [...document.querySelectorAll('.gallery button')];
   tabs.forEach((tab, i) => tab.onclick = () => {

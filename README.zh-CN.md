@@ -6,9 +6,9 @@
 
 **多人独立标注同一张全景图，实时重建三维房间。** 我设计了跨标注者的轮廓匹配算法，即使各份原稿的墙角数量不同，复核者也能逐段对照墙面和门洞的差异。
 
-[![在 PanoProject 中对照个人标注、多人共识和参考轮廓（示例数据）](projects/panolayout/assets/review.jpg)](https://sparkle0825.top/?lang=zh#panorama)
+[![PanoLabel 标注与实时三维重建](projects/panolayout/assets/editor-zh.jpg)](https://sparkle0825.top/?lang=zh#panorama)
 
-Electron · React · Three.js · SQLite &nbsp; · &nbsp; [标注与复核流程](projects/panolayout/README.zh-CN.md)
+Electron · React · Three.js · SQLite &nbsp; · &nbsp; [标注与复核流程](projects/panolayout/README.zh-CN.md) · [几何规整](projects/panolayout/src/geometry/fit.ts)
 
 ## [Tablut 对弈引擎](projects/tablut/README.zh-CN.md)
 
@@ -20,7 +20,7 @@ Electron · React · Three.js · SQLite &nbsp; · &nbsp; [标注与复核流程]
 
 训练使用 NumPy，实战只需 Python 标准库。
 
-[搜索方法、计时与对照实验](projects/tablut/README.zh-CN.md)
+[搜索方法、计时与对照实验](projects/tablut/README.zh-CN.md) · [对弈引擎](projects/tablut/engine.py)
 
 ## [AI-EMS 智能教务系统](projects/ai-ems/README.zh-CN.md) · 2026
 
@@ -29,7 +29,7 @@ Electron · React · Three.js · SQLite &nbsp; · &nbsp; [标注与复核流程]
 <a href="https://sparkle0825.top/?lang=zh#timetable"><img src="projects/ai-ems/assets/assistant.png" width="47%" alt="学生端教务问答，示例数据"></a>
 <a href="projects/ai-ems/README.zh-CN.md"><img src="projects/ai-ems/assets/reviews.png" width="47%" alt="六项课程评分，示例数据"></a>
 
-Vue 3 · uni-app · uniCloud · DeepSeek / OpenAI &nbsp; · &nbsp; [智能问答与排课服务](projects/ai-ems/README.zh-CN.md)
+Vue 3 · uni-app · uniCloud · DeepSeek / OpenAI &nbsp; · &nbsp; [智能问答与排课服务](projects/ai-ems/README.zh-CN.md) · [排课服务](projects/ai-ems/schedule.js)
 
 ## [健康记录微信小程序](projects/health-miniapp/README.zh-CN.md) · 2024–2025
 
@@ -38,8 +38,16 @@ Vue 3 · uni-app · uniCloud · DeepSeek / OpenAI &nbsp; · &nbsp; [智能问答
 <a href="https://sparkle0825.top/?lang=zh#weekly"><img src="projects/health-miniapp/assets/home.png" width="34%" alt="每日概览，示例数据"></a>
 <a href="projects/health-miniapp/README.zh-CN.md"><img src="projects/health-miniapp/assets/report.png" width="34%" alt="七日周报，示例数据"></a>
 
-Vue 3 · uni-app · uniCloud · Canvas &nbsp; · &nbsp; [每日记录与周报](projects/health-miniapp/README.zh-CN.md)
+Vue 3 · uni-app · uniCloud · Canvas &nbsp; · &nbsp; [每日记录与周报](projects/health-miniapp/README.zh-CN.md) · [周报计算](projects/health-miniapp/weekly-report.js)
 
 ---
 
-[下载作品集](https://github.com/jw-Zhang04/portfolio/archive/refs/heads/main.zip)后打开 `index.html` 即可离线浏览。运行 `node --test tests/examples.test.js` 可以检查[代码示例](tests/examples.test.js)。
+[下载作品集](https://github.com/jw-Zhang04/portfolio/archive/refs/heads/main.zip)后打开 `index.html` 即可离线浏览。
+
+在仓库根目录运行。对弈只需 Python 3.11+，其余命令使用 Node.js 24+。各项目目录另附测试和使用说明。
+
+```sh
+python projects/tablut/play.py
+node projects/panolayout/project.mts
+node --test projects/ai-ems/core.test.js projects/health-miniapp/report.test.js
+```

@@ -4,17 +4,19 @@
 
 **PanoLayout lets a reviewer compare how different people trace the same room.** It preserves each independent drawing so the reviewer can see where a doorway, a short wall or an extra turn changes the layout.
 
-![PanoProject comparing one annotation, group consensus and a reference layout using sample data](assets/review.jpg)
+![PanoLabel with the live textured room](assets/editor.jpg)
 
-Pink marks the selected drawing, blue the group consensus and dashed yellow the reference. Reviewers can toggle layers and check the same difference in the panorama and floor plan.
+PanoLabel updates the textured 3D room as each corner is marked.
 
-![PanoLabel displaying a traced panorama and a live 3D model](assets/editor.jpg)
+![PanoProject comparing individual and consensus outlines](assets/review.jpg)
 
-*PanoLabel editor with [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02), a [CC0](https://polyhaven.com/license) panorama from Poly Haven. The 3D model updates as the annotator marks corners.*
+After importing three drawings, a reviewer can compare the selected outline in pink with the consensus in blue.
 
-![Web editor with a magnified corner](assets/online.jpg)
+![Inspecting a wall and its endpoints](assets/group.jpg)
 
-Selecting a corner in the web editor brings up a close-up alongside the textured 3D model.
+Selecting a wall brings up the floor plan, close-ups of both corners and the corresponding marks in each submission.
+
+*Captured in the running desktop apps (v1.6.0). An automated session traced, finalised, exported and imported three practice drawings on [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02), a [CC0](https://polyhaven.com/license) panorama from Poly Haven.*
 
 ## Two offline desktop apps
 
@@ -33,4 +35,12 @@ I designed the matching algorithm to compare directions to the top and base of e
 
 TypeScript · Electron · React · Three.js · SQLite
 
-[Geometry example](demo.js) · [Tests](../../tests/examples.test.js)
+## Run the geometry pipeline
+
+The [command-line entry point](project.mts) uses the desktop [editing](src/editor/editing.ts) and [geometry](src/geometry/) modules to close, validate, project and regularise a room outline. Edit [room.json](room.json) to supply normalised horizontal, ceiling and floor coordinates for each corner. The output includes the measured geometry and the proposed adjustment. From the repository root with Node.js 24 or later, run
+
+```sh
+cd projects/panolayout
+node project.mts
+node --test src/geometry/geometry.test.ts src/geometry/gentle.test.ts src/editor/viewport.test.ts
+```

@@ -6,9 +6,9 @@
 
 **Offline 3D annotation and review for 360° panoramas.** Several people can trace the same room independently. I developed a method for aligning their drawings so a reviewer can compare individual walls and doorways, even when the drawings have different numbers of corners.
 
-[![PanoProject comparing one annotation, group consensus and a reference layout using sample data](projects/panolayout/assets/review.jpg)](https://sparkle0825.top/#panorama)
+[![PanoLabel with a live textured 3D preview](projects/panolayout/assets/editor.jpg)](https://sparkle0825.top/#panorama)
 
-Electron · React · Three.js · SQLite &nbsp; · &nbsp; [Annotation and review workflow](projects/panolayout/)
+Electron · React · Three.js · SQLite &nbsp; · &nbsp; [Annotation and review workflow](projects/panolayout/) · [Geometry fitting](projects/panolayout/src/geometry/fit.ts)
 
 ## [Tablut Game Engine](projects/tablut/)
 
@@ -20,7 +20,7 @@ Electron · React · Three.js · SQLite &nbsp; · &nbsp; [Annotation and review 
 
 The engine runs on the Python standard library. I used NumPy to fit the models.
 
-[Search design, timing and match results](projects/tablut/)
+[Search design, timing and match results](projects/tablut/) · [Engine](projects/tablut/engine.py)
 
 ## [AI-EMS](projects/ai-ems/) · 2026
 
@@ -29,7 +29,7 @@ Our team built an **academic assistant that combines university policies with pe
 <a href="https://sparkle0825.top/#timetable"><img src="projects/ai-ems/assets/assistant.png" width="47%" alt="Student assistant with a source reference, sample data"></a>
 <a href="projects/ai-ems/"><img src="projects/ai-ems/assets/reviews.png" width="47%" alt="Six course evaluation ratings, sample data"></a>
 
-Vue 3 · uni-app · uniCloud · DeepSeek / OpenAI &nbsp; · &nbsp; [AI assistance and scheduling](projects/ai-ems/)
+Vue 3 · uni-app · uniCloud · DeepSeek / OpenAI &nbsp; · &nbsp; [AI assistance and scheduling](projects/ai-ems/) · [Scheduling](projects/ai-ems/schedule.js)
 
 ## [WeChat Health Tracker](projects/health-miniapp/) · 2024–2025
 
@@ -38,8 +38,16 @@ Our first version tracked meals, exercise and weight. In 2025 I built the **seve
 <a href="https://sparkle0825.top/#weekly"><img src="projects/health-miniapp/assets/home.png" width="34%" alt="Daily score and activity, sample data"></a>
 <a href="projects/health-miniapp/"><img src="projects/health-miniapp/assets/report.png" width="34%" alt="Weekly calorie and weight charts, sample data"></a>
 
-Vue 3 · uni-app · uniCloud · Canvas &nbsp; · &nbsp; [Daily tracking and weekly reports](projects/health-miniapp/)
+Vue 3 · uni-app · uniCloud · Canvas &nbsp; · &nbsp; [Daily tracking and weekly reports](projects/health-miniapp/) · [Weekly report](projects/health-miniapp/weekly-report.js)
 
 ---
 
-[Download the portfolio](https://github.com/jw-Zhang04/portfolio/archive/refs/heads/main.zip) and open `index.html` offline. Run the [code examples](tests/examples.test.js) with `node --test tests/examples.test.js`.
+[Download the portfolio](https://github.com/jw-Zhang04/portfolio/archive/refs/heads/main.zip) and open `index.html` offline.
+
+Run from the repository root with Python 3.11+ for Tablut and Node.js 24+ for the other projects. Each project includes its own test instructions.
+
+```sh
+python projects/tablut/play.py
+node projects/panolayout/project.mts
+node --test projects/ai-ems/core.test.js projects/health-miniapp/report.test.js
+```

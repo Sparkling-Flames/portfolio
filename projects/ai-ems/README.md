@@ -4,9 +4,9 @@
 
 **Students can ask how a university rule applies to their own attendance. Teachers can review the scores and comments behind a course evaluation.** Our team connected the assistant to the same records used by the teaching and administration tools.
 
-<img src="assets/assistant.png" width="48%" alt="The assistant explaining how approved leave affects attendance"> <img src="assets/reviews.png" width="48%" alt="Six ratings in the course evaluation view">
+<img src="assets/assistant.png" width="48%" alt="A student asking about graduation requirements, with a cited policy"> <img src="assets/reviews.png" width="48%" alt="Six ratings in the academic office course evaluation view">
 
-*Student assistant and course evaluation pages rendered offline with sample data.*
+*Captured from the running AI-EMS H5 app with local test records. The student view shows a saved answer and its source. The academic office view shows six dimensions of course feedback.*
 
 ## An assistant for students and teachers
 
@@ -21,4 +21,14 @@ I built the cloud function that turns weekly class patterns into dated sessions.
 
 Vue 3 · uni-app · uniCloud · Retrieval-augmented generation
 
-[Scheduling and attendance example](demo.js) · [Tests](../../tests/examples.test.js)
+## Run the scheduling core
+
+[schedule.js](schedule.js) extracts validation, session generation and conflict detection from the `save-admin-course` cloud function. The local adapter accepts the existing offerings and sessions as arrays, so the same checks run without a database. Dates and times use the campus local time zone of the host.
+
+Run from the repository root with Node.js 18 or later.
+
+```sh
+node --test projects/ai-ems/core.test.js
+```
+
+[Test inputs](core.test.js) cover second-week conflicts, adjacent classes, cancellations and timetable edits. [model-options.js](model-options.js) contains the generation settings from `ask-assistant`. The team's retrieval service, account data and cloud deployment remain private.

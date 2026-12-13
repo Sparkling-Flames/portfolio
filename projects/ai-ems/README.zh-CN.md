@@ -4,9 +4,9 @@
 
 **学生能查到一条校规具体怎样影响自己的出勤率，老师能按课程查看评教分数和匿名意见。** 团队将智能助手接入教务系统，让问答、审批和考勤使用同一份业务记录。
 
-<img src="assets/assistant.png" width="48%" alt="教务助手结合假条解释考勤"> <img src="assets/reviews.png" width="48%" alt="课程评教的六项评分">
+<img src="assets/assistant.png" width="48%" alt="学生询问毕业要求，回答附有学分规定出处"> <img src="assets/reviews.png" width="48%" alt="教务端查看课程评教的六项评分">
 
-*学生端问答与课程评教页面，离线加载示例数据。*
+*两张截图均来自实际运行的 AI-EMS H5 应用，使用本地测试记录。左图是学生端留存的毕业要求问答和资料出处，右图是教务端的六项课程评分。*
 
 ## 面向师生的智能助手
 
@@ -21,4 +21,14 @@
 
 Vue 3 · uni-app · uniCloud · RAG
 
-[排课与考勤示例](demo.js) · [测试](../../tests/examples.test.js)
+## 运行排课核心代码
+
+[schedule.js](schedule.js) 从原云函数 `save-admin-course` 提取时段校验、课次生成和冲突判断逻辑。本地调用时传入开课记录和课次数组即可，无需连接数据库。日期和时间按运行机器的本地时区计算。
+
+在仓库根目录使用 Node.js 18 或更新版本运行以下命令。
+
+```sh
+node --test projects/ai-ems/core.test.js
+```
+
+[测试用例](core.test.js) 包括第二周才出现冲突、前后两节课首尾相接、停课和修改原课表等情况。[model-options.js](model-options.js) 提取自 `ask-assistant` 的生成参数处理逻辑。团队的检索服务、账户数据及云端部署配置均未公开。
