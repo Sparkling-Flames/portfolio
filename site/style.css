@@ -25,7 +25,6 @@ nav a:hover,footer a:hover,button:hover,.links a:hover {color:var(--link);text-d
 .heading h2 {font-size:21px;letter-spacing:-.025em}
 .heading span,.title span,.links,figcaption,footer {font-size:14px;color:var(--muted)}
 #projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.fields {font-size:15px;color:var(--muted);margin-top:7px}
 nav a {background:var(--ink);color:white;padding:9px 16px;border-radius:8px}
 nav a:hover {background:#294969;color:white;text-decoration:none}
 .heading h2 {display:flex;align-items:center;gap:11px}
@@ -108,7 +107,6 @@ article .links {border-top:1px solid var(--line);padding-top:17px}
   header.wrap {padding:18px 0 15px}
   header.wrap {position:relative;display:block}
   header nav {position:absolute;top:16px;right:0}
-  .fields {font-size:13px}
   nav a {padding:7px 10px}
   nav {font-size:14px;gap:15px}
   .heading {margin:20px 0 13px}
