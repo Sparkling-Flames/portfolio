@@ -4,11 +4,11 @@
 
 ## [PanoLayout](projects/panolayout/) · In development
 
-**Offline 3D annotation and review for 360° panoramas.** Several people can trace the same room independently. I developed a method for aligning their drawings so a reviewer can compare individual walls and doorways, even when the drawings have different numbers of corners.
+**Panorama annotation and expert review.** I built PanoLayout to compare independent drawings of the same room. It aligns outlines drawn on a 360° panorama and lets reviewers recover corners missed by the majority before exporting a final layout.
 
 [![PanoLabel with a live textured 3D preview](projects/panolayout/assets/editor.jpg)](https://sparkle0825.top/#panorama)
 
-Electron · React · Three.js · SQLite &nbsp; · &nbsp; [Annotation and review workflow](projects/panolayout/) · [Geometry fitting](projects/panolayout/src/geometry/fit.ts)
+Electron · React · Three.js · SQLite &nbsp; · &nbsp; [Annotation and review workflow](projects/panolayout/) · [Geometry fitting](projects/panolayout/src/geometry/fit.ts) · [Windows x64](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.0.0)
 
 ## [Tablut Game Engine](projects/tablut/)
 

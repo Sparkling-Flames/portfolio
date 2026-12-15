@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { addPair, closeRing } from "./src/editor/editing.ts";
 import { project, suggest, validateRing } from "./src/geometry/index.ts";
+import { ceiling, heightAt, orthogonal } from "./src/geometry/level.ts";
 import type { Ring } from "./src/model.ts";
 
 // Each row gives the horizontal position and the two vertical positions
@@ -24,10 +25,17 @@ if (issues.length) {
   for (const issue of issues) console.error(issue.en);
   process.exitCode = 1;
 } else {
-  const { result } = suggest(ring, { method: "gentle" });
+  const { result, options } = suggest(ring, { method: "gentle" });
+  let levelled = null;
+  if (result.ok && !options.edges && orthogonal(result.ring, result.angle)) {
+    const first = result.ring.pairs[0];
+    const height = heightAt(first, first.top.v);
+    if (height !== undefined) levelled = ceiling(result.ring, height).pairs.map(project);
+  }
   console.log(JSON.stringify({
     measured: ring.pairs.map(project),
     proposal: result.ok ? result.ring.pairs.map(project) : null,
+    levelled,
     issues: result.ok ? [] : result.issues.map(issue => issue.en),
   }, null, 2));
 }

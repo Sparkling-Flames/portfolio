@@ -8,20 +8,20 @@ const projects = [
     title: t('PanoLayout 全景标注平台', 'PanoLayout'),
     meta: t('开发中', 'In development'),
     tech: 'Electron · React · Three.js · SQLite',
-    brief: t('多人独立标注同一张全景图，平台实时生成三维房间。我设计的算法将各份轮廓自动对齐，复核者可以直接看出哪段墙、哪处门洞画得不一样。',
-      'PanoLayout builds a 3D room as each person traces a 360° panorama. I designed the algorithm that aligns their drawings so reviewers can spot differences in walls and doorways.'),
+    brief: t('我开发了两款离线桌面工具，供多人独立标注同一个房间。平台自动对齐各份轮廓，让复核者逐段核对墙面、找回少数人画出的转角，并保存专家定稿。',
+      'I built PanoLayout to compare independent drawings of the same room. It aligns outlines drawn on a 360° panorama and lets reviewers recover corners missed by the majority before exporting a final layout.'),
     images: [
-      [t('projects/panolayout/assets/editor-zh.jpg?v=12','projects/panolayout/assets/editor.jpg?v=12'), t('桌面标注','Annotate'), t('PanoLabel 随墙角标注实时生成带纹理的三维房间。全景摄影来自 Poly Haven。','PanoLabel builds a textured 3D room as corners are marked. Panorama by Poly Haven.')],
-      [t('projects/panolayout/assets/review-zh.jpg?v=12','projects/panolayout/assets/review.jpg?v=12'), t('轮廓对照','Compare'), t('PanoProject 将三份练习标注的共识轮廓（蓝色）与选中的原稿（粉色）叠加显示。','PanoProject overlays the consensus of three practice submissions in blue and the selected outline in pink.')],
-      [t('projects/panolayout/assets/group-zh.jpg?v=12','projects/panolayout/assets/group.jpg?v=12'), t('墙段复核','Inspect a wall'), t('选中一段墙，同时核对平面图、两端墙角和每份原稿。','Selecting a wall reveals its position on the floor plan, close-ups of both corners and the corresponding marks in each drawing.')]
+      [t('projects/panolayout/assets/editor-zh.jpg?v=15','projects/panolayout/assets/editor.jpg?v=15'), t('标注','Annotate'), t('在 PanoLabel 中标出墙角，右侧同步重建带纹理的三维房间。','PanoLabel builds a textured 3D room as each corner is marked.')],
+      [t('projects/panolayout/assets/review-zh.jpg?v=15','projects/panolayout/assets/review.jpg?v=15'), t('对照','Compare'), t('粉色原稿在窗边多画了一个转角。蓝色共识轮廓把这段墙连成了直线。','The pink drawing includes an extra corner by the window. The blue consensus outline runs straight past it.')],
+      [t('projects/panolayout/assets/group-zh.jpg?v=15','projects/panolayout/assets/group.jpg?v=15'), t('复核','Review'), t('三份练习稿都标出了 A 和 B。两份直接连墙，另一份在中间保留了转角。','All three practice drawings include A and B. Two connect them directly. One includes a corner in between.')]
     ],
     sections: [
-      [t('同一张图，多人独立标注', 'Independent views of the same room'),
-       t('PanoAnnotator 侧重修正预测布局，ZInD 的流程把多个视角拼成户型图。PanoLayout 让多人在同一张未经标注的全景图上独立绘制，保留每个人对空间边界的判断。',
-         'PanoAnnotator refines a predicted layout. The ZInD workflow combines multiple views into a floor plan. In PanoLayout, several people start from the same unmarked panorama, preserving each person’s interpretation of the room.')],
-      [t('跨标注者匹配', 'Matching independent drawings'),
-       t('标注者用 PanoLabel 离线绘制，复核者用 PanoProject 对照原稿。我设计的算法能匹配起点和绘制方向不同的轮廓，即使一份图里多了一个转角，其余墙段也能对齐。规整墙面时，即使墙角只移动几个像素，只要会抹平原图中清晰可见的转折，程序就会拒绝这次调整。',
-         'PanoLabel captures the drawings offline. In PanoProject, my algorithm matches walls across drafts even when people start at different corners, draw in opposite directions or include an extra turn. When straightening walls, the editor rejects even a small shift if it would flatten a visible bend in the panorama.')]
+      [t('从空白全景开始', 'Independent first drafts'),
+       t('PanoAnnotator 从预测布局开始修正，ZInD 将不同视角拼成户型图。在 PanoLabel 中，每个人先独立画出同一张全景图的边界，再预览几何调整。选定一个墙角作为层高基准后，天花板可以整体调平，墙脚保持原位。',
+         'PanoAnnotator starts from a predicted layout. ZInD combines views into a floor plan. In PanoLabel, each person traces the same unmarked panorama before seeing geometric suggestions. A single corner can set the ceiling height without moving the floor plan.')],
+      [t('逐段复核，保留原稿', 'Reviewing a disputed wall'),
+       t('我设计的匹配算法能对齐墙角数量不同的原稿。PanoProject 分别统计有多少份原稿标出两端、有多少份把它们直接连成墙。复核者可以对照照片，选取个人稿或共识的副本修订，记录判断依据并导出定稿。',
+         'My matching algorithm aligns drawings with different corner counts. PanoProject counts how many include both endpoints and how many connect them directly. Reviewers can check the photo, edit a copy of a drawing or the consensus, record their reasoning and export the final layout.')]
     ]
   },
   {
@@ -43,6 +43,7 @@ const projects = [
     ]
   },
   {
+    tabs: [t('学生问答','Assistant'), t('课程评教','Reviews')],
     key: 'timetable', folder: 'ai-ems',
     title: t('AI-EMS 智能教务系统', 'AI-EMS'),
     meta: t('团队项目 · 2026', 'Team project · 2026'),
@@ -64,6 +65,7 @@ const projects = [
     ]
   },
   {
+    tabs: [t('每日概览','Daily'), t('七日周报','Weekly')],
     key: 'weekly', folder: 'health-miniapp',
     title: t('健康记录微信小程序', 'WeChat Health Tracker'),
     meta: t('团队项目 · 2024–2025', 'Team project · 2024–2025'),
@@ -119,9 +121,10 @@ function media(p, full = false) {
   const images = p.key === 'panorama' ? p.images.slice(0, 1) : p.images;
   const shots = images.map(([src, alt]) => `<img src="${src}" alt="${alt}">`).join('');
   if (full && p.key === 'panorama') {
-    return `<div class="gallery">${p.images.map(([,label], i) => `<button aria-pressed="${i === 0}">${label}</button>`).join('')}</div><button class="screens panorama" aria-label="${t('缩放编辑器截图', 'Zoom editor image')}" aria-pressed="false">${shots}</button>`;
+    return `<div class="gallery">${p.images.map(([,label], i) => `<button aria-pressed="${i === 0}">${label}</button>`).join('')}</div><button class="screens panorama" aria-label="${t('缩放编辑器截图', 'Zoom editor image')}" aria-pressed="false">${shots}</button><span class="zoom-hint">${t('轻点放大，左右滑动查看细节','Tap to zoom, then swipe to explore')}</span>`;
   }
-  return `<div class="screens ${p.key}">${shots}</div>`;
+  const tabs = full && p.tabs ? `<div class="gallery mobile-tabs">${p.tabs.map((label,i) => `<button aria-pressed="${i === 0}">${label}</button>`).join('')}</div>` : '';
+  return `${tabs}<div class="screens ${p.key}">${shots}</div>`;
 }
 
 $('#projects').innerHTML = projects.map(p => `
@@ -152,15 +155,20 @@ function route() {
   $('#case-title').textContent = p.title;
   const file = {panorama:'src/geometry/fit.ts',tablut:'engine.py',timetable:'schedule.js',weekly:'weekly-report.js'}[p.key];
   const core = repository + '/blob/main/projects/' + p.folder + '/' + file;
+  const download = p.key === 'panorama' ? `<a href="https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.0.0" target="_blank" rel="noopener">${t('Windows 下载','Windows download')} ↗</a>` : '';
   const notes = repository + '/blob/main/projects/' + p.folder + '/' + t('README.zh-CN.md', 'README.md');
   $('article').innerHTML = `
     <figure>${media(p, true)}<figcaption>${p.caption ?? p.images[0][2]}</figcaption></figure>
     <div class="columns">${p.sections.map(([title, body]) => `<section><h3>${title}</h3><p>${body}</p></section>`).join('')}</div>
-    <div class="links"><span>${p.tech}</span><a href="${core}" target="_blank" rel="noopener">${t('核心代码','Source code')} ↗</a><a href="${notes}" target="_blank" rel="noopener">${t('在 GitHub 查看项目说明','Project notes on GitHub')} ↗</a></div>`;
+    <div class="links"><span>${p.tech}</span>${download}<a href="${core}" target="_blank" rel="noopener">${t('核心代码','Source code')} ↗</a><a href="${notes}" target="_blank" rel="noopener">${t('项目说明','Project notes')} ↗</a></div>`;
   const zoom = $('button.panorama');
   const tabs = [...document.querySelectorAll('.gallery button')];
   tabs.forEach((tab, i) => tab.onclick = () => {
     tabs.forEach(item => item.setAttribute('aria-pressed', String(item === tab)));
+    if (!zoom) {
+      $('figure .screens').classList.toggle('second', i === 1);
+      return;
+    }
     const [src, alt, caption] = p.images[i];
     zoom.setAttribute('aria-pressed', 'false');
     Object.assign(zoom.querySelector('img'), {src, alt});

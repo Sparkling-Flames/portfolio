@@ -4,11 +4,11 @@
 
 ## [PanoLayout 全景标注平台](projects/panolayout/README.zh-CN.md) · 开发中
 
-**多人独立标注同一张全景图，实时重建三维房间。** 我设计了跨标注者的轮廓匹配算法，即使各份原稿的墙角数量不同，复核者也能逐段对照墙面和门洞的差异。
+**全景房间标注与专家复核。** 我开发了两款离线桌面工具，供多人独立标注同一个房间。平台自动对齐各份轮廓，让复核者逐段核对墙面、找回少数人画出的转角，并保存专家定稿。
 
 [![PanoLabel 标注与实时三维重建](projects/panolayout/assets/editor-zh.jpg)](https://sparkle0825.top/?lang=zh#panorama)
 
-Electron · React · Three.js · SQLite &nbsp; · &nbsp; [标注与复核流程](projects/panolayout/README.zh-CN.md) · [几何规整](projects/panolayout/src/geometry/fit.ts)
+Electron · React · Three.js · SQLite &nbsp; · &nbsp; [标注与复核流程](projects/panolayout/README.zh-CN.md) · [几何规整](projects/panolayout/src/geometry/fit.ts) · [Windows x64](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.0.0)
 
 ## [Tablut 对弈引擎](projects/tablut/README.zh-CN.md)
 

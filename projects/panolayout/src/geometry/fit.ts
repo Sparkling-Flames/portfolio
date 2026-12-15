@@ -7,59 +7,17 @@ import {
   protectedPair,
   unproject,
   updateBaselines,
-  wrap,
   type Plan,
 } from "./projection.ts";
 import { issue, checkStructure, validateRing, type Issue } from "./validation.ts";
 
 import { measure, checkMotion, type Score } from "./displacement.ts";
 import { rightAngles } from "./rightAngle.ts";
+import { estimateAxis, normalize, wallDeviation } from "./axes.ts";
 
 type FitResult =
   | { ok: true; ring: Ring; angle: number; score: Score; moves: { id: string; distance: number }[] }
   | { ok: false; issues: Issue[] };
-
-const quarter = Math.PI / 2;
-const normalize = (angle: number) => (wrap(angle / quarter + 0.5) - 0.5) * quarter;
-
-// All axes differing by 90° are equivalent. Every candidate minimum is the
-// weighted mean for one cut through the sorted circular directions. Sweep the
-// cuts by adding a quarter-turn to each observation in turn.
-function estimateAxis(points: Plan[], eligible: boolean[]) {
-  const observations = points
-    .flatMap((p, i) => {
-      if (!eligible[i]) return [];
-      const q = points[(i + 1) % points.length];
-      return [{ a: wrap(Math.atan2(q.z - p.z, q.x - p.x) / quarter) * quarter, w: distance(p, q) }];
-    })
-    .sort((a, b) => a.a - b.a);
-  let weight = 0,
-    sum = 0,
-    squares = 0;
-  for (const { a, w } of observations) {
-    weight += w;
-    sum += a * w;
-    squares += a * a * w;
-  }
-
-  let best = Infinity,
-    angle = 0,
-    tie = false;
-  for (const { a, w } of observations) {
-    const mean = sum / weight;
-    const error = squares / weight - mean * mean;
-    if (error < best - 1e-12) {
-      best = error;
-      angle = normalize(mean);
-      tie = false;
-    } else if (Math.abs(error - best) <= 1e-12 && Math.abs(normalize(angle - mean)) > EPS) {
-      tie = true;
-    }
-    sum += quarter * w;
-    squares += quarter * (2 * a + quarter) * w;
-  }
-  return tie || !observations.length ? null : angle;
-}
 
 type Constraint = "x" | "z" | null;
 
@@ -149,17 +107,18 @@ function prepare(input: Ring, options: FitOptions) {
     : pairs.findIndex((p) => p.id === options.axis);
   const a = before[ref],
     b = before[(ref + 1) % n];
-  const angle =
-    options.axis === undefined && ref < 0
+  const angle = options.peer
+    ? options.peer.angle
+    : options.axis === undefined && ref < 0
       ? estimateAxis(before, axes)
       : !a || isVirtual(ring, ref)
         ? null
         : normalize(Math.atan2(b.z - a.z, b.x - a.x));
-  return { ring, before, bounds, eligible, fixed, angle, anchored: ref >= 0 };
+  return { ring, before, bounds, eligible, fixed, angle, anchored: ref >= 0 || !!options.peer };
 }
 type Frame = ReturnType<typeof prepare>;
 
-function adjust(point: Endpoint, uv: UV): Endpoint {
+export function adjust(point: Endpoint, uv: UV): Endpoint {
   const next = { ...point, ...uv, source: "assist" as const };
   if (point.source === "manual") next.manual = { u: point.u, v: point.v };
   return next;
@@ -352,6 +311,20 @@ export function fit(ring: Ring, options: FitOptions = {}): FitResult {
   return best;
 }
 
+// Different ranges share one axis. Count changes to neighbouring walls too.
+function netGain({ ring, before }: Frame, result: FitResult & { ok: true }) {
+  const after = result.ring.pairs.map((p) => project(p)!);
+  let gain = 0;
+  for (let i = 0; i < before.length; i++) {
+    if (isVirtual(ring, i)) continue;
+    const j = (i + 1) % before.length;
+    gain +=
+      wallDeviation(before[i], before[j], result.angle) -
+      wallDeviation(after[i], after[j], result.angle);
+  }
+  return gain / (1 + result.score.fraction);
+}
+
 // Replay uses fit on the recorded range. Only gentle can fall back to fewer walls.
 export function suggest(
   ring: Ring,
@@ -368,6 +341,7 @@ export function suggest(
   if (result.ok) return { result, options };
   const { pairs } = ring;
   let best: { result: FitResult & { ok: true }; options: FitOptions } | undefined;
+  let bestGain = -Infinity;
   for (const [i, p] of pairs.entries()) {
     if (options.keep && options.keep !== p.id) continue;
     const j = (i + pairs.length - 1) % pairs.length;
@@ -375,10 +349,27 @@ export function suggest(
     const trial = { ...options, edges: [pairs[j].id, p.id] };
     const next = solveRange(frame, trial);
     if (options.keep) return { result: next, options: trial };
-    if (next.ok && (!best || better(next.score, best.result.score)))
+    if (!next.ok) continue;
+    const gain = netGain(frame, next);
+    if (
+      gain > bestGain + EPS ||
+      (best && Math.abs(gain - bestGain) <= EPS && better(next.score, best.result.score))
+    ) {
       best = { result: next, options: trial };
+      bestGain = gain;
+    }
   }
-  if (best) return best;
+  if (best && bestGain > EPS) return best;
+  if (best) {
+    result.issues.unshift(
+      issue(
+        "no-gain",
+        [],
+        "计入邻墙后，两墙联调无法减小总偏差，已保留原稿。",
+        "No two-wall fit reduces overall deviation when neighbours are included.",
+      ),
+    );
+  }
   if (options.keep || options.axis) return { result, options };
   // The worker can explicitly open one of these. Listing a number is not a preview.
   const singles = pairs.flatMap((_, i) => (singleCorner(frame, i).ok ? [i] : []));

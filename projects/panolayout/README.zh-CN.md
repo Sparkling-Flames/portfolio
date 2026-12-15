@@ -2,26 +2,28 @@
 
 [全部项目](../../README.zh-CN.md) · [English](README.md) · [中文网站](https://sparkle0825.top/?lang=zh#panorama)
 
-**同一个房间，多人独立绘制，逐段对照。** 平台保留各人的原稿，让复核者能直接看出空间划分的差异来自哪一处门洞、短墙或转角。
+我开发了两款离线桌面工具，供多人独立标注同一个房间。平台自动对齐各份轮廓，让复核者逐段核对墙面、找回少数人画出的转角，并保存专家定稿。
 
 ![PanoLabel 标注与实时三维重建](assets/editor-zh.jpg)
 
-在 PanoLabel 里依次点选墙角，右侧会实时显示带纹理的三维房间。
+在 PanoLabel 中标出墙角，右侧同步重建带纹理的三维房间。
 
 ![PanoProject 对照原稿和共识轮廓](assets/review-zh.jpg)
 
-在 PanoProject 中导入三份标注，叠加查看个人原稿（粉色）与共识轮廓（蓝色）。
+粉色原稿在窗边多画了一个转角。蓝色共识轮廓把这段墙连成了直线。
 
 ![墙段复核与墙角细节](assets/group-zh.jpg)
 
-选中一段墙，复核者可以对照平面图、两端墙角的放大图和各份原稿。
+三份练习稿都标出了 A 和 B。两份直接连墙，另一份在中间保留了转角。
 
-*截图来自实际运行的 1.6.0 桌面应用。自动化操作在 Poly Haven 的 [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 实拍全景（[CC0](https://polyhaven.com/license)）上完成了三份练习标注，分别定稿、导出并导入项目端。*
+*截图来自实际运行的 1.11.0 桌面应用。自动化操作在 Poly Haven 的 [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 实拍全景（[CC0](https://polyhaven.com/license)）上完成了三份练习标注，分别定稿、导出并导入项目端。*
+
+[Windows x64](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.0.0) · [完整平台源码](https://github.com/jw-Zhang04/Panorama-Annotation-Platform)
 
 ## 两款离线桌面应用
 
-- **PanoLabel** 供标注者使用。可以分别勾画门洞两侧的空间，在三维视图中检查房间形状，并选择要采用的几何调整。
-- **PanoProject** 负责分发任务、回收原稿和对照复核。原始点击、几何调整和专家修订分别保存，便于追溯。
+- **PanoLabel** 支持门洞两侧分别描绘、原图像素坐标微调和三维预览。整圈规整后，可选取一个墙角作为层高基准，保持墙脚位置不变。
+- **PanoProject** 分发任务，回收独立首稿，分别统计墙角与墙段的支持人数。复核者可以选取个人稿或共识，在副本上修改，记录依据并导出专家定稿 JSON。原稿始终保留。
 
 我设计的匹配算法比较每个墙角顶部和底部在球面上的方向，自动尝试不同的绘制起点和顺序。某份图里多画了一个转角，算法可以跳过它，后面的墙段仍能与其他原稿对应。
 
@@ -44,3 +46,5 @@ cd projects/panolayout
 node project.mts
 node --test src/geometry/geometry.test.ts src/geometry/gentle.test.ts src/editor/viewport.test.ts
 ```
+
+示例会以第一个墙角为基准，调用[层高调整](src/geometry/level.ts)。只有整圈规整符合条件时才输出 `levelled`，可与 `proposal` 对照墙脚坐标和高度。
