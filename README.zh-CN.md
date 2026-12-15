@@ -2,7 +2,7 @@
 
 [中文网站](https://sparkle0825.top/?lang=zh) · [English](README.md)
 
-## [PanoLayout 全景标注平台](projects/panolayout/README.zh-CN.md) · 开发中
+## [PanoLayout 全景标注平台](projects/panolayout/README.zh-CN.md) · v1.0.0
 
 **全景房间标注与专家复核。** 我开发了两款离线桌面工具，供多人独立标注同一个房间。平台自动对齐各份轮廓，让复核者逐段核对墙面、找回少数人画出的转角，并保存专家定稿。
 

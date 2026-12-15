@@ -1,4 +1,4 @@
-# PanoLayout · In development
+# PanoLayout · v1.0.0
 
 [All projects](../../README.md) · [中文](README.zh-CN.md) · [Website](https://sparkle0825.top/#panorama)
 

@@ -2,7 +2,7 @@
 
 [Website](https://sparkle0825.top/) · [中文版](README.zh-CN.md)
 
-## [PanoLayout](projects/panolayout/) · In development
+## [PanoLayout](projects/panolayout/) · v1.0.0
 
 **Panorama annotation and expert review.** I built PanoLayout to compare independent drawings of the same room. It aligns outlines drawn on a 360° panorama and lets reviewers recover corners missed by the majority before exporting a final layout.
 

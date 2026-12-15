@@ -1,4 +1,4 @@
-# PanoLayout 全景标注平台 · 开发中
+# PanoLayout 全景标注平台 · v1.0.0
 
 [全部项目](../../README.zh-CN.md) · [English](README.md) · [中文网站](https://sparkle0825.top/?lang=zh#panorama)
 
@@ -16,7 +16,7 @@
 
 三份练习稿都标出了 A 和 B。两份直接连墙，另一份在中间保留了转角。
 
-*截图来自实际运行的 1.11.0 桌面应用。自动化操作在 Poly Haven 的 [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 实拍全景（[CC0](https://polyhaven.com/license)）上完成了三份练习标注，分别定稿、导出并导入项目端。*
+*截图来自实际运行的桌面应用（内部构建号 1.11.0）。自动化操作在 Poly Haven 的 [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 实拍全景（[CC0](https://polyhaven.com/license)）上完成了三份练习标注，分别定稿、导出并导入项目端。*
 
 [Windows x64](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.0.0) · [完整平台源码](https://github.com/jw-Zhang04/Panorama-Annotation-Platform)
 

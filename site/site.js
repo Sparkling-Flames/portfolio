@@ -6,7 +6,7 @@ const projects = [
   {
     key: 'panorama', folder: 'panolayout',
     title: t('PanoLayout 全景标注平台', 'PanoLayout'),
-    meta: t('开发中', 'In development'),
+    meta: t('已开源', 'Open source'),
     tech: 'Electron · React · Three.js · SQLite',
     brief: t('我开发了两款离线桌面工具，供多人独立标注同一个房间。平台自动对齐各份轮廓，让复核者逐段核对墙面、找回少数人画出的转角，并保存专家定稿。',
       'I built PanoLayout to compare independent drawings of the same room. It aligns outlines drawn on a 360° panorama and lets reviewers recover corners missed by the majority before exporting a final layout.'),
