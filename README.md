@@ -1,14 +1,16 @@
 # Jiawei Zhang · Selected Projects
 
-[Website](https://sparkle0825.top/) · [中文版](README.zh-CN.md)
+### [View portfolio ↗](https://sparkle0825.top/)　·　[▶ Watch PanoLayout · 2:10](https://sparkle0825.top/#panorama)
 
-## [PanoLayout](projects/panolayout/) · v1.0.0
+[中文版](README.zh-CN.md)
 
-**Panorama annotation and expert review.** I built PanoLayout to compare independent drawings of the same room. It aligns outlines drawn on a 360° panorama and lets reviewers recover corners missed by the majority before exporting a final layout.
+## [PanoLayout](projects/panolayout/) · v1.1.0
 
-[![PanoLabel with a live textured 3D preview](projects/panolayout/assets/editor.jpg)](https://sparkle0825.top/#panorama)
+I built two offline desktop apps for tracing rooms in 360° photos. PanoLayout aligns independent drawings and flags walls in the consensus that no one drew directly, helping reviewers recover missing corners.
 
-Electron · React · Three.js · SQLite &nbsp; · &nbsp; [Annotation and review workflow](projects/panolayout/) · [Geometry fitting](projects/panolayout/src/geometry/fit.ts) · [Windows x64](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.0.0)
+[![Play the PanoLayout walkthrough](projects/panolayout/assets/editor.jpg)](https://sparkle0825.top/#panorama)
+
+Electron · React · Three.js · SQLite &nbsp; · &nbsp; [Annotation and review workflow](projects/panolayout/) · [Geometry fitting](projects/panolayout/src/geometry/fit.ts) · [Windows x64](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.1.0)
 
 ## [Tablut Game Engine](projects/tablut/)
 

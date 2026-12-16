@@ -51,6 +51,18 @@ p {color:var(--text);line-height:1.65}
 .project:hover h3 {color:var(--link)}
 .cover {aspect-ratio:1.92;overflow:hidden;container-type:inline-size;border-radius:10px 10px 0 0}
 .cover>div {height:100%}
+.cover {position:relative}
+.filmBadge {position:absolute;bottom:5%;left:4%;display:flex;align-items:center;background:#112640f2;color:#fff;font-size:clamp(12px,3cqw,15px);font-weight:600;padding:7px 14px;border:1px solid #ffffff70;border-radius:24px;box-shadow:0 2px 10px #10243b33}
+.project:hover .filmBadge {background:var(--link)}
+.panorama[hidden],.panorama[hidden] + .zoom-hint {display:none}
+.film video:not([hidden]),.filmStart:not([hidden]) {position:relative;display:block;width:100%;aspect-ratio:16/9;max-height:64dvh;border-radius:9px;background:#111c30;object-fit:contain;overflow:hidden}
+.filmStart img {width:100%;height:100%;object-fit:contain}
+.filmStart span {position:absolute;left:5.5%;bottom:8%;background:var(--ink);color:white;font-size:clamp(12px,2.3cqw,17px);font-weight:600;border-radius:30px;padding:1.6% 3%}
+.filmStart:hover span {background:var(--link)}
+.film video::cue {font-family:"Segoe UI",Arial,sans-serif;background:#0d2035e8;color:white}
+.chapters {display:flex;gap:6px;margin-top:10px}
+.chapters button {flex:1;color:var(--link);background:#e9eff5;border-radius:7px;font-size:14px;min-height:44px;padding:6px}
+.chapters b {margin-right:3px;font-variant-numeric:tabular-nums}
 .screens {display:flex;align-items:center;justify-content:center;gap:4%;background:#eaf0f7}
 img {display:block;min-width:0;height:auto;max-width:100%}
 .screens img {border-radius:5px;box-shadow:0 2px 5px #2034520b,0 6px 21px #1c355e10}
@@ -159,6 +171,9 @@ article .links {border-top:1px solid var(--line);padding-top:17px}
 @media(max-width:760px) {
   .gallery {display:flex;background:#e8edf2;border-radius:9px;padding:3px;gap:2px}
   .gallery button {flex:1;min-height:44px;padding:4px;font-size:14px}
+  .chapters button {font-size:13px;line-height:1.4}
+  .chapters b {display:block;margin:0}
+  .gallery:not(.mobile-tabs) button {font-size:clamp(12px,3.5vw,14px);padding-inline:1px}
   .zoom-hint {display:block;margin-top:8px;color:var(--link);font-size:13px}
   button.panorama[aria-pressed=true] + .zoom-hint {display:none}
   button.panorama[aria-pressed=true] {max-height:58dvh;align-items:start}

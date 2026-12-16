@@ -1,8 +1,12 @@
-# PanoLayout 全景标注平台 · v1.0.0
+# PanoLayout 全景标注平台 · v1.1.0
 
 [全部项目](../../README.zh-CN.md) · [English](README.md) · [中文网站](https://sparkle0825.top/?lang=zh#panorama)
 
-我开发了两款离线桌面工具，供多人独立标注同一个房间。平台自动对齐各份轮廓，让复核者逐段核对墙面、找回少数人画出的转角，并保存专家定稿。
+我开发了两款离线桌面工具，供多人独立标注同一张全景图。平台对齐各份轮廓，找出共识图中没有人直接画过的墙段，帮助复核者找回遗漏的转角。
+
+**[▶ 观看 PanoLayout 演示 · 2:10](https://sparkle0825.top/?lang=zh#panorama)**
+
+00:22 独立绘制　·　01:07 短墙复核　·　01:50 门洞分房
 
 ![PanoLabel 标注与实时三维重建](assets/editor-zh.jpg)
 
@@ -16,9 +20,15 @@
 
 三份练习稿都标出了 A 和 B。两份直接连墙，另一份在中间保留了转角。
 
-*截图来自实际运行的桌面应用（内部构建号 1.11.0）。自动化操作在 Poly Haven 的 [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 实拍全景（[CC0](https://polyhaven.com/license)）上完成了三份练习标注，分别定稿、导出并导入项目端。*
+*演示与截图记录的是桌面构建 1.11.0。以下说明适用于新版 v1.1.0。自动化操作在 Poly Haven 的 [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 实拍全景（[CC0](https://polyhaven.com/license)）上完成了三份练习标注，分别定稿、导出并导入项目端。*
 
-[Windows x64](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.0.0) · [完整平台源码](https://github.com/jw-Zhang04/Panorama-Annotation-Platform)
+[Windows x64](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.1.0) · [完整平台源码](https://github.com/jw-Zhang04/Panorama-Annotation-Platform) · [争议墙段筛选](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/blob/main/desktop/src/consensus/disputes.ts) · [定稿与原稿偏差](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/blob/main/desktop/src/evidence/geometry.ts)
+
+## v1.1.0 的复核改进
+
+上图中有两份原稿直接连接 A、B。新版还可以筛出另一种更难发现的情况：共识把两端连成了墙，却没有一份原稿这样画。复核者可以逐份查看中间的转折，叠加原稿并恢复遗漏的墙角。
+
+复核者在独立副本中预览规整和层高调整。保存前可以核对墙角端点相对共识和首稿的最大位移，原始标注和修订依据分别保留。
 
 ## 两款离线桌面应用
 

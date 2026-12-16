@@ -8,8 +8,8 @@ const projects = [
     title: t('PanoLayout 全景标注平台', 'PanoLayout'),
     meta: t('已开源', 'Open source'),
     tech: 'Electron · React · Three.js · SQLite',
-    brief: t('我开发了两款离线桌面工具，供多人独立标注同一个房间。平台自动对齐各份轮廓，让复核者逐段核对墙面、找回少数人画出的转角，并保存专家定稿。',
-      'I built PanoLayout to compare independent drawings of the same room. It aligns outlines drawn on a 360° panorama and lets reviewers recover corners missed by the majority before exporting a final layout.'),
+    brief: t('我开发了两款离线桌面工具，供多人独立标注同一张全景图。平台对齐各份轮廓，找出共识图中没有人直接画过的墙段，帮助复核者找回遗漏的转角。',
+      'I built two offline desktop apps for tracing rooms in 360° photos. PanoLayout aligns independent drawings and flags walls in the consensus that no one drew directly, helping reviewers recover missing corners.'),
     images: [
       [t('projects/panolayout/assets/editor-zh.jpg?v=15','projects/panolayout/assets/editor.jpg?v=15'), t('标注','Annotate'), t('在 PanoLabel 中标出墙角，右侧同步重建带纹理的三维房间。','PanoLabel builds a textured 3D room as each corner is marked.')],
       [t('projects/panolayout/assets/review-zh.jpg?v=15','projects/panolayout/assets/review.jpg?v=15'), t('对照','Compare'), t('粉色原稿在窗边多画了一个转角。蓝色共识轮廓把这段墙连成了直线。','The pink drawing includes an extra corner by the window. The blue consensus outline runs straight past it.')],
@@ -19,9 +19,9 @@ const projects = [
       [t('从空白全景开始', 'Independent first drafts'),
        t('PanoAnnotator 从预测布局开始修正，ZInD 将不同视角拼成户型图。在 PanoLabel 中，每个人先独立画出同一张全景图的边界，再预览几何调整。选定一个墙角作为层高基准后，天花板可以整体调平，墙脚保持原位。',
          'PanoAnnotator starts from a predicted layout. ZInD combines views into a floor plan. In PanoLabel, each person traces the same unmarked panorama before seeing geometric suggestions. A single corner can set the ceiling height without moving the floor plan.')],
-      [t('逐段复核，保留原稿', 'Reviewing a disputed wall'),
-       t('我设计的匹配算法能对齐墙角数量不同的原稿。PanoProject 分别统计有多少份原稿标出两端、有多少份把它们直接连成墙。复核者可以对照照片，选取个人稿或共识的副本修订，记录判断依据并导出定稿。',
-         'My matching algorithm aligns drawings with different corner counts. PanoProject counts how many include both endpoints and how many connect them directly. Reviewers can check the photo, edit a copy of a drawing or the consensus, record their reasoning and export the final layout.')]
+      [t('复核有分歧的墙段', 'Tracing a disputed wall'),
+       t('我设计的算法能对齐墙角数量不同的轮廓。v1.1.0 可以直接筛出没有人画过直连线的共识墙段。复核者能叠加原稿、恢复遗漏的转角，在三维视图中查看调整效果，核对端点位移后另存定稿。',
+         'My algorithm aligns drawings with different corner counts. In v1.1.0, reviewers can filter for walls with no direct support, overlay the original drawings and restore missing corners. They can inspect the edits in 3D and check endpoint shifts before saving a separate final layout.')]
     ]
   },
   {
@@ -121,15 +121,29 @@ function media(p, full = false) {
   const images = p.key === 'panorama' ? p.images.slice(0, 1) : p.images;
   const shots = images.map(([src, alt]) => `<img src="${src}" alt="${alt}">`).join('');
   if (full && p.key === 'panorama') {
-    return `<div class="gallery">${p.images.map(([,label], i) => `<button aria-pressed="${i === 0}">${label}</button>`).join('')}</div><button class="screens panorama" aria-label="${t('缩放编辑器截图', 'Zoom editor image')}" aria-pressed="false">${shots}</button><span class="zoom-hint">${t('轻点放大，左右滑动查看细节','Tap to zoom, then swipe to explore')}</span>`;
+    return `<div class="gallery"><button aria-pressed="true">${t('视频','Video')}</button>${p.images.map(([,label]) => `<button aria-pressed="false">${label}</button>`).join('')}</div>
+      <div class="film">
+        <button class="filmStart"><img src="projects/panolayout/assets/film.jpg" alt=""><span>▶　${t('播放演示','Play demo')}　2:10</span></button>
+        <video hidden controls playsinline preload="none" aria-label="${t('PanoLayout 双端演示','PanoLayout walkthrough')}">
+          <track kind="subtitles" label="English" srclang="en" src="projects/panolayout/assets/demo.en.vtt" ${chinese ? '' : 'default'}>
+        </video>
+        <div class="chapters">
+          <button data-time="22.5"><b>00:22</b> ${t('独立标注','Annotation')}</button>
+          <button data-time="67.5"><b>01:07</b> ${t('墙段复核','Wall review')}</button>
+          <button data-time="110"><b>01:50</b> ${t('门洞分房','Two rooms')}</button>
+        </div>
+      </div>
+      <button hidden class="screens panorama" aria-label="${t('缩放编辑器截图', 'Zoom editor image')}" aria-pressed="false">${shots}</button><span class="zoom-hint">${t('轻点放大，左右滑动查看细节','Tap to zoom, then swipe to explore')}</span>`;
   }
   const tabs = full && p.tabs ? `<div class="gallery mobile-tabs">${p.tabs.map((label,i) => `<button aria-pressed="${i === 0}">${label}</button>`).join('')}</div>` : '';
   return `${tabs}<div class="screens ${p.key}">${shots}</div>`;
 }
 
+const filmCaption = t('双端演示 · 2:10 · 桌面构建 1.11.0，附英文字幕', 'Desktop walkthrough · 2:10 · Build 1.11.0 with English subtitles');
+
 $('#projects').innerHTML = projects.map(p => `
   <a class="project" href="#${p.key}" aria-haspopup="dialog">
-    <div class="cover">${media(p)}</div>
+    <div class="cover">${media(p)}${p.key === 'panorama' ? `<span class="filmBadge">▶　${t('观看演示','Watch demo')}　2:10</span>` : ''}</div>
     <div class="title"><h3>${p.title}</h3><span>${p.meta}</span></div>
     <p>${p.brief}</p>
     <div class="links"><span>${p.tech}</span><b>${t('查看项目','View project')} →</b></div>
@@ -137,6 +151,7 @@ $('#projects').innerHTML = projects.map(p => `
 
 const dialog = $('dialog');
 function closeDetail() {
+  $('video')?.pause();
   if (dialog.open) dialog.close();
   if (projects.some(p => '#' + p.key === location.hash)) {
     history.replaceState(null, '', location.href.split('#')[0]);
@@ -155,13 +170,26 @@ function route() {
   $('#case-title').textContent = p.title;
   const file = {panorama:'src/geometry/fit.ts',tablut:'engine.py',timetable:'schedule.js',weekly:'weekly-report.js'}[p.key];
   const core = repository + '/blob/main/projects/' + p.folder + '/' + file;
-  const download = p.key === 'panorama' ? `<a href="https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.0.0" target="_blank" rel="noopener">${t('Windows 下载','Windows download')} ↗</a>` : '';
+  const download = p.key === 'panorama' ? `<a href="https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.1.0" target="_blank" rel="noopener">${t('Windows 下载','Windows download')} ↗</a>` : '';
   const notes = repository + '/blob/main/projects/' + p.folder + '/' + t('README.zh-CN.md', 'README.md');
   $('article').innerHTML = `
-    <figure>${media(p, true)}<figcaption>${p.caption ?? p.images[0][2]}</figcaption></figure>
+    <figure>${media(p, true)}<figcaption>${p.caption ?? filmCaption}</figcaption></figure>
     <div class="columns">${p.sections.map(([title, body]) => `<section><h3>${title}</h3><p>${body}</p></section>`).join('')}</div>
     <div class="links"><span>${p.tech}</span>${download}<a href="${core}" target="_blank" rel="noopener">${t('核心代码','Source code')} ↗</a><a href="${notes}" target="_blank" rel="noopener">${t('项目说明','Project notes')} ↗</a></div>`;
   const zoom = $('button.panorama');
+  const video = $('video');
+  const film = $('.film');
+  function playFilm(time) {
+    if (!video.hasAttribute('src')) video.src = 'projects/panolayout/assets/PanoLayout_demo.mp4';
+    $('.filmStart').hidden = true;
+    video.hidden = false;
+    video.currentTime = time;
+    video.play().catch(() => { /* Native controls remain available. */ });
+  }
+  if (film) $('.filmStart').onclick = () => playFilm(0);
+  document.querySelectorAll('.chapters button').forEach(button => {
+    button.onclick = () => playFilm(Number(button.dataset.time));
+  });
   const tabs = [...document.querySelectorAll('.gallery button')];
   tabs.forEach((tab, i) => tab.onclick = () => {
     tabs.forEach(item => item.setAttribute('aria-pressed', String(item === tab)));
@@ -169,7 +197,14 @@ function route() {
       $('figure .screens').classList.toggle('second', i === 1);
       return;
     }
-    const [src, alt, caption] = p.images[i];
+    film.hidden = i !== 0;
+    zoom.hidden = i === 0;
+    if (i === 0) {
+      $('figcaption').textContent = filmCaption;
+      return;
+    }
+    video.pause();
+    const [src, alt, caption] = p.images[i - 1];
     zoom.setAttribute('aria-pressed', 'false');
     Object.assign(zoom.querySelector('img'), {src, alt});
     $('figcaption').textContent = caption;

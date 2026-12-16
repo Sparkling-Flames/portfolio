@@ -1,8 +1,12 @@
-# PanoLayout · v1.0.0
+# PanoLayout · v1.1.0
 
 [All projects](../../README.md) · [中文](README.zh-CN.md) · [Website](https://sparkle0825.top/#panorama)
 
-I built PanoLayout to compare independent drawings of the same room. It aligns outlines drawn on a 360° panorama and lets reviewers recover corners missed by the majority before exporting a final layout.
+I built two offline desktop apps for tracing rooms in 360° photos. PanoLayout aligns independent drawings and flags walls in the consensus that no one drew directly, helping reviewers recover missing corners.
+
+**[▶ Watch PanoLayout · 2:10](https://sparkle0825.top/#panorama)**
+
+00:22 Independent annotation · 01:07 Wall review · 01:50 Two rooms at a doorway
 
 ![PanoLabel with the live textured room](assets/editor.jpg)
 
@@ -16,9 +20,15 @@ The pink drawing includes an extra corner by the window. The blue consensus outl
 
 All three practice drawings include A and B. Two connect them directly. One includes a corner in between.
 
-*Captured in the running desktop apps (build 1.11.0). An automated session traced, finalised, exported and imported three practice drawings on [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02), a [CC0](https://polyhaven.com/license) panorama from Poly Haven.*
+*The film and screenshots show desktop build 1.11.0. The release notes below cover v1.1.0. An automated session traced, finalised, exported and imported three practice drawings on [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02), a [CC0](https://polyhaven.com/license) panorama from Poly Haven.*
 
-[Windows x64](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.0.0) · [Full platform source](https://github.com/jw-Zhang04/Panorama-Annotation-Platform)
+[Windows x64](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/releases/tag/v1.1.0) · [Full platform source](https://github.com/jw-Zhang04/Panorama-Annotation-Platform) · [Wall disputes](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/blob/main/desktop/src/consensus/disputes.ts) · [Expert edits](https://github.com/jw-Zhang04/Panorama-Annotation-Platform/blob/main/desktop/src/evidence/geometry.ts)
+
+## Review tools in v1.1.0
+
+Two drawings above connect A and B directly. The new filter catches a subtler case where the consensus joins two corners that no annotator connected directly. Reviewers can overlay the original drawings to see where the wall turns and restore a missing corner.
+
+Reviewers can preview wall and ceiling adjustments on a separate copy, then check the largest endpoint shift against the consensus and the original submissions. The saved decision preserves the source drawings and the rationale for each revision.
 
 ## Two offline desktop apps
 
