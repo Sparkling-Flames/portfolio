@@ -59,7 +59,6 @@ p {color:var(--text);line-height:1.65}
 .filmStart img {width:100%;height:100%;object-fit:contain}
 .filmStart span {position:absolute;left:5.5%;bottom:8%;background:var(--ink);color:white;font-size:clamp(12px,2.3cqw,17px);font-weight:600;border-radius:30px;padding:1.6% 3%}
 .filmStart:hover span {background:var(--link)}
-.film video::cue {font-family:"Segoe UI",Arial,sans-serif;background:#0d2035e8;color:white}
 .chapters {display:flex;gap:6px;margin-top:10px}
 .chapters button {flex:1;color:var(--link);background:#e9eff5;border-radius:7px;font-size:14px;min-height:44px;padding:6px}
 .chapters b {margin-right:3px;font-variant-numeric:tabular-nums}

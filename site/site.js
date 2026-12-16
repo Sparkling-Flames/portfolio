@@ -125,7 +125,6 @@ function media(p, full = false) {
       <div class="film">
         <button class="filmStart"><img src="projects/panolayout/assets/film.jpg" alt=""><span>▶　${t('播放演示','Play demo')}　2:10</span></button>
         <video hidden controls playsinline preload="none" aria-label="${t('PanoLayout 双端演示','PanoLayout walkthrough')}">
-          <track kind="subtitles" label="English" srclang="en" src="projects/panolayout/assets/demo.en.vtt" ${chinese ? '' : 'default'}>
         </video>
         <div class="chapters">
           <button data-time="22.5"><b>00:22</b> ${t('独立标注','Annotation')}</button>
@@ -139,7 +138,7 @@ function media(p, full = false) {
   return `${tabs}<div class="screens ${p.key}">${shots}</div>`;
 }
 
-const filmCaption = t('双端演示 · 2:10 · 桌面构建 1.11.0，附英文字幕', 'Desktop walkthrough · 2:10 · Build 1.11.0 with English subtitles');
+const filmCaption = t('双端演示 · 2:10 · 桌面构建 1.11.0', 'Desktop walkthrough · 2:10 · Build 1.11.0');
 
 $('#projects').innerHTML = projects.map(p => `
   <a class="project" href="#${p.key}" aria-haspopup="dialog">
